@@ -1,3 +1,19 @@
+#### [0.7.0] ####
+
+# What's Changed
+
+New automatic upscaler: it learns from your sessions which upscaler and quality give the best image at the FPS you want.
+
+# Changelog
+
+### New Features
+
+- **Auto** in the new **Upscaler** option of each game with OptiScaler installed (consoles only). It starts with the best image, compares the FPS of each session with the target and, if they fall short, uses something lighter the next time. Turning it off puts your previous settings back.
+
+### Bug Fixes
+
+- Choosing FSR 4 as the output upscaler no longer falls back to FSR 3 when the FSR 4 INT8 files are installed.
+
 #### [0.6.0] ####
 
 # What's Changed

@@ -1112,6 +1112,11 @@ Questa versione non è disponibile per il download. Controlla la tua connessione
     <x:String x:Key="TxtAutoResult">Ultima volta: {0} FPS con un limite di {1} W, in media.</x:String>
     <x:String x:Key="TxtOverlayHint">Mentre giochi, tieni premuto View per vedere gli FPS e cambiare i limiti.</x:String>
     <x:String x:Key="TxtOverlayKeys">Cambia con la croce direzionale o lo stick destro. Rilascia View per chiudere.</x:String>
+    <x:String x:Key="TxtUpscaler">Upscaler</x:String>
+    <x:String x:Key="TxtUpscalerAuto">Auto</x:String>
+    <x:String x:Key="TxtUpscalerHint">Attiva DLSS, FSR o XeSS nelle opzioni del gioco. L'app sceglie l'upscaler e la qualità.</x:String>
+    <x:String x:Key="TxtUpscalerResult">Ultima volta: {0}, {1} FPS su {2}. Prossima: {3}.</x:String>
+    <x:String x:Key="TxtUpscalerFailed">Impossibile modificare OptiScaler.ini.</x:String>
     <x:String x:Key="TxtLimitsFailed">La console ha rifiutato il limite di potenza o di FPS.</x:String>
     <x:String x:Key="TxtPlay">Gioca</x:String>
     <x:String x:Key="TxtPlayStarting">Avvio di {0}…</x:String>

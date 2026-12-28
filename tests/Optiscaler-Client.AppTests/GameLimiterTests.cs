@@ -39,7 +39,7 @@ public class GameLimiterTests(ITestOutputHelper output)
     private bool? _charger = false;
 
     /// <summary>One character per check: '1' the game is running, '0' it is not, 's' the console slept, 'c' the charger changed.</summary>
-    private GameLimiter Limiter(string timeline, Console_? console = null, LimitSnapshot? pending = null, Action<AutoPowerResult>? tuned = null, bool inFront = true, Task? gate = null)
+    private GameLimiter Limiter(string timeline, Console_? console = null, LimitSnapshot? pending = null, Action<AutoPowerResult>? tuned = null, bool inFront = true, Task? gate = null, Action<SessionResult>? measured = null)
     {
         var step = 0;
         return new GameLimiter(console ?? _console, _saved.Add, _ => step < timeline.Length && timeline[step] != '0', pending)
@@ -47,6 +47,7 @@ public class GameLimiterTests(ITestOutputHelper output)
             Now = () => _time,
             IsInFront = _ => inFront,
             Tuned = (_, result) => tuned?.Invoke(result),
+            Measured = (_, result) => measured?.Invoke(result),
             OnCharger = () => _charger,
             Delay = (time, token) =>
             {
@@ -188,6 +189,32 @@ public class GameLimiterTests(ITestOutputHelper output)
             Assert.InRange(readers, 0, 1);
         }
         Assert.Equal(0, readers);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(15)]
+    [InlineData(GameLimiter.Auto)]
+    public async Task AutomaticUpscaler_MeasuresTheSession_WithAnyPowerLimit(int? power)
+    {
+        var results = new List<SessionResult>();
+        var choice = new GraphicsChoice(OutputUpscalerBackend.Fsr4, UpscalingQualityPreset.Quality);
+        var game = new Game { PowerLimitWatts = power, GraphicsTuning = new GraphicsTuning { Enabled = true, Current = choice, Active = choice } };
+        _console.Screen = 48;
+        var limiter = Limiter(new string('1', 300), measured: results.Add);
+        limiter.Start(game);
+        await limiter.Watching;
+        Assert.Equal([new SessionResult(choice, 60, power, 48)], results);
+        Assert.Contains("60 FPS", _console.Calls);
+        Assert.Equal(0, _console.Fps);
+        Assert.Single(_console.Calls, "stop");
+
+        game.GraphicsTuning.Active = null; // OptiScaler.ini could not be written.
+        results.Clear();
+        limiter = Limiter(new string('1', 300), measured: results.Add);
+        limiter.Start(game);
+        await limiter.Watching;
+        Assert.Empty(results);
     }
 
     [Fact]

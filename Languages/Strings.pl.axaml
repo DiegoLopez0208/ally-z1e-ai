@@ -1112,6 +1112,11 @@ Ta wersja nie jest dostępna do pobrania. Sprawdź połączenie internetowe i sp
     <x:String x:Key="TxtAutoResult">Ostatnio: średnio {0} FPS przy limicie {1} W.</x:String>
     <x:String x:Key="TxtOverlayHint">Podczas gry przytrzymaj View, aby zobaczyć FPS i zmienić limity.</x:String>
     <x:String x:Key="TxtOverlayKeys">Zmieniaj krzyżakiem lub prawą gałką. Puść View, aby zamknąć.</x:String>
+    <x:String x:Key="TxtUpscaler">Upscaler</x:String>
+    <x:String x:Key="TxtUpscalerAuto">Auto</x:String>
+    <x:String x:Key="TxtUpscalerHint">Włącz DLSS, FSR lub XeSS w ustawieniach gry. Aplikacja wybierze upscaler i jego jakość.</x:String>
+    <x:String x:Key="TxtUpscalerResult">Ostatnio: {0}, {1} z {2} FPS. Następnie: {3}.</x:String>
+    <x:String x:Key="TxtUpscalerFailed">Nie udało się zmienić OptiScaler.ini.</x:String>
     <x:String x:Key="TxtLimitsFailed">Konsola odrzuciła limit mocy lub FPS.</x:String>
     <x:String x:Key="TxtPlay">Graj</x:String>
     <x:String x:Key="TxtPlayStarting">Uruchamianie {0}…</x:String>

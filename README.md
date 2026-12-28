@@ -37,6 +37,18 @@ Choose **Auto** as the power limit and the app looks for the lowest one that hol
 
 It only changes the power, not the game's graphics settings or upscaler. To check how low it can go, it lets the game drop a few frames for a moment, at most every minute or two. With frame generation, the driver may count generated frames too.
 
+### Automatic upscaler
+
+For games with OptiScaler installed, set **Upscaler** to **Auto** and turn on DLSS, FSR or XeSS in the game's own settings. The app looks for the best image that reaches the game's FPS limit (60 if it has none):
+
+1. It starts with FSR 4 at Quality, or XeSS if the FSR 4 files are not installed.
+2. When you close the game, it compares the average FPS with the target. If it fell short, the next session uses something lighter: Balanced, Performance and then FSR 3.
+3. If fewer pixels do not give more FPS, the processor is the limit and it goes back to the better image. After some good sessions, it tries the better image again.
+
+OptiScaler reads its settings when the game opens, so there is one change per session, and only sessions started with **Play** and at least two minutes long count. Menus count too, so play a normal session. It learns separately for each FPS target and power limit. Turning it off puts back the settings you had.
+
+It is not offered with anti-cheat or frame generation. It does not change the game's own graphics settings, and it does not use the results of the measuring script.
+
 ### Overlay
 
 On the console, hold **View** for half a second in any game of your library to see the FPS, the power limit in force, the battery and the time. While you hold it, move with the D-pad or the right stick to change the limits; they apply at once and are saved for that game. The app must be open, but the game can be started from anywhere.
@@ -79,7 +91,7 @@ Without the app: `measure-fps.zip`, in the same release.
 - [x] TDP and FPS limit per game
 - [x] Automatic power limit for a target FPS
 - [x] Overlay for the gamepad
-- [ ] Optimizer that also chooses the upscaler and its quality from measurements
+- [x] Automatic upscaler and quality
 - [ ] Measure the universal scaler on the 780M
 
 ## Build

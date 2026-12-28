@@ -101,4 +101,15 @@ public class HandheldTests
         limits.Readers.Should().Be(0);
         main.DisposeOverlay();
     }
+
+    [AvaloniaFact]
+    public void AutomaticUpscaler_IsOnlyOfferedWhereItIsSafe()
+    {
+        var main = new MainWindow(new FakeGpuDetectionService(new GpuInfo { Name = "GPU", Vendor = GpuVendor.AMD })) { LimitHardware = new Limits() };
+        main.CanTuneGraphics(new Game { IsOptiscalerInstalled = true }).Should().BeTrue();
+        main.CanTuneGraphics(new Game()).Should().BeFalse();
+        main.CanTuneGraphics(new Game { IsOptiscalerInstalled = true, HasAntiCheat = true }).Should().BeFalse();
+        main.CanTuneGraphics(new Game { IsOptiscalerInstalled = true, IsAmdNrBridgeInstalled = true }).Should().BeFalse();
+        main.CanTuneGraphics(new Game { IsOptiscalerInstalled = true, FrameGenerationSettings = new() { Route = FrameGenerationRoute.OptiFg } }).Should().BeFalse();
+    }
 }

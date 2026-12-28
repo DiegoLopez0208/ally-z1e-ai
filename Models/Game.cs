@@ -203,4 +203,6 @@ public class Game
     public int? FpsLimit { get; set; }
     /// <summary>What the automatic power limit achieved the last time.</summary>
     public AutoPowerResult? AutoPower { get; set; }
+    /// <summary>The automatic upscaler: its choices and what they gave.</summary>
+    public GraphicsTuning? GraphicsTuning { get; set; }
 }

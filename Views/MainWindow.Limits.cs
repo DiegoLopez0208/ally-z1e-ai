@@ -47,11 +47,13 @@ namespace OptiscalerClient.Views
                     SaveLibrary();
                     UpdateSpotlight();
                 }),
+                Measured = RecordGraphics,
                 Log = message => DebugWindow.Log($"[Limits] {message}")
             };
             // Still there: the app or the console stopped while a game was running.
             if (pending != null) Task.Run(_limiter.Restore);
             InitializeOverlay();
+            InitializeGraphics();
 
             Connect("CmbPowerLimit", PowerOptions, (game, value) => game.PowerLimitWatts = value);
             Connect("CmbFpsLimit", GameLimiter.FpsOptions, (game, value) => game.FpsLimit = value);
@@ -80,6 +82,7 @@ namespace OptiscalerClient.Views
             _showingLimits = true;
             Show("CmbPowerLimit", LimitHardware.CanLimitPower, PowerOptions, game.PowerLimitWatts, "TxtPowerLimit", o => DescribePower(game, o));
             Show("CmbFpsLimit", LimitHardware.CanLimitFps, GameLimiter.FpsOptions, game.FpsLimit, "TxtFpsLimit", DescribeFps);
+            ShowUpscaler(game);
             _showingLimits = false;
 
             void Show(string name, bool available, IReadOnlyList<int?> options, int? value, string label, Func<int?, string> describe)

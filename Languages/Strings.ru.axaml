@@ -1107,6 +1107,11 @@
     <x:String x:Key="TxtAutoResult">В прошлый раз: в среднем {0} FPS при лимите {1} Вт.</x:String>
     <x:String x:Key="TxtOverlayHint">Во время игры удерживайте View, чтобы увидеть FPS и изменить лимиты.</x:String>
     <x:String x:Key="TxtOverlayKeys">Меняйте крестовиной или правым стиком. Отпустите View, чтобы закрыть.</x:String>
+    <x:String x:Key="TxtUpscaler">Апскейлер</x:String>
+    <x:String x:Key="TxtUpscalerAuto">Авто</x:String>
+    <x:String x:Key="TxtUpscalerHint">Включите DLSS, FSR или XeSS в настройках игры. Приложение выберет апскейлер и качество.</x:String>
+    <x:String x:Key="TxtUpscalerResult">В прошлый раз: {0}, {1} из {2} FPS. Далее: {3}.</x:String>
+    <x:String x:Key="TxtUpscalerFailed">Не удалось изменить OptiScaler.ini.</x:String>
     <x:String x:Key="TxtLimitsFailed">Консоль отклонила лимит мощности или FPS.</x:String>
     <x:String x:Key="TxtPlay">Играть</x:String>
     <x:String x:Key="TxtPlayStarting">Запуск {0}…</x:String>

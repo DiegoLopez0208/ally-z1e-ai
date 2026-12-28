@@ -184,6 +184,67 @@ namespace OptiscalerClient.Services
             InstallationComponentSettings.ApplyOutputUpscaler(_ini, _backups, _layout, game, gameDir);
         }
 
+        private static readonly (string Section, string Key)[] TunedKeys =
+        [
+            ("UpscaleRatio", "UpscaleRatioOverrideEnabled"), ("UpscaleRatio", "UpscaleRatioOverrideValue"),
+            ("Upscalers", "Dx11Upscaler"), ("Upscalers", "Dx12Upscaler"), ("Upscalers", "VulkanUpscaler"), ("FSR", "UpscalerIndex")
+        ];
+
+        /// <summary>Writes the upscaler and quality that the game's GraphicsTuning chooses, keeping the user's own the first time.</summary>
+        public void ApplyTunedGraphics(Game game, int targetFps)
+        {
+            var tuning = game.GraphicsTuning ?? throw new InvalidOperationException("The automatic upscaler is off.");
+            tuning.Active = null;
+            var (gameDir, ini) = ReadTunedIni(game);
+            if (string.Equals(ini.GetValueOrDefault("FrameGen|Enabled"), "true", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Frame generation is on in OptiScaler.ini, so the frame rate would be misleading.");
+
+            if (tuning.Current == null)
+            {
+                tuning.OriginalIni = TunedKeys.ToDictionary(k => $"{k.Section}|{k.Key}", k => ini.GetValueOrDefault($"{k.Section}|{k.Key}") ?? "auto");
+                tuning.OriginalQuality = game.UpscalingQualitySettings;
+                tuning.OriginalUpscaler = game.OutputUpscalerSettings;
+            }
+            tuning.HasFsr4 = InstallationComponentSettings.HasFsr4IntFallback(ini);
+            var choice = tuning.Next(targetFps, game.PowerLimitWatts);
+            tuning.Current = choice;
+            game.UpscalingQualitySettings = new GameUpscalingQualitySettings { Preset = choice.Quality };
+            game.OutputUpscalerSettings = new GameOutputUpscalerSettings { Backend = choice.Upscaler };
+            InstallationComponentSettings.ApplyUpscalingQuality(_ini, _backups, game, gameDir);
+            InstallationComponentSettings.ApplyOutputUpscaler(_ini, _backups, _layout, game, gameDir);
+            tuning.Active = choice;
+        }
+
+        /// <summary>Undoes ApplyTunedGraphics. What was learned about the game is kept.</summary>
+        public void RestoreTunedGraphics(Game game)
+        {
+            if (game.GraphicsTuning is not { Current: not null } tuning) return;
+            if (game.IsOptiscalerInstalled)
+            {
+                var (gameDir, _) = ReadTunedIni(game);
+                // Through the usual path first, so that the manifest is right too.
+                game.UpscalingQualitySettings = tuning.OriginalQuality ?? new GameUpscalingQualitySettings();
+                game.OutputUpscalerSettings = tuning.OriginalUpscaler ?? new GameOutputUpscalerSettings();
+                InstallationComponentSettings.ApplyUpscalingQuality(_ini, _backups, game, gameDir);
+                InstallationComponentSettings.ApplyOutputUpscaler(_ini, _backups, _layout, game, gameDir);
+                foreach (var (section, key) in TunedKeys)
+                    if (tuning.OriginalIni?.GetValueOrDefault($"{section}|{key}") is { } value) ModifyOptiScalerIni(gameDir, key, value, section);
+            }
+            game.UpscalingQualitySettings = tuning.OriginalQuality;
+            game.OutputUpscalerSettings = tuning.OriginalUpscaler;
+            tuning.Active = null;
+            (tuning.Current, tuning.OriginalIni, tuning.OriginalQuality, tuning.OriginalUpscaler) = (null, null, null, null);
+        }
+
+        private (string GameDir, Dictionary<string, string> Ini) ReadTunedIni(Game game)
+        {
+            var gameDir = DetermineInstallDirectory(game);
+            var path = string.IsNullOrWhiteSpace(gameDir) ? null : ResolveOptiScalerIniPath(gameDir);
+            // Writing would create the file: without it, OptiScaler is not where we think.
+            if (path == null || !File.Exists(path)) throw new FileNotFoundException("OptiScaler.ini was not found.", path);
+            return (gameDir!, InstallationIniEditor.ReadIni(path));
+        }
+
         /// <summary>
         /// Applies just the OptiScaler profile's INI as a narrow patch over the existing installation —
         /// same "no DLLs touched, no re-download" shape as ApplyUpscalingQualitySettings/

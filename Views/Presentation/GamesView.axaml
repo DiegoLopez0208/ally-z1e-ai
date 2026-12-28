@@ -386,6 +386,7 @@
                                  <Button Name="BtnSpotlightManage" Classes="BtnSecondary" Focusable="False" Padding="22,9" Content="{DynamicResource TxtManageGame}" Click="BtnManage_Click"/>
                                  <Button Name="BtnSpotlightScaler" Classes="BtnSecondary" Focusable="False" Padding="18,9" Content="{DynamicResource TxtRouteOpenScaler}" Click="BtnSpotlightScaler_Click"/>
                                  <ComboBox Name="CmbPowerLimit" IsVisible="False" MinWidth="150" VerticalAlignment="Center"/>
+                                 <ComboBox Name="CmbUpscaler" IsVisible="False" MinWidth="150" VerticalAlignment="Center"/>
                                  <ComboBox Name="CmbFpsLimit" IsVisible="False" MinWidth="150" VerticalAlignment="Center"/>
                              </WrapPanel>
                          </StackPanel>

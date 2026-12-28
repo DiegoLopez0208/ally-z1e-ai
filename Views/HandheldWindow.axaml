@@ -118,6 +118,14 @@
                            HorizontalAlignment="Left"
                            Foreground="{StaticResource BrTextSecondary}"/>
                 <StackPanel Name="PnlLimits" Margin="-12,10,0,0" HorizontalAlignment="Left">
+                    <Border Name="RowUpscaler" Classes="Limit">
+                        <Grid ColumnDefinitions="190,Auto,160,Auto">
+                            <TextBlock Text="{DynamicResource TxtUpscaler}" FontSize="18" VerticalAlignment="Center"/>
+                            <Button Name="BtnUpscalerLess" Grid.Column="1" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M8 0 L0 8 L8 16 Z" Width="10" Height="14"/></Button>
+                            <TextBlock Name="TxtUpscalerMode" Grid.Column="2" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Button Name="BtnUpscalerMore" Grid.Column="3" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M0 0 L8 8 L0 16 Z" Width="10" Height="14"/></Button>
+                        </Grid>
+                    </Border>
                     <Border Name="RowPower" Classes="Limit">
                         <Grid ColumnDefinitions="190,Auto,160,Auto">
                             <TextBlock Text="{DynamicResource TxtPowerLimit}" FontSize="18" VerticalAlignment="Center"/>

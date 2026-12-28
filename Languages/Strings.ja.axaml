@@ -1108,6 +1108,11 @@
     <x:String x:Key="TxtAutoResult">前回の平均: {0} FPS、電力制限 {1} W。</x:String>
     <x:String x:Key="TxtOverlayHint">プレイ中に View を長押しすると、FPS の確認と制限の変更ができます。</x:String>
     <x:String x:Key="TxtOverlayKeys">十字キーまたは右スティックで変更。View を離すと閉じます。</x:String>
+    <x:String x:Key="TxtUpscaler">アップスケーラー</x:String>
+    <x:String x:Key="TxtUpscalerAuto">自動</x:String>
+    <x:String x:Key="TxtUpscalerHint">ゲームの設定で DLSS、FSR、XeSS のいずれかを有効にしてください。アップスケーラーと品質はアプリが選びます。</x:String>
+    <x:String x:Key="TxtUpscalerResult">前回: {0}、{2} FPS 中 {1} FPS。次回: {3}。</x:String>
+    <x:String x:Key="TxtUpscalerFailed">OptiScaler.ini を変更できませんでした。</x:String>
     <x:String x:Key="TxtLimitsFailed">本体が電力または FPS の制限を拒否しました。</x:String>
     <x:String x:Key="TxtPlay">プレイ</x:String>
     <x:String x:Key="TxtPlayStarting">{0} を起動しています…</x:String>

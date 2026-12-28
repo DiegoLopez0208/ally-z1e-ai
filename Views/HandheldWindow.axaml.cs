@@ -115,7 +115,7 @@ namespace OptiscalerClient.Views
         // 0 is the shelf; the limits go up from it.
         private int _row;
 
-        private Border[] LimitRows() => new[] { "RowFpsLimit", "RowPower" }
+        private Border[] LimitRows() => new[] { "RowFpsLimit", "RowPower", "RowUpscaler" }
             .Select(name => this.FindControl<Border>(name)!).Where(row => row.IsVisible).ToArray();
 
         private void ShowLimits()
@@ -123,8 +123,11 @@ namespace OptiscalerClient.Views
             if (_main == null || Selected is not { } game) return;
             this.FindControl<Border>("RowPower")!.IsVisible = _main.LimitHardware.CanLimitPower;
             this.FindControl<Border>("RowFpsLimit")!.IsVisible = _main.LimitHardware.CanLimitFps;
+            this.FindControl<Border>("RowUpscaler")!.IsVisible = _main.CanTuneGraphics(game);
+            this.FindControl<TextBlock>("TxtUpscalerMode")!.Text = _main.DescribeUpscaler(game);
             this.FindControl<TextBlock>("TxtPower")!.Text = _main.DescribePower(game, game.PowerLimitWatts);
             this.FindControl<TextBlock>("TxtFpsLimit")!.Text = _main.DescribeFps(game.FpsLimit);
+            ChangeRow(0); // Not every game has all the rows.
         }
 
         private void ChangeRow(int step)
@@ -138,20 +141,21 @@ namespace OptiscalerClient.Views
         {
             var rows = LimitRows();
             if (_row == 0 || _row > rows.Length) Move(step);
-            else ChangeLimit(rows[_row - 1].Name == "RowPower", step);
+            else ChangeLimit(rows[_row - 1].Name!["Row".Length..], step);
         }
 
-        private void ChangeLimit(bool power, int step)
+        private void ChangeLimit(string row, int step)
         {
             if (_main == null || Selected is not { } game) return;
-            _main.StepLimit(game, power, step);
+            if (row == "Upscaler") _main.SetAutoUpscaler(game, step > 0);
+            else _main.StepLimit(game, row == "Power", step);
             ShowSelected();
         }
 
         private void BtnLimit_Click(object? sender, RoutedEventArgs e)
         {
             var name = ((Button)sender!).Name!;
-            ChangeLimit(name.StartsWith("BtnPower"), name.EndsWith("More") ? +1 : -1);
+            ChangeLimit(name["Btn".Length..^4], name.EndsWith("More") ? +1 : -1);
         }
 
         /// <summary>Always reports the button as handled: nothing here uses the dialog's Tab navigation.</summary>

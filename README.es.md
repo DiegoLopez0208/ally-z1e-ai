@@ -39,6 +39,18 @@ Elegí **Auto** como límite de energía y la app busca el más bajo que sostien
 
 Solo cambia la energía, no los gráficos del juego ni el upscaler. Para saber cuánto puede bajar deja caer unos cuadros por un momento, como mucho cada uno o dos minutos. Con generación de cuadros, el driver puede contar también los generados.
 
+### Upscaler automático
+
+En los juegos con OptiScaler instalado, poné **Upscaler** en **Auto** y activá DLSS, FSR o XeSS en las opciones del propio juego. La app busca la mejor imagen que llega al límite de FPS del juego (60 si no tiene):
+
+1. Empieza con FSR 4 en Quality, o XeSS si no están instalados los archivos de FSR 4.
+2. Al cerrar el juego compara el promedio de FPS con el objetivo. Si no llegó, la próxima partida usa algo más liviano: Balanced, Performance y después FSR 3.
+3. Si con menos píxeles no hay más FPS, el límite es el procesador y vuelve a la mejor imagen. Después de varias partidas buenas, prueba de nuevo la imagen mejor.
+
+OptiScaler lee su configuración al abrir el juego, así que hay un cambio por partida, y solo cuentan las iniciadas con **Jugar** y de al menos dos minutos. Los menús también cuentan, así que jugá una partida normal. Aprende por separado para cada objetivo de FPS y límite de energía. Al apagarlo vuelve la configuración que tenías.
+
+No se ofrece con anti-cheat ni con generación de cuadros. No cambia las opciones gráficas del juego y no usa los resultados del script de medición.
+
 ### Overlay
 
 En la consola, mantené **View** medio segundo en cualquier juego de tu biblioteca para ver los FPS, el límite de energía en uso, la batería y la hora. Mientras lo mantenés, la cruceta o el stick derecho cambian los límites; se aplican al instante y quedan guardados para ese juego. La app tiene que estar abierta, pero el juego se puede iniciar desde cualquier lado.
@@ -81,7 +93,7 @@ Sin la app: `measure-fps.zip`, en el mismo release.
 - [x] TDP y límite de FPS por juego
 - [x] Energía automática para un objetivo de FPS
 - [x] Overlay para el mando
-- [ ] Optimizador que además elija el upscaler y su calidad según las mediciones
+- [x] Upscaler y calidad automáticos
 - [ ] Medir el escalador universal en la 780M
 
 ## Compilar

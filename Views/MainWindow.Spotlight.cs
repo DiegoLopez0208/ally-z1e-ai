@@ -96,7 +96,7 @@ namespace OptiscalerClient.Views
             _spotlightCompatibility.TryGetForGame(game.Name, out var entry);
             var route = UpscaleRouteHelper.Recommend(game, entry, game.HasAntiCheat);
             return new GameSummary(
-                ManageGameWindow.DescribeRoute(route) + DescribeAutoResult(game),
+                (DescribeTuning(game) ?? ManageGameWindow.DescribeRoute(route)) + DescribeAutoResult(game),
                 GameLaunchHelper.Resolve(game, GameLaunchHelper.EpicManifests) != null,
                 ManageGameWindow.CanOpenScaler(route),
                 BestMeasurement(_measurements, game));
@@ -125,6 +125,7 @@ namespace OptiscalerClient.Views
             if (GameLaunchHelper.Resolve(game, GameLaunchHelper.EpicManifests) is not { } target) return false;
             try
             {
+                await PrepareGraphicsAsync(game);
                 // Before the game: some only read the driver's FPS cap when they open.
                 if (!await Task.Run(() => _limiter!.Start(game)))
                     ShowSecondaryToast(GetResourceString("TxtLimitsFailed", "The console refused the power or FPS limit."));

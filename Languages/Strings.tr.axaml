@@ -1106,6 +1106,11 @@ Bu sürüm indirilemez. İnternet bağlantınızı kontrol edip daha sonra tekra
     <x:String x:Key="TxtAutoResult">Son sefer: ortalama {1} W sınırla {0} FPS.</x:String>
     <x:String x:Key="TxtOverlayHint">Oynarken FPS'yi görmek ve sınırları değiştirmek için View tuşunu basılı tutun.</x:String>
     <x:String x:Key="TxtOverlayKeys">Yön tuşları veya sağ çubukla değiştirin. Kapatmak için View tuşunu bırakın.</x:String>
+    <x:String x:Key="TxtUpscaler">Ölçekleyici</x:String>
+    <x:String x:Key="TxtUpscalerAuto">Otomatik</x:String>
+    <x:String x:Key="TxtUpscalerHint">Oyun ayarlarından DLSS, FSR veya XeSS'i açın. Ölçekleyiciyi ve kalitesini uygulama seçer.</x:String>
+    <x:String x:Key="TxtUpscalerResult">Son sefer: {0}, {1}/{2} FPS. Sıradaki: {3}.</x:String>
+    <x:String x:Key="TxtUpscalerFailed">OptiScaler.ini değiştirilemedi.</x:String>
     <x:String x:Key="TxtLimitsFailed">Konsol güç veya FPS sınırını reddetti.</x:String>
     <x:String x:Key="TxtPlay">Oyna</x:String>
     <x:String x:Key="TxtPlayStarting">{0} başlatılıyor…</x:String>

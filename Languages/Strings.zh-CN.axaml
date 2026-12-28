@@ -1107,6 +1107,11 @@
     <x:String x:Key="TxtAutoResult">上次平均：{0} FPS，功耗限制 {1} W。</x:String>
     <x:String x:Key="TxtOverlayHint">游戏中按住 View 可查看 FPS 并更改限制。</x:String>
     <x:String x:Key="TxtOverlayKeys">用方向键或右摇杆更改。松开 View 关闭。</x:String>
+    <x:String x:Key="TxtUpscaler">超分技术</x:String>
+    <x:String x:Key="TxtUpscalerAuto">自动</x:String>
+    <x:String x:Key="TxtUpscalerHint">请在游戏设置中开启 DLSS、FSR 或 XeSS。应用会选择超分技术及其质量。</x:String>
+    <x:String x:Key="TxtUpscalerResult">上次：{0}，{1}/{2} FPS。下次：{3}。</x:String>
+    <x:String x:Key="TxtUpscalerFailed">无法修改 OptiScaler.ini。</x:String>
     <x:String x:Key="TxtLimitsFailed">设备拒绝了功耗或 FPS 限制。</x:String>
     <x:String x:Key="TxtPlay">开始游戏</x:String>
     <x:String x:Key="TxtPlayStarting">正在启动 {0}…</x:String>

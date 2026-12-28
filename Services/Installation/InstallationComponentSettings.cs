@@ -15,6 +15,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using OptiscalerClient.Helpers;
@@ -139,6 +140,10 @@ public static class InstallationComponentSettings
             _ => ResolveUpscalersFromAppliedProfile(backups, game, gameDir, layout)
         };
 
+        // On "auto", every GPU but RDNA 4 gets FSR 3: keep the index that ConfigureFsr4IntFallback needs.
+        if (settings.Backend == OutputUpscalerBackend.Fsr4 && HasFsr4IntFallback(InstallationIniEditor.ReadIni(layout.ResolveOptiScalerIniPathInstance(gameDir))))
+            values.upscalerIndex = "0";
+
         ini.Modify(gameDir, "Dx11Upscaler", values.dx11, "Upscalers");
         ini.Modify(gameDir, "Dx12Upscaler", values.dx12, "Upscalers");
         ini.Modify(gameDir, "VulkanUpscaler", values.vulkan, "Upscalers");
@@ -154,6 +159,9 @@ public static class InstallationComponentSettings
 
         AppServices.Diagnostics.Log($"[OutputUpscaler] Applied {settings.Backend} after the selected profile for {game.Name}; restart required.");
     }
+
+    /// <summary>Whether the FSR 4 INT8 files were set up in this installation.</summary>
+    public static bool HasFsr4IntFallback(IReadOnlyDictionary<string, string> ini) => ini.GetValueOrDefault("FSR|Fsr4ForceModel") == "2";
 
     /// <summary>Default re-resolves the Upscalers keys from the profile currently applied to this
     /// game (recorded on the manifest) by generating that profile's INI in memory and reading it.</summary>

@@ -1112,6 +1112,11 @@ Deze versie is niet beschikbaar om te downloaden. Controleer uw internetverbindi
     <x:String x:Key="TxtAutoResult">Vorige keer: gemiddeld {0} FPS met een limiet van {1} W.</x:String>
     <x:String x:Key="TxtOverlayHint">Houd tijdens het spelen View ingedrukt om de FPS te zien en de limieten te wijzigen.</x:String>
     <x:String x:Key="TxtOverlayKeys">Wijzig met de D-pad of de rechterstick. Laat View los om te sluiten.</x:String>
+    <x:String x:Key="TxtUpscaler">Upscaler</x:String>
+    <x:String x:Key="TxtUpscalerAuto">Auto</x:String>
+    <x:String x:Key="TxtUpscalerHint">Zet DLSS, FSR of XeSS aan in de spelinstellingen. De app kiest de upscaler en de kwaliteit.</x:String>
+    <x:String x:Key="TxtUpscalerResult">Vorige keer: {0}, {1} van {2} FPS. Volgende: {3}.</x:String>
+    <x:String x:Key="TxtUpscalerFailed">OptiScaler.ini kon niet worden gewijzigd.</x:String>
     <x:String x:Key="TxtLimitsFailed">De console weigerde de vermogens- of FPS-limiet.</x:String>
     <x:String x:Key="TxtPlay">Spelen</x:String>
     <x:String x:Key="TxtPlayStarting">{0} wordt gestart…</x:String>

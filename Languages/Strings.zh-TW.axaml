@@ -1108,6 +1108,11 @@
     <x:String x:Key="TxtAutoResult">上次平均：{0} FPS，功耗限制 {1} W。</x:String>
     <x:String x:Key="TxtOverlayHint">遊戲中按住 View 可查看 FPS 並變更限制。</x:String>
     <x:String x:Key="TxtOverlayKeys">用方向鍵或右搖桿變更。放開 View 關閉。</x:String>
+    <x:String x:Key="TxtUpscaler">升頻技術</x:String>
+    <x:String x:Key="TxtUpscalerAuto">自動</x:String>
+    <x:String x:Key="TxtUpscalerHint">請在遊戲設定中開啟 DLSS、FSR 或 XeSS。應用程式會選擇升頻技術及其品質。</x:String>
+    <x:String x:Key="TxtUpscalerResult">上次：{0}，{1}/{2} FPS。下次：{3}。</x:String>
+    <x:String x:Key="TxtUpscalerFailed">無法修改 OptiScaler.ini。</x:String>
     <x:String x:Key="TxtLimitsFailed">裝置拒絕了功耗或 FPS 限制。</x:String>
     <x:String x:Key="TxtPlay">開始遊戲</x:String>
     <x:String x:Key="TxtPlayStarting">正在啟動 {0}…</x:String>
