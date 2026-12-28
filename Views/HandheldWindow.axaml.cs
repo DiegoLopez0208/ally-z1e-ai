@@ -123,8 +123,8 @@ namespace OptiscalerClient.Views
             if (_main == null || Selected is not { } game) return;
             this.FindControl<Border>("RowPower")!.IsVisible = _main.LimitHardware.CanLimitPower;
             this.FindControl<Border>("RowFpsLimit")!.IsVisible = _main.LimitHardware.CanLimitFps;
-            this.FindControl<TextBlock>("TxtPower")!.Text = _main.DescribeLimit(game.PowerLimitWatts, "W");
-            this.FindControl<TextBlock>("TxtFpsLimit")!.Text = _main.DescribeLimit(game.FpsLimit, "FPS");
+            this.FindControl<TextBlock>("TxtPower")!.Text = _main.DescribePower(game, game.PowerLimitWatts);
+            this.FindControl<TextBlock>("TxtFpsLimit")!.Text = _main.DescribeFps(game.FpsLimit);
         }
 
         private void ChangeRow(int step)
@@ -144,10 +144,10 @@ namespace OptiscalerClient.Views
         private void ChangeLimit(bool power, int step)
         {
             if (_main == null || Selected is not { } game) return;
-            if (power) game.PowerLimitWatts = Next(GameLimiter.PowerOptions, game.PowerLimitWatts, step);
+            if (power) game.PowerLimitWatts = Next(_main.PowerOptions, game.PowerLimitWatts, step);
             else game.FpsLimit = Next(GameLimiter.FpsOptions, game.FpsLimit, step);
             _main.SaveLibrary();
-            ShowLimits();
+            ShowSelected();
         }
 
         private static int? Next(IReadOnlyList<int?> options, int? current, int step) =>

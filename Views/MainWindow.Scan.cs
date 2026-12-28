@@ -291,6 +291,7 @@ namespace OptiscalerClient.Views
                             scannedGame.LastPlayed = existing.LastPlayed;
                             scannedGame.PowerLimitWatts = existing.PowerLimitWatts;
                             scannedGame.FpsLimit = existing.FpsLimit;
+                            scannedGame.AutoPower = existing.AutoPower;
                         }
 
                         // HideWithoutUpscaler: add the game but mark it hidden

@@ -49,6 +49,7 @@ namespace OptiscalerClient.Services
                 if (ADL2_Main_Control_Create(Allocate, 1, out _adl) == 0) _adapter = FindIntegratedGpu();
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException) { }
+            CanReadFps = ReadsFrameRate();
             CanLimitFps = HandheldHelper.IsThisDevice() && ReadsFps;
         }
 
@@ -85,6 +86,26 @@ namespace OptiscalerClient.Services
             if (_adapter < 0) return false;
             if (fps <= 0) return ADL2_FPS_Settings_Reset(_adl, _adapter) == 0;
             return ADL2_FPS_Settings_Set(_adl, _adapter, new FpsInput { Global = 1, AcCurrent = fps, DcCurrent = fps }) == 0;
+        }
+
+        public bool CanReadFps { get; }
+
+        // The driver counts the frames of the main screen, whichever program draws them.
+        public void StartReadingFps() => ADL2_Adapter_FrameMetrics_Start(_adl, _adapter, 0);
+        public double ReadFps() => ADL2_Adapter_FrameMetrics_Get(_adl, _adapter, 0, out var fps) == 0 ? fps : 0;
+        public void StopReadingFps() => ADL2_Adapter_FrameMetrics_Stop(_adl, _adapter, 0);
+
+        private bool ReadsFrameRate()
+        {
+            if (_adapter < 0) return false;
+            try
+            {
+                if (ADL2_Adapter_FrameMetrics_Start(_adl, _adapter, 0) != 0) return false;
+                var reads = ADL2_Adapter_FrameMetrics_Get(_adl, _adapter, 0, out _) == 0;
+                StopReadingFps();
+                return reads;
+            }
+            catch (EntryPointNotFoundException) { return false; }
         }
 
         private bool Set(uint device, int value) => Call(SetDevice, device, value) == 1;
@@ -164,6 +185,15 @@ namespace OptiscalerClient.Services
 
         [DllImport("atiadlxx.dll")]
         private static extern int ADL2_FPS_Settings_Set(nint context, int adapter, FpsInput settings);
+
+        [DllImport("atiadlxx.dll")]
+        private static extern int ADL2_Adapter_FrameMetrics_Start(nint context, int adapter, int screen);
+
+        [DllImport("atiadlxx.dll")]
+        private static extern int ADL2_Adapter_FrameMetrics_Get(nint context, int adapter, int screen, out float fps);
+
+        [DllImport("atiadlxx.dll")]
+        private static extern int ADL2_Adapter_FrameMetrics_Stop(nint context, int adapter, int screen);
 
         [DllImport("atiadlxx.dll")]
         private static extern int ADL2_FPS_Settings_Reset(nint context, int adapter);

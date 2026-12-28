@@ -37,6 +37,9 @@ public enum GamePlatform
     Custom = 9
 }
 
+/// <summary>Averages of one session. Watts are the limit in force, not the power the console drew.</summary>
+public sealed record AutoPowerResult(int TargetFps, double Fps, double Watts);
+
 public class Game
 {
     public string Name { get; set; } = string.Empty;
@@ -198,4 +201,6 @@ public class Game
     /// <summary>Applied while the game runs; null leaves the console's own setting.</summary>
     public int? PowerLimitWatts { get; set; }
     public int? FpsLimit { get; set; }
+    /// <summary>What the automatic power limit achieved the last time.</summary>
+    public AutoPowerResult? AutoPower { get; set; }
 }

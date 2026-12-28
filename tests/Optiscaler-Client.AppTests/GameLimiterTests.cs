@@ -19,6 +19,11 @@ public class GameLimiterTests(ITestOutputHelper output)
         public bool CanLimitFps { get; init; } = true;
         public int? Mode { get; init; } = 1;
         public int Fps { get; set; }
+        public bool CanReadFps { get; init; } = true;
+        public double Screen { get; set; } = 60;
+        public void StartReadingFps() => Calls.Add("read");
+        public double ReadFps() => Screen;
+        public void StopReadingFps() => Calls.Add("stop");
         public int? ReadPowerMode() => Mode;
         public bool SetPower(int watts) { Calls.Add($"{watts} W"); return true; }
         public bool ResetPower(int mode) { Calls.Add($"mode {mode}"); return true; }
@@ -32,12 +37,14 @@ public class GameLimiterTests(ITestOutputHelper output)
     private bool? _charger = false;
 
     /// <summary>One character per check: '1' the game is running, '0' it is not, 's' the console slept, 'c' the charger changed.</summary>
-    private GameLimiter Limiter(string timeline, Console_? console = null, LimitSnapshot? pending = null)
+    private GameLimiter Limiter(string timeline, Console_? console = null, LimitSnapshot? pending = null, Action<AutoPowerResult>? tuned = null, bool inFront = true)
     {
         var step = 0;
         return new GameLimiter(console ?? _console, _saved.Add, _ => step < timeline.Length && timeline[step] != '0', pending)
         {
             Now = () => _time,
+            IsInFront = _ => inFront,
+            Tuned = (_, result) => tuned?.Invoke(result),
             OnCharger = () => _charger,
             Delay = (time, token) =>
             {
@@ -94,6 +101,52 @@ public class GameLimiterTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public async Task Auto_CapsAtTheTarget_LowersThePower_AndReportsTheSession()
+    {
+        var results = new List<AutoPowerResult>();
+        var limiter = Limiter(new string('1', 300), tuned: results.Add);
+        limiter.Start(new Game { Name = "Game", PowerLimitWatts = GameLimiter.Auto });
+        await limiter.Watching;
+        Assert.Equal(["15 W", "60 FPS", "read", "15 W", "13 W"], _console.Calls[..5]);
+        Assert.Contains("7 W", _console.Calls);
+        Assert.Equal(["stop", "mode 1", "0 FPS"], _console.Calls[^3..]);
+        var result = Assert.Single(results);
+        Assert.Equal((60, 60d), (result.TargetFps, result.Fps));
+        Assert.InRange(result.Watts, 7, 12);
+    }
+
+    [Fact]
+    public async Task Auto_StartsWhereItEndedLastTime_UnlessTheTargetChanged()
+    {
+        var game = new Game { PowerLimitWatts = GameLimiter.Auto, FpsLimit = 45, AutoPower = new AutoPowerResult(45, 45, 10.6) };
+        var limiter = Limiter("");
+        limiter.Start(game);
+        await limiter.Watching;
+        game.FpsLimit = 60;
+        limiter.Start(game);
+        await limiter.Watching;
+        Assert.Equal(["11 W", "15 W"], _console.Calls.FindAll(c => c.EndsWith('W')));
+    }
+
+    [Fact]
+    public async Task Auto_IgnoresTheScreenWhileAnotherWindowIsInFront()
+    {
+        _console.Screen = 5;
+        var limiter = Limiter(new string('1', 60), inFront: false);
+        limiter.Start(new Game { PowerLimitWatts = GameLimiter.Auto });
+        await limiter.Watching;
+        Assert.All(_console.Calls.FindAll(c => c.EndsWith('W')), c => Assert.Equal("15 W", c));
+    }
+
+    [Fact]
+    public void Auto_WithoutAFrameRateToRead_LeavesThePowerAlone()
+    {
+        var console = new Console_ { CanReadFps = false };
+        Assert.True(Limiter("1", console).Start(new Game { PowerLimitWatts = GameLimiter.Auto }));
+        Assert.Empty(console.Calls);
+    }
+
+    [Fact]
     public void WithoutLimits_NothingIsTouched()
     {
         Assert.True(Limiter("1").Start(Limited(null, null)));
@@ -129,6 +182,7 @@ public class GameLimiterTests(ITestOutputHelper output)
     [Fact]
     public void GameProcesses_AreMatchedByFolderOrName()
     {
+        if (!OperatingSystem.IsWindows()) return; // Windows paths.
         var game = new Game { InstallPath = @"C:\Games\Elden Ring", ExecutablePath = @"C:\Games\Elden Ring\Game\eldenring.exe" };
         Assert.True(GameProcessHelper.Belongs(game, "start_protected_game", @"c:\games\elden ring\Game\start_protected_game.exe"));
         Assert.True(GameProcessHelper.Belongs(game, "EldenRing", null));
@@ -141,6 +195,10 @@ public class GameLimiterTests(ITestOutputHelper output)
     {
         var hardware = new AllyLimitHardware();
         output.WriteLine($"power {hardware.CanLimitPower}, mode {hardware.ReadPowerMode()}, FPS readable {hardware.ReadsFps}, offered {hardware.CanLimitFps}, current {hardware.ReadFpsLimit()}");
+        hardware.StartReadingFps();
+        System.Threading.Thread.Sleep(1500);
+        output.WriteLine($"frame rate readable {hardware.CanReadFps}, now {hardware.ReadFps():0.0}");
+        hardware.StopReadingFps();
         output.WriteLine($"self {GameProcessHelper.IsRunning(new Game { InstallPath = System.IO.Path.GetDirectoryName(Environment.ProcessPath)! })}");
         if (!HandheldHelper.IsThisDevice()) Assert.False(hardware.CanLimitPower || hardware.CanLimitFps);
     }

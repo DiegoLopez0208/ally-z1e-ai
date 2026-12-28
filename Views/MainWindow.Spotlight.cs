@@ -96,7 +96,7 @@ namespace OptiscalerClient.Views
             _spotlightCompatibility.TryGetForGame(game.Name, out var entry);
             var route = UpscaleRouteHelper.Recommend(game, entry, game.HasAntiCheat);
             return new GameSummary(
-                ManageGameWindow.DescribeRoute(route),
+                ManageGameWindow.DescribeRoute(route) + DescribeAutoResult(game),
                 GameLaunchHelper.Resolve(game, GameLaunchHelper.EpicManifests) != null,
                 ManageGameWindow.CanOpenScaler(route),
                 BestMeasurement(_measurements, game));

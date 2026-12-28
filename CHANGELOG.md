@@ -1,3 +1,16 @@
+#### [0.6.0] ####
+
+# What's Changed
+
+New automatic power limit: it looks for the lowest power that holds the FPS you choose, while you play.
+
+# Changelog
+
+### New Features
+
+- **Auto** in the power limit of each game (ROG Ally). It reads the frame rate every second, raises the limit when the game slows down and lowers it when there is room. The target is the game's FPS limit, or 60.
+- After a session of two minutes or more, the game shows its average FPS and power limit. The next session starts from there.
+
 #### [0.5.0] ####
 
 # What's Changed

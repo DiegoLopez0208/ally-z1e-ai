@@ -35,6 +35,12 @@ namespace OptiscalerClient.Helpers
         /// <summary>The driver's frame rate cap; 0 means off.</summary>
         int ReadFpsLimit();
         bool SetFpsLimit(int fps);
+        /// <summary>Whether the driver can tell the frame rate, which the automatic power limit needs.</summary>
+        bool CanReadFps { get; }
+        void StartReadingFps();
+        /// <summary>Frames per second on screen, or 0 if unknown.</summary>
+        double ReadFps();
+        void StopReadingFps();
     }
 
     /// <summary>What to put back when the game closes. Null parts were not changed.</summary>
@@ -48,13 +54,25 @@ namespace OptiscalerClient.Helpers
     {
         // 30 W is what ASUS itself allows on the charger.
         public const int MinWatts = 7, MaxWatts = 30;
-        public static readonly IReadOnlyList<int?> PowerOptions = [null, 7, 10, 13, 15, 18, 20, 25, 30];
+
+        /// <summary>Stored as the power limit of a game: the lowest one that holds its frame rate, see <see cref="PowerTuner"/>.</summary>
+        public const int Auto = 0;
+
+        // On battery the console does not go over 25 W.
+        private const int MaxWattsOnBattery = 25, FirstAutoWatts = 15, DefaultAutoFps = 60;
+        // Shorter sessions are mostly menus and loading.
+        private const int ReadingsWorthSaving = 120;
+
+        public static readonly IReadOnlyList<int?> PowerOptions = [null, Auto, 7, 10, 13, 15, 18, 20, 25, 30];
         public static readonly IReadOnlyList<int?> FpsOptions = [null, 30, 40, 45, 50, 60, 75, 90, 120];
 
         /// <summary>ASUS's "Performance" mode, used when the previous one could not be read.</summary>
         private const int BalancedMode = 0;
         private static readonly TimeSpan Poll = TimeSpan.FromSeconds(3);
         private static readonly TimeSpan StartTimeout = TimeSpan.FromMinutes(5);
+
+        /// <summary>The frame rate that the automatic limit holds: the game's own limit, or 60.</summary>
+        public static int AutoTarget(Game game) => game.FpsLimit ?? DefaultAutoFps;
 
         private readonly Lock _lock = new();
         private LimitSnapshot? _previous = pending;
@@ -64,6 +82,10 @@ namespace OptiscalerClient.Helpers
         internal Func<DateTime> Now { get; init; } = () => DateTime.UtcNow;
         internal Func<bool?> OnCharger { get; init; } = () => null;
         internal Action<string> Log { get; init; } = _ => { };
+        /// <summary>Whether the game is the window in front: only then is the frame rate on screen its own.</summary>
+        internal Func<Game, bool> IsInFront { get; init; } = _ => true;
+        /// <summary>Called when a session with the automatic limit ends.</summary>
+        internal Action<Game, AutoPowerResult> Tuned { get; init; } = (_, _) => { };
         internal Task Watching { get; private set; } = Task.CompletedTask;
 
         /// <summary>Call right before starting the game. False if a limit was refused; the game can start anyway.</summary>
@@ -75,7 +97,10 @@ namespace OptiscalerClient.Helpers
                 Restore();
 
                 var watts = hardware.CanLimitPower ? game.PowerLimitWatts : null;
-                var fps = hardware.CanLimitFps ? game.FpsLimit : null;
+                var auto = watts == Auto && hardware.CanReadFps;
+                if (watts == Auto) watts = auto ? FirstWatts(game) : null;
+                // Without a cap the game would spend the power on frames over the target.
+                var fps = hardware.CanLimitFps ? game.FpsLimit ?? (auto ? AutoTarget(game) : null) : null;
                 if (watts == null && fps == null) return true;
 
                 _previous = new LimitSnapshot(
@@ -86,7 +111,7 @@ namespace OptiscalerClient.Helpers
                 var accepted = (watts == null || SetPower(watts.Value)) & (fps == null || hardware.SetFpsLimit(fps.Value));
                 Log($"{game.Name}: {watts?.ToString() ?? "-"} W, {fps?.ToString() ?? "-"} FPS, accepted: {accepted}");
                 _watch = new CancellationTokenSource();
-                Watching = WatchAsync(game, watts, _watch.Token);
+                Watching = WatchAsync(game, watts, auto ? new PowerTuner(AutoTarget(game), watts!.Value, MinWatts, MaxWatts) : null, _watch.Token);
                 return accepted;
             }
         }
@@ -116,9 +141,36 @@ namespace OptiscalerClient.Helpers
 
         private bool SetPower(int watts) => watts is >= MinWatts and <= MaxWatts && hardware.SetPower(watts);
 
-        private async Task WatchAsync(Game game, int? watts, CancellationToken token)
+        /// <summary>Where the last session with the same target ended up, to skip the search.</summary>
+        private static int FirstWatts(Game game) =>
+            game.AutoPower is { } last && last.TargetFps == AutoTarget(game) ? Math.Clamp((int)Math.Round(last.Watts), MinWatts, MaxWatts) : FirstAutoWatts;
+
+        /// <summary>One poll. With the automatic limit, it also takes a reading each second and follows the tuner.</summary>
+        private async Task WaitAsync(Game game, PowerTuner? tuner, CancellationToken token)
+        {
+            if (tuner == null)
+            {
+                await Delay(Poll, token).ConfigureAwait(false);
+                return;
+            }
+            for (var i = 0; i < Poll.TotalSeconds; i++)
+            {
+                await Delay(TimeSpan.FromSeconds(1), token).ConfigureAwait(false);
+                tuner.Max = OnCharger() == false ? MaxWattsOnBattery : MaxWatts;
+                var before = tuner.Watts;
+                if (!IsInFront(game) || tuner.Read(hardware.ReadFps(), Now()) == before) continue;
+                lock (_lock)
+                {
+                    token.ThrowIfCancellationRequested();
+                    SetPower(tuner.Watts);
+                }
+            }
+        }
+
+        private async Task WatchAsync(Game game, int? watts, PowerTuner? tuner, CancellationToken token)
         {
             await Task.Yield();
+            if (tuner != null) hardware.StartReadingFps();
             try
             {
                 var deadline = Now() + StartTimeout;
@@ -134,9 +186,9 @@ namespace OptiscalerClient.Helpers
                         lock (_lock)
                         {
                             token.ThrowIfCancellationRequested();
-                            SetPower(limit);
+                            SetPower(tuner?.Watts ?? limit);
                         }
-                    await Delay(Poll, token).ConfigureAwait(false);
+                    await WaitAsync(game, tuner, token).ConfigureAwait(false);
                     polls++;
                     var (time, plugged) = (Now(), OnCharger());
                     if (time - last > Poll * 6 || plugged != charger) polls = 0;
@@ -147,6 +199,16 @@ namespace OptiscalerClient.Helpers
             }
             catch (OperationCanceledException) { return; }
             catch (Exception ex) { Log($"Stopped watching {game.Name}: {ex.Message}"); }
+            finally
+            {
+                if (tuner != null)
+                {
+                    hardware.StopReadingFps();
+                    Log($"{game.Name}: {tuner.AverageFps:0.0} FPS with {tuner.AverageWatts:0.0} W, {tuner.Readings} readings");
+                    if (tuner.Readings >= ReadingsWorthSaving)
+                        Tuned(game, new AutoPowerResult(AutoTarget(game), Math.Round(tuner.AverageFps, 1), Math.Round(tuner.AverageWatts, 1)));
+                }
+            }
 
             lock (_lock)
                 if (!token.IsCancellationRequested) Restore();

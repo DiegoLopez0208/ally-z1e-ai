@@ -19,6 +19,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Threading;
 using OptiscalerClient.Helpers;
 using OptiscalerClient.Models;
 using OptiscalerClient.Services;
@@ -39,12 +40,19 @@ namespace OptiscalerClient.Views
             _limiter = new GameLimiter(LimitHardware, SaveLimitsToRestore, GameProcessHelper.IsRunning, pending)
             {
                 OnCharger = BatteryHelper.OnCharger,
+                IsInFront = GameProcessHelper.IsInFront,
+                Tuned = (game, result) => Dispatcher.UIThread.Post(() =>
+                {
+                    game.AutoPower = result;
+                    SaveLibrary();
+                    UpdateSpotlight();
+                }),
                 Log = message => DebugWindow.Log($"[Limits] {message}")
             };
             // Still there: the app or the console stopped while a game was running.
             if (pending != null) Task.Run(_limiter.Restore);
 
-            Connect("CmbPowerLimit", GameLimiter.PowerOptions, (game, value) => game.PowerLimitWatts = value);
+            Connect("CmbPowerLimit", PowerOptions, (game, value) => game.PowerLimitWatts = value);
             Connect("CmbFpsLimit", GameLimiter.FpsOptions, (game, value) => game.FpsLimit = value);
         }
 
@@ -62,28 +70,46 @@ namespace OptiscalerClient.Views
                 if (_showingLimits || combo.SelectedIndex < 0 || _spotlightGame is not { } game) return;
                 set(game, options[combo.SelectedIndex]);
                 SaveLibrary();
+                UpdateSpotlight(); // The automatic limit follows the FPS limit.
             };
         }
 
         private void ShowLimits(Game game)
         {
             _showingLimits = true;
-            Show("CmbPowerLimit", LimitHardware.CanLimitPower, GameLimiter.PowerOptions, game.PowerLimitWatts, "TxtPowerLimit", "W");
-            Show("CmbFpsLimit", LimitHardware.CanLimitFps, GameLimiter.FpsOptions, game.FpsLimit, "TxtFpsLimit", "FPS");
+            Show("CmbPowerLimit", LimitHardware.CanLimitPower, PowerOptions, game.PowerLimitWatts, "TxtPowerLimit", o => DescribePower(game, o));
+            Show("CmbFpsLimit", LimitHardware.CanLimitFps, GameLimiter.FpsOptions, game.FpsLimit, "TxtFpsLimit", DescribeFps);
             _showingLimits = false;
 
-            void Show(string name, bool available, IReadOnlyList<int?> options, int? value, string label, string unit)
+            void Show(string name, bool available, IReadOnlyList<int?> options, int? value, string label, Func<int?, string> describe)
             {
                 var combo = this.FindControl<ComboBox>(name)!;
                 combo.IsVisible = available;
                 if (!available || combo.IsDropDownOpen) return;
                 // Written again each time because the language can change.
-                combo.ItemsSource = options.Select(o => o == null ? $"{GetResourceString(label, label)}: {DescribeLimit(o, unit)}" : DescribeLimit(o, unit)).ToList();
+                combo.ItemsSource = options.Select(o => o == null ? $"{GetResourceString(label, label)}: {describe(o)}" : describe(o)).ToList();
                 combo.SelectedIndex = options.ToList().IndexOf(value);
             }
         }
 
-        internal string DescribeLimit(int? value, string unit) =>
+        /// <summary>The automatic limit is only offered when the frame rate can be read.</summary>
+        internal IReadOnlyList<int?> PowerOptions => field ??= LimitHardware.CanReadFps
+            ? GameLimiter.PowerOptions
+            : GameLimiter.PowerOptions.Where(o => o != GameLimiter.Auto).ToList();
+
+        internal string DescribePower(Game game, int? watts) => watts == GameLimiter.Auto
+            ? string.Format(GetResourceString("TxtLimitAuto", "Auto, {0} FPS"), GameLimiter.AutoTarget(game))
+            : DescribeLimit(watts, "W");
+
+        internal string DescribeFps(int? fps) => DescribeLimit(fps, "FPS");
+
+        /// <summary>What the automatic limit achieved the last time, or nothing if it is off or the target changed.</summary>
+        private string DescribeAutoResult(Game game) =>
+            game is { PowerLimitWatts: GameLimiter.Auto, AutoPower: { } last } && last.TargetFps == GameLimiter.AutoTarget(game)
+                ? "\n" + string.Format(GetResourceString("TxtAutoResult", "Last time: {0} FPS with a {1} W limit, on average."), $"{last.Fps:0}", $"{last.Watts:0.#}")
+                : "";
+
+        private string DescribeLimit(int? value, string unit) =>
             value is { } number ? $"{number} {unit}" : GetResourceString("TxtLimitDefault", "Default");
 
         internal void SaveLibrary() => _persistenceService.SaveGames(_allGames);

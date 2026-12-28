@@ -31,7 +31,13 @@ Cada juego puede tener su límite de energía (TDP, de 7 a 30 W, solo ROG Ally) 
 Se aplican al iniciar el juego desde esta app y se deshacen al cerrarlo, así que hay que dejar la app abierta mientras jugás. Usan los drivers de ASUS y AMD, sin permisos de administrador y sin tocar el juego.
 
 - Si usás el modo **Manual** de Armoury Crate, sus watts no se pueden leer: al terminar la consola vuelve al modo Manual, pero quizás tengas que poner tus watts otra vez.
-- Cambiar el modo en Armoury Crate mientras jugás reemplaza el límite del juego.
+- Cambiar el modo en Armoury Crate mientras jugás reemplaza el límite del juego (con **Auto**, hasta su próximo cambio).
+
+### Energía automática
+
+Elegí **Auto** como límite de energía y la app busca el más bajo que sostiene el límite de FPS del juego (60 si no tiene). Lee los FPS del driver de AMD cada segundo: si el juego se frena, sube el límite en unos segundos; si sostiene el objetivo, lo baja de a poco. Si más energía no da más cuadros, deja de subirla. Llega a 30 W enchufada y a 25 W con batería.
+
+Solo cambia la energía, no los gráficos del juego ni el upscaler. Para saber cuánto puede bajar deja caer unos cuadros por un momento, como mucho cada uno o dos minutos. Con generación de cuadros, el driver puede contar también los generados.
 
 ## Juegos sin FSR, DLSS ni XeSS
 
@@ -64,7 +70,8 @@ Sin la app: `measure-fps.zip`, en el mismo release.
 
 - [ ] Medir nativo, FSR 3, FSR 4 INT8 y XeFG a 15 W y 25 W
 - [x] TDP y límite de FPS por juego
-- [ ] Optimizador que busque la configuración de menor consumo para un objetivo de FPS
+- [x] Energía automática para un objetivo de FPS
+- [ ] Optimizador que además elija el upscaler y su calidad según las mediciones
 - [ ] Medir el escalador universal en la 780M
 - [ ] Overlay con gamepad
 

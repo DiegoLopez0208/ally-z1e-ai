@@ -1108,6 +1108,8 @@ Esta versão não está disponível para download. Verifique sua conexão com a 
     <x:String x:Key="TxtPowerLimit">Limite de energia</x:String>
     <x:String x:Key="TxtFpsLimit">Limite de FPS</x:String>
     <x:String x:Key="TxtLimitDefault">Padrão</x:String>
+    <x:String x:Key="TxtLimitAuto">Auto, {0} FPS</x:String>
+    <x:String x:Key="TxtAutoResult">Última vez: {0} FPS com um limite de {1} W, em média.</x:String>
     <x:String x:Key="TxtLimitsFailed">O console recusou o limite de energia ou de FPS.</x:String>
     <x:String x:Key="TxtPlay">Jogar</x:String>
     <x:String x:Key="TxtPlayStarting">Iniciando {0}…</x:String>

@@ -369,7 +369,7 @@
                              <TextBlock Name="TxtSpotlightRoute"
                                         FontSize="{StaticResource FontSizeBodyLarge}"
                                         TextWrapping="Wrap"
-                                        MaxLines="2"
+                                        MaxLines="3"
                                         MaxWidth="620"
                                         HorizontalAlignment="Left"
                                         Margin="0,0,0,12"

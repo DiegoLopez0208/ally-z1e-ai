@@ -31,6 +31,12 @@ namespace OptiscalerClient.Helpers
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
         private static extern bool QueryFullProcessImageNameW(nint process, uint flags, StringBuilder name, ref int size);
 
+        [DllImport("user32.dll")]
+        private static extern nint GetForegroundWindow();
+
+        [DllImport("user32.dll")]
+        private static extern uint GetWindowThreadProcessId(nint window, out int id);
+
         [DllImport("kernel32.dll")]
         private static extern bool CloseHandle(nint handle);
 
@@ -42,6 +48,15 @@ namespace OptiscalerClient.Helpers
                 using (process)
                     found = found || Belongs(game, process.ProcessName, ImagePath(process.Id));
             return found;
+        }
+
+        /// <summary>True when the window in front belongs to the game.</summary>
+        public static bool IsInFront(Game game)
+        {
+            if (!OperatingSystem.IsWindows() || GetForegroundWindow() is var window && window == 0) return false;
+            _ = GetWindowThreadProcessId(window, out var id);
+            var path = ImagePath(id);
+            return Belongs(game, Path.GetFileNameWithoutExtension(path) ?? "", path);
         }
 
         internal static bool Belongs(Game game, string processName, string? path)

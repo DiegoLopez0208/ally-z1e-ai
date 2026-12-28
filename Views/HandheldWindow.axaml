@@ -113,13 +113,13 @@
                 <TextBlock Name="TxtRoute"
                            FontSize="20"
                            TextWrapping="Wrap"
-                           MaxLines="2"
+                           MaxLines="3"
                            MaxWidth="720"
                            HorizontalAlignment="Left"
                            Foreground="{StaticResource BrTextSecondary}"/>
                 <StackPanel Name="PnlLimits" Margin="-12,10,0,0" HorizontalAlignment="Left">
                     <Border Name="RowPower" Classes="Limit">
-                        <Grid ColumnDefinitions="190,Auto,130,Auto">
+                        <Grid ColumnDefinitions="190,Auto,160,Auto">
                             <TextBlock Text="{DynamicResource TxtPowerLimit}" FontSize="18" VerticalAlignment="Center"/>
                             <Button Name="BtnPowerLess" Grid.Column="1" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M8 0 L0 8 L8 16 Z" Width="10" Height="14"/></Button>
                             <TextBlock Name="TxtPower" Grid.Column="2" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -127,7 +127,7 @@
                         </Grid>
                     </Border>
                     <Border Name="RowFpsLimit" Classes="Limit">
-                        <Grid ColumnDefinitions="190,Auto,130,Auto">
+                        <Grid ColumnDefinitions="190,Auto,160,Auto">
                             <TextBlock Text="{DynamicResource TxtFpsLimit}" FontSize="18" VerticalAlignment="Center"/>
                             <Button Name="BtnFpsLimitLess" Grid.Column="1" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M8 0 L0 8 L8 16 Z" Width="10" Height="14"/></Button>
                             <TextBlock Name="TxtFpsLimit" Grid.Column="2" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>

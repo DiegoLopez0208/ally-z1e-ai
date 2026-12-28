@@ -29,7 +29,13 @@ Each game can have its own power limit (TDP, 7 to 30 W, ROG Ally only) and FPS l
 They apply when you start the game from this app and are undone when it closes, so keep the app open while you play. They use the ASUS and AMD drivers, without administrator rights and without touching the game.
 
 - If you use the **Manual** mode of Armoury Crate, its custom watts cannot be read: afterwards the console returns to Manual mode, but you may have to set your watts again.
-- Changing the mode in Armoury Crate while you play replaces the game's limit.
+- Changing the mode in Armoury Crate while you play replaces the game's limit (with **Auto**, until its next change).
+
+### Automatic power
+
+Choose **Auto** as the power limit and the app looks for the lowest one that holds the game's FPS limit (60 if it has none). It reads the frame rate from the AMD driver every second: if the game slows down it raises the limit in a few seconds, and if it holds the target it lowers it little by little. If more power does not bring more frames, it stops raising it. It goes up to 30 W plugged in and 25 W on battery.
+
+It only changes the power, not the game's graphics settings or upscaler. To check how low it can go, it lets the game drop a few frames for a moment, at most every minute or two. With frame generation, the driver may count generated frames too.
 
 ## Games without FSR, DLSS or XeSS
 
@@ -62,7 +68,8 @@ Without the app: `measure-fps.zip`, in the same release.
 
 - [ ] Measure native, FSR 3, FSR 4 INT8 and XeFG at 15 W and 25 W
 - [x] TDP and FPS limit per game
-- [ ] Optimizer that finds the lowest power draw for a target FPS
+- [x] Automatic power limit for a target FPS
+- [ ] Optimizer that also chooses the upscaler and its quality from measurements
 - [ ] Measure the universal scaler on the 780M
 - [ ] Gamepad overlay
 
