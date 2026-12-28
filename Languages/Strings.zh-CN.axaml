@@ -1090,6 +1090,13 @@
     <x:String x:Key="TxtPromptNewProfileTitle">New Profile</x:String>
     <x:String x:Key="TxtPromptNewProfileLabel">Enter a name for the new profile:</x:String>
     <!-- Anti-cheat warnings, FSR runtime version, OptiScaler.ini verification -->
+    <x:String x:Key="TxtRouteTitle">推荐方案</x:String>
+    <x:String x:Key="TxtRouteNative">游戏自带超分辨率技术。请安装 OptiScaler 并选择 FSR 4。</x:String>
+    <x:String x:Key="TxtRouteLuma">Luma 支持的 Unreal Engine 游戏。请先安装 Luma，再安装 OptiScaler。</x:String>
+    <x:String x:Key="TxtRouteMod">列表标记为兼容，但文件夹中未找到超分辨率组件。可能需要模组：请查看该游戏的指南。</x:String>
+    <x:String x:Key="TxtRouteUniversal">没有可替换的超分辨率组件。请使用通用缩放器：它不会修改游戏。</x:String>
+    <x:String x:Key="TxtRouteAntiCheat">检测到反作弊。请使用游戏自带选项或通用缩放器，不要添加 DLL。</x:String>
+    <x:String x:Key="TxtRouteOpenScaler">打开通用缩放器</x:String>
     <x:String x:Key="TxtAntiCheatTitle">检测到反作弊</x:String>
     <x:String x:Key="TxtAntiCheatDesc">此游戏使用反作弊保护。注入 OptiScaler 或替换 DLL 可能导致你的账号在在线模式中被封禁。风险自负。</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} 使用反作弊保护。&#x0a;&#x0a;注入 OptiScaler 或替换 DLL 可能导致你的账号在在线模式中被封禁。仅在离线游玩或游戏官方允许时继续。&#x0a;&#x0a;仍要安装吗？</x:String>

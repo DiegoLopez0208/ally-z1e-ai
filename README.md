@@ -13,6 +13,10 @@ Las versiones nuevas se bajan solas y se instalan en el próximo arranque.
 
 **No usar OptiScaler en juegos con anti-cheat:** inyecta una DLL y puede causar un baneo.
 
+## Juegos sin FSR, DLSS ni XeSS
+
+La ventana de cada juego muestra la **ruta recomendada**. Si no hay nada que OptiScaler pueda reemplazar, ofrece el [escalador universal](escalador/README.md): agranda el juego con IA desde afuera, sin tocar sus archivos.
+
 ## Medir rendimiento
 
 1. Bajar y extraer `medir-fps.zip` del mismo release.
@@ -24,6 +28,7 @@ Mide 30 segundos y agrega una fila a `Documentos\AllyZ1E-mediciones\resumen.csv`
 ## Qué cambia respecto del original
 
 - Reconoce las Radeon 740M/760M/780M para los builds FSR 4 SDK INT8.
+- Recomienda por juego entre OptiScaler, Luma, un mod o el escalador universal.
 - Instalador y actualización automática (Velopack). Solo se publica para Windows.
 - Datos en `%AppData%\AllyZ1EAI`, separados del original.
 
@@ -32,6 +37,7 @@ Mide 30 segundos y agrega una fila a `Documentos\AllyZ1E-mediciones\resumen.csv`
 - [ ] Medir nativo, FSR 3, FSR 4 INT8 y XeFG a 15 W y 25 W
 - [ ] TDP y límite de FPS por juego
 - [ ] Optimizador que busque la configuración de menor consumo para un objetivo de FPS
+- [ ] Medir el escalador universal en la 780M
 - [ ] Overlay con gamepad
 
 ## Compilar

@@ -1091,6 +1091,13 @@
     <x:String x:Key="TxtPromptNewProfileTitle">New Profile</x:String>
     <x:String x:Key="TxtPromptNewProfileLabel">Enter a name for the new profile:</x:String>
     <!-- Anti-cheat warnings, FSR runtime version, OptiScaler.ini verification -->
+    <x:String x:Key="TxtRouteTitle">推奨される方法</x:String>
+    <x:String x:Key="TxtRouteNative">ゲームに独自のアップスケーラーがあります。OptiScaler をインストールして FSR 4 を選択してください。</x:String>
+    <x:String x:Key="TxtRouteLuma">Luma 対応の Unreal Engine ゲームです。先に Luma、次に OptiScaler をインストールしてください。</x:String>
+    <x:String x:Key="TxtRouteMod">互換性ありと記載されていますが、フォルダーにアップスケーラーが見つかりません。MOD が必要な場合があります。ゲームのガイドを確認してください。</x:String>
+    <x:String x:Key="TxtRouteUniversal">置き換えるアップスケーラーがありません。ゲームを変更しないユニバーサルスケーラーを使用してください。</x:String>
+    <x:String x:Key="TxtRouteAntiCheat">アンチチートを検出しました。ゲーム内の設定またはユニバーサルスケーラーを使用し、DLL は追加しないでください。</x:String>
+    <x:String x:Key="TxtRouteOpenScaler">ユニバーサルスケーラーを開く</x:String>
     <x:String x:Key="TxtAntiCheatTitle">アンチチートを検出しました</x:String>
     <x:String x:Key="TxtAntiCheatDesc">このゲームはアンチチート保護を使用しています。OptiScalerの注入やDLLの差し替えは、オンラインモードでアカウントBANの原因になる可能性があります。自己責任で使用してください。</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0}はアンチチート保護を使用しています。&#x0a;&#x0a;OptiScalerの注入やDLLの差し替えは、オンラインモードでアカウントBANの原因になる可能性があります。オフラインでプレイする場合、またはゲームが公式に許可している場合のみ続行してください。&#x0a;&#x0a;それでもインストールしますか？</x:String>

@@ -1098,6 +1098,13 @@
     <x:String x:Key="TxtPromptNewProfileTitle">Новий профіль</x:String>
     <x:String x:Key="TxtPromptNewProfileLabel">Введіть назву для нового профілю:</x:String>
     <!-- Anti-cheat warnings, FSR runtime version, OptiScaler.ini verification -->
+    <x:String x:Key="TxtRouteTitle">Рекомендований спосіб</x:String>
+    <x:String x:Key="TxtRouteNative">Гра має власний апскейлер. Встановіть OptiScaler і виберіть FSR 4.</x:String>
+    <x:String x:Key="TxtRouteLuma">Гра на Unreal Engine з підтримкою Luma. Спершу встановіть Luma, потім OptiScaler.</x:String>
+    <x:String x:Key="TxtRouteMod">Позначена як сумісна, але апскейлера в папці не знайдено. Можливо, потрібен мод: дивіться посібник до гри.</x:String>
+    <x:String x:Key="TxtRouteUniversal">Немає апскейлера для заміни. Використовуйте універсальний масштабувальник: він не змінює гру.</x:String>
+    <x:String x:Key="TxtRouteAntiCheat">Виявлено античит. Використовуйте налаштування гри або універсальний масштабувальник. Не додавайте DLL.</x:String>
+    <x:String x:Key="TxtRouteOpenScaler">Відкрити універсальний масштабувальник</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Виявлено античит</x:String>
     <x:String x:Key="TxtAntiCheatDesc">Ця гра використовує захист античитом. Впровадження OptiScaler або заміна DLL може призвести до бану облікового запису в онлайн-режимах. Використовуйте на свій ризик.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} використовує захист античитом.&#x0a;&#x0a;Впровадження OptiScaler або заміна DLL може призвести до бану облікового запису в онлайн-режимах. Продовжуйте лише якщо граєте офлайн або гра офіційно це дозволяє.&#x0a;&#x0a;Все одно встановити?</x:String>

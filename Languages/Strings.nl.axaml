@@ -1095,6 +1095,13 @@ Deze versie is niet beschikbaar om te downloaden. Controleer uw internetverbindi
     <x:String x:Key="TxtPromptNewProfileTitle">New Profile</x:String>
     <x:String x:Key="TxtPromptNewProfileLabel">Enter a name for the new profile:</x:String>
     <!-- Anti-cheat warnings, FSR runtime version, OptiScaler.ini verification -->
+    <x:String x:Key="TxtRouteTitle">Aanbevolen route</x:String>
+    <x:String x:Key="TxtRouteNative">Het spel heeft een eigen upscaler. Installeer OptiScaler en kies FSR 4.</x:String>
+    <x:String x:Key="TxtRouteLuma">Unreal Engine-spel dat Luma ondersteunt. Installeer eerst Luma en daarna OptiScaler.</x:String>
+    <x:String x:Key="TxtRouteMod">Staat als compatibel vermeld, maar er is geen upscaler in de map gevonden. Mogelijk is een mod nodig: bekijk de gids van het spel.</x:String>
+    <x:String x:Key="TxtRouteUniversal">Geen upscaler om te vervangen. Gebruik de universele scaler: die wijzigt het spel niet.</x:String>
+    <x:String x:Key="TxtRouteAntiCheat">Anti-cheat gedetecteerd. Gebruik de opties van het spel of de universele scaler. Voeg geen DLL's toe.</x:String>
+    <x:String x:Key="TxtRouteOpenScaler">Universele scaler openen</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Anti-cheat gedetecteerd</x:String>
     <x:String x:Key="TxtAntiCheatDesc">Deze game gebruikt anti-cheatbeveiliging. OptiScaler injecteren of DLL's vervangen kan ertoe leiden dat je account in online modi wordt verbannen. Gebruik op eigen risico.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} gebruikt anti-cheatbeveiliging.&#x0a;&#x0a;OptiScaler injecteren of DLL's vervangen kan ertoe leiden dat je account in online modi wordt verbannen. Ga alleen door als je offline speelt of de game het officieel toestaat.&#x0a;&#x0a;Toch installeren?</x:String>

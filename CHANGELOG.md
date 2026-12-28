@@ -1,3 +1,17 @@
+#### [0.2.0] ####
+
+# What's Changed
+
+Suma una opción para juegos sin FSR, DLSS ni XeSS.
+
+# Changelog
+
+### New Features
+
+- Ruta recomendada por juego: OptiScaler, Luma, un mod o el escalador universal.
+- Escalador universal con IA: agranda un juego en ventana sin tocar sus archivos. Se usa con mando.
+- `Medir-escalador.cmd` mide cuánto le cuesta a la GPU.
+
 #### [0.1.1] ####
 
 # What's Changed

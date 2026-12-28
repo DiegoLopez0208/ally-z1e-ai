@@ -504,6 +504,30 @@
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
+                            <!-- Best way to upscale this game (UpscaleRouteHelper) -->
+                            <Border Name="PanelRoute"
+                                    BorderBrush="{StaticResource BrAccent}"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="10,6"
+                                    Margin="0,8,0,0"
+                                    IsVisible="False">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{DynamicResource TxtRouteTitle}"
+                                               Foreground="{StaticResource BrAccent}"
+                                               FontWeight="SemiBold"
+                                               FontSize="{StaticResource FontSizeBody}"/>
+                                    <TextBlock Name="TxtRoute"
+                                               Foreground="{StaticResource BrTextSecondary}"
+                                               TextWrapping="Wrap"
+                                               FontSize="{StaticResource FontSizeCaption}"/>
+                                    <Button Name="BtnOpenScaler"
+                                            Content="{DynamicResource TxtRouteOpenScaler}"
+                                            Click="BtnOpenScaler_Click"
+                                            Margin="0,4,0,0"
+                                            IsVisible="False"/>
+                                </StackPanel>
+                            </Border>
                             <!-- Anti-cheat detection (AntiCheatHelper) - same warning look as PanelModdedWarning -->
                             <Border Name="EasyAntiCheat"
                                     Background="#2E2410"

@@ -56,6 +56,8 @@ jobs:
           dotnet test tests/Optiscaler-Client.Tests/Optiscaler-Client.Tests.csproj -c Release
           dotnet test tests/Optiscaler-Client.AppTests/Optiscaler-Client.AppTests.csproj -c Release
           powershell -NoProfile -ExecutionPolicy Bypass -File tools/bench/probar.ps1
+          cargo test --release --locked --manifest-path escalador/Cargo.toml
+          cargo build --release --locked --manifest-path escalador/Cargo.toml
 
       # Not single-file: Velopack ships small delta updates only when files stay separate.
       - name: Build installer
@@ -65,6 +67,8 @@ jobs:
         run: |
           dotnet tool install --global vpk --version "$VPK_VERSION"
           dotnet publish OptiscalerClient.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o publish
+          mkdir publish/escalador
+          cp escalador/target/release/z1e-escalador.exe escalador/Medir-escalador.cmd publish/escalador/
           # The first release has nothing to build a delta against.
           vpk download github --repoUrl "https://github.com/$GITHUB_REPOSITORY" --token "$GH_TOKEN" -o velopack || echo "No previous release."
           vpk pack --packId AllyZ1EAI --packVersion "$VERSION" --packDir publish --mainExe OptiscalerClient.exe \

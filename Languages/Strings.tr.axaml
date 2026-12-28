@@ -1089,6 +1089,13 @@ Bu sürüm indirilemez. İnternet bağlantınızı kontrol edip daha sonra tekra
     <x:String x:Key="TxtPromptNewProfileTitle">Yeni Profil</x:String>
     <x:String x:Key="TxtPromptNewProfileLabel">Yeni profil için bir ad girin:</x:String>
     <!-- Anti-cheat warnings, FSR runtime version, OptiScaler.ini verification -->
+    <x:String x:Key="TxtRouteTitle">Önerilen yöntem</x:String>
+    <x:String x:Key="TxtRouteNative">Oyunun kendi ölçekleyicisi var. OptiScaler'ı kurun ve FSR 4'ü seçin.</x:String>
+    <x:String x:Key="TxtRouteLuma">Luma'nın desteklediği bir Unreal Engine oyunu. Önce Luma'yı, sonra OptiScaler'ı kurun.</x:String>
+    <x:String x:Key="TxtRouteMod">Uyumlu olarak listeleniyor, ancak klasörde ölçekleyici bulunamadı. Mod gerekebilir: oyunun kılavuzuna bakın.</x:String>
+    <x:String x:Key="TxtRouteUniversal">Değiştirilecek ölçekleyici yok. Evrensel ölçekleyiciyi kullanın: oyuna dokunmaz.</x:String>
+    <x:String x:Key="TxtRouteAntiCheat">Hile önleyici tespit edildi. Oyunun kendi seçeneklerini veya evrensel ölçekleyiciyi kullanın. DLL eklemeyin.</x:String>
+    <x:String x:Key="TxtRouteOpenScaler">Evrensel ölçekleyiciyi aç</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Hile önleyici tespit edildi</x:String>
     <x:String x:Key="TxtAntiCheatDesc">Bu oyun hile önleyici koruma kullanıyor. OptiScaler enjekte etmek veya DLL değiştirmek çevrimiçi modlarda hesabınızın yasaklanmasına yol açabilir. Riski size aittir.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} hile önleyici koruma kullanıyor.&#x0a;&#x0a;OptiScaler enjekte etmek veya DLL değiştirmek çevrimiçi modlarda hesabınızın yasaklanmasına yol açabilir. Yalnızca çevrimdışı oynuyorsanız veya oyun resmi olarak izin veriyorsa devam edin.&#x0a;&#x0a;Yine de yüklensin mi?</x:String>

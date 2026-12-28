@@ -1095,6 +1095,13 @@ Cette version n'est pas disponible en téléchargement. Vérifiez votre connexio
     <x:String x:Key="TxtPromptNewProfileTitle">New Profile</x:String>
     <x:String x:Key="TxtPromptNewProfileLabel">Enter a name for the new profile:</x:String>
     <!-- Anti-cheat warnings, FSR runtime version, OptiScaler.ini verification -->
+    <x:String x:Key="TxtRouteTitle">Méthode recommandée</x:String>
+    <x:String x:Key="TxtRouteNative">Le jeu possède son propre upscaler. Installez OptiScaler et choisissez FSR 4.</x:String>
+    <x:String x:Key="TxtRouteLuma">Jeu Unreal Engine pris en charge par Luma. Installez d'abord Luma, puis OptiScaler.</x:String>
+    <x:String x:Key="TxtRouteMod">Indiqué comme compatible, mais aucun upscaler trouvé dans le dossier. Un mod peut être nécessaire : consultez le guide du jeu.</x:String>
+    <x:String x:Key="TxtRouteUniversal">Aucun upscaler à remplacer. Utilisez l'upscaler universel : il ne modifie pas le jeu.</x:String>
+    <x:String x:Key="TxtRouteAntiCheat">Anti-triche détecté. Utilisez les options du jeu ou l'upscaler universel. N'ajoutez pas de DLL.</x:String>
+    <x:String x:Key="TxtRouteOpenScaler">Ouvrir l'upscaler universel</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Anti-triche détecté</x:String>
     <x:String x:Key="TxtAntiCheatDesc">Ce jeu utilise une protection anti-triche. Injecter OptiScaler ou remplacer des DLL peut entraîner le bannissement de votre compte dans les modes en ligne. À utiliser à vos risques et périls.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} utilise une protection anti-triche.&#x0a;&#x0a;Injecter OptiScaler ou remplacer des DLL peut entraîner le bannissement de votre compte dans les modes en ligne. Ne continuez que si vous jouez hors ligne ou si le jeu l'autorise officiellement.&#x0a;&#x0a;Installer quand même ?</x:String>

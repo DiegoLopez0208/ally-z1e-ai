@@ -93,6 +93,7 @@ namespace OptiscalerClient.Views
             {
                 pnlFound.IsVisible = false;
                 _compatEntry = null;
+                UpdateRoute();
                 if (CompatibilityListService.IsRefreshInProgress)
                 {
                     ShowCompatibilityListFetchingState();
@@ -106,6 +107,7 @@ namespace OptiscalerClient.Views
 
             StopWaitingForCompatibilityRefresh();
             _compatEntry = entry;
+            UpdateRoute();
             var hasWikiPage = !string.IsNullOrEmpty(entry.WikiPageSlug);
 
             // Show whatever's already cached immediately, even if stale — never make the user

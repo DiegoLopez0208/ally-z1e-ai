@@ -133,11 +133,13 @@ namespace OptiscalerClient.Views
         }
 
         private bool _antiCheatFound;
+        private bool _antiCheatChecked;
 
         private async void CheckIfAntiCheat()
         {
             var installPath = _game?.InstallPath;
             _antiCheatFound = await Task.Run(() => AntiCheatHelper.IsPresent(installPath));
+            _antiCheatChecked = true;
             var anticheatPanel = this.FindControl<Border>("EasyAntiCheat");
 
             if (anticheatPanel != null)
@@ -145,6 +147,36 @@ namespace OptiscalerClient.Views
                 anticheatPanel.IsVisible = _antiCheatFound;
                 anticheatPanel.IsEnabled = _antiCheatFound;
             }
+            UpdateRoute();
+        }
+
+        private void UpdateRoute()
+        {
+            var panel = this.FindControl<Border>("PanelRoute");
+            var text = this.FindControl<TextBlock>("TxtRoute");
+            if (!_antiCheatChecked || panel == null || text == null) return;
+            var route = UpscaleRouteHelper.Recommend(_game, _compatEntry, _antiCheatFound);
+            text.Text = route switch
+            {
+                UpscaleRoute.Native => GetResourceString("TxtRouteNative", "The game has its own upscaler. Install OptiScaler and choose FSR 4."),
+                UpscaleRoute.Luma => GetResourceString("TxtRouteLuma", "Install Luma first, then OptiScaler."),
+                UpscaleRoute.Mod => GetResourceString("TxtRouteMod", "It may need a mod: check the game's guide."),
+                UpscaleRoute.AntiCheat => GetResourceString("TxtRouteAntiCheat", "Anti-cheat detected. Do not add DLLs."),
+                _ => GetResourceString("TxtRouteUniversal", "Use the universal scaler: it does not touch the game."),
+            };
+            var button = this.FindControl<Button>("BtnOpenScaler");
+            if (button != null)
+                button.IsVisible = (route is UpscaleRoute.Universal or UpscaleRoute.AntiCheat) && File.Exists(ScalerPath);
+            panel.IsVisible = true;
+        }
+
+        // Built from /escalador; only the Windows release bundles it.
+        private static string ScalerPath => System.IO.Path.Combine(AppContext.BaseDirectory, "escalador", "z1e-escalador.exe");
+
+        private void BtnOpenScaler_Click(object? sender, RoutedEventArgs e)
+        {
+            try { Process.Start(new ProcessStartInfo(ScalerPath) { UseShellExecute = true })?.Dispose(); }
+            catch (Exception ex) { DebugWindow.Log($"[Scaler] Could not start: {ex.Message}"); }
         }
 
         /// <summary>True when there's no anti-cheat, or the user explicitly accepted the ban risk.</summary>
