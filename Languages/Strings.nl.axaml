@@ -1102,6 +1102,17 @@ Deze versie is niet beschikbaar om te downloaden. Controleer uw internetverbindi
     <x:String x:Key="TxtRouteUniversal">Geen upscaler om te vervangen. Gebruik de universele scaler: die wijzigt het spel niet.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Anti-cheat gedetecteerd. Gebruik de opties van het spel of de universele scaler. Voeg geen DLL's toe.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Universele scaler openen</x:String>
+    <x:String x:Key="TxtHistTitle">Prestatiegeschiedenis</x:String>
+    <x:String x:Key="TxtHistDesc">Mediaan van de metingen per spel en technologie</x:String>
+    <x:String x:Key="TxtHistEmpty">Nog geen metingen. Open een spel en gebruik Nieuwe meting.</x:String>
+    <x:String x:Key="TxtHistNew">Nieuwe meting</x:String>
+    <x:String x:Key="TxtHistFolder">Map openen</x:String>
+    <x:String x:Key="TxtHistRefresh">Vernieuwen</x:String>
+    <x:String x:Key="TxtHistBest">Beste prestaties: {0}</x:String>
+    <x:String x:Key="TxtHistReal">Echte FPS</x:String>
+    <x:String x:Key="TxtHistLow">1% laag</x:String>
+    <x:String x:Key="TxtHistRuns">Metingen</x:String>
+    <x:String x:Key="TxtHistFew">Sommige rijen hebben minder dan 3 metingen: het resultaat kan veranderen.</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Anti-cheat gedetecteerd</x:String>
     <x:String x:Key="TxtAntiCheatDesc">Deze game gebruikt anti-cheatbeveiliging. OptiScaler injecteren of DLL's vervangen kan ertoe leiden dat je account in online modi wordt verbannen. Gebruik op eigen risico.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} gebruikt anti-cheatbeveiliging.&#x0a;&#x0a;OptiScaler injecteren of DLL's vervangen kan ertoe leiden dat je account in online modi wordt verbannen. Ga alleen door als je offline speelt of de game het officieel toestaat.&#x0a;&#x0a;Toch installeren?</x:String>

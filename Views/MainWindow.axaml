@@ -331,6 +331,7 @@
                 <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
                     <RadioButton Name="NavHelp" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xF639;" ToolTip.Tip="{DynamicResource TxtAboutTitle}" Click="NavHelp_Click"/>
                     <RadioButton Name="NavSettings" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xF6AA;" ToolTip.Tip="{DynamicResource TxtSettingsTitle}" Click="NavSettings_Click"/>
+                    <RadioButton Name="NavHistory" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xE45E;" ToolTip.Tip="{DynamicResource TxtHistTitle}" Click="NavHistory_Click"/>
                 </StackPanel>
             </Grid>
         </Border>

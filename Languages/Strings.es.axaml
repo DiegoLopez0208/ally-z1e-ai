@@ -1106,6 +1106,17 @@ Esta versión no está disponible para descarga. Verificá tu conexión a intern
     <x:String x:Key="TxtRouteUniversal">No hay upscaler para reemplazar. Usá el escalador universal: no toca el juego.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Anti-cheat detectado. Usá las opciones del propio juego o el escalador universal. No agregues DLL.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Abrir escalador universal</x:String>
+    <x:String x:Key="TxtHistTitle">Historial de rendimiento</x:String>
+    <x:String x:Key="TxtHistDesc">Mediana de las corridas por juego y tecnología</x:String>
+    <x:String x:Key="TxtHistEmpty">Todavía no hay mediciones. Abrí un juego y usá Nueva medición.</x:String>
+    <x:String x:Key="TxtHistNew">Nueva medición</x:String>
+    <x:String x:Key="TxtHistFolder">Abrir carpeta</x:String>
+    <x:String x:Key="TxtHistRefresh">Actualizar</x:String>
+    <x:String x:Key="TxtHistBest">Mejor rendimiento: {0}</x:String>
+    <x:String x:Key="TxtHistReal">FPS reales</x:String>
+    <x:String x:Key="TxtHistLow">1% bajo</x:String>
+    <x:String x:Key="TxtHistRuns">Corridas</x:String>
+    <x:String x:Key="TxtHistFew">Hay filas con menos de 3 corridas: el resultado puede cambiar.</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Anti-cheat detectado</x:String>
     <x:String x:Key="TxtAntiCheatDesc">Este juego usa protección anti-cheat. Inyectar OptiScaler o reemplazar DLLs puede hacer que baneen tu cuenta en modos online. Usalo bajo tu propio riesgo.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} usa protección anti-cheat.&#x0a;&#x0a;Inyectar OptiScaler o reemplazar DLLs puede hacer que baneen tu cuenta en modos online. Continuá solo si jugás offline o si el juego lo permite oficialmente.&#x0a;&#x0a;¿Instalar de todas formas?</x:String>

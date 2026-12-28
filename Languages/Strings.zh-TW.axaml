@@ -1098,6 +1098,17 @@
     <x:String x:Key="TxtRouteUniversal">沒有可取代的超解析度元件。請使用通用縮放器：它不會修改遊戲。</x:String>
     <x:String x:Key="TxtRouteAntiCheat">偵測到反作弊。請使用遊戲內建選項或通用縮放器，不要加入 DLL。</x:String>
     <x:String x:Key="TxtRouteOpenScaler">開啟通用縮放器</x:String>
+    <x:String x:Key="TxtHistTitle">效能歷史</x:String>
+    <x:String x:Key="TxtHistDesc">依遊戲和技術統計的測量中位數</x:String>
+    <x:String x:Key="TxtHistEmpty">尚無測量資料。請開啟遊戲並使用「新測量」。</x:String>
+    <x:String x:Key="TxtHistNew">新測量</x:String>
+    <x:String x:Key="TxtHistFolder">開啟資料夾</x:String>
+    <x:String x:Key="TxtHistRefresh">重新整理</x:String>
+    <x:String x:Key="TxtHistBest">最佳效能：{0}</x:String>
+    <x:String x:Key="TxtHistReal">真實 FPS</x:String>
+    <x:String x:Key="TxtHistLow">1% 低幀</x:String>
+    <x:String x:Key="TxtHistRuns">次數</x:String>
+    <x:String x:Key="TxtHistFew">部分列少於 3 次測量：結果可能會改變。</x:String>
     <x:String x:Key="TxtAntiCheatTitle">偵測到反作弊</x:String>
     <x:String x:Key="TxtAntiCheatDesc">此遊戲使用反作弊保護。注入 OptiScaler 或替換 DLL 可能導致你的帳號在線上模式中被封鎖。風險自負。</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} 使用反作弊保護。&#x0a;&#x0a;注入 OptiScaler 或替換 DLL 可能導致你的帳號在線上模式中被封鎖。僅在離線遊玩或遊戲官方允許時繼續。&#x0a;&#x0a;仍要安裝嗎？</x:String>

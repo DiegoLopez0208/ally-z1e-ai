@@ -10,7 +10,7 @@ using OptiscalerClient.Views;
 
 namespace OptiscalerClient.Helpers;
 
-// Sidebar zone: the 4 top-level nav buttons (Games/Profiles/Help/Settings).
+// Sidebar zone: the top-level nav buttons (Games/Profiles/Help/Settings/History).
 // Split out of GamepadNavigationHelper.cs — see gamepad_refactor_plan.md, Fase 2.
 public partial class GamepadNavigationHelper
 {
@@ -89,6 +89,7 @@ public partial class GamepadNavigationHelper
 
         btn.IsChecked = true;
         btn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        if (_sidebarIndex == HistoryIndex) return;
 
         _activeTabIndex = _sidebarIndex;
         _mode = GamepadNavigationMode.Sidebar;

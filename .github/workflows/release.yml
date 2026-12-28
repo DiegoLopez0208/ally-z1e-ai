@@ -67,7 +67,8 @@ jobs:
         run: |
           dotnet tool install --global vpk --version "$VPK_VERSION"
           dotnet publish OptiscalerClient.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o publish
-          mkdir publish/escalador
+          mkdir publish/escalador publish/medir
+          cp tools/bench/Medir.cmd tools/bench/medir.ps1 publish/medir/
           cp escalador/target/release/z1e-escalador.exe escalador/Medir-escalador.cmd publish/escalador/
           # The first release has nothing to build a delta against.
           vpk download github --repoUrl "https://github.com/$GITHUB_REPOSITORY" --token "$GH_TOKEN" -o velopack || echo "No previous release."

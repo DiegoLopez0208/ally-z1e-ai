@@ -1,3 +1,26 @@
+#### [0.3.0] ####
+
+# What's Changed
+
+Suma el historial de rendimiento por juego y corrige el medidor.
+
+# Changelog
+
+### New Features
+
+- Historial de rendimiento: mediana por juego y tecnología, y cuál rinde mejor. Abre desde la barra lateral.
+- El medidor viene incluido en la app: botón **Nueva medición**.
+
+### Improvements
+
+- La medición guarda resolución, calidad gráfica y modo del upscaler.
+- Separa FPS en pantalla de FPS reales cuando hay generación de cuadros.
+- Permite medir el escalador universal.
+
+### Bug Fixes
+
+- `resumen.csv` ya no guarda decimales con coma en Windows en español.
+
 #### [0.2.0] ####
 
 # What's Changed

@@ -1097,6 +1097,17 @@
     <x:String x:Key="TxtRouteUniversal">Заменять нечего. Используйте универсальный масштабатор: он не изменяет игру.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Обнаружен античит. Используйте настройки игры или универсальный масштабатор. Не добавляйте DLL.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Открыть универсальный масштабатор</x:String>
+    <x:String x:Key="TxtHistTitle">История производительности</x:String>
+    <x:String x:Key="TxtHistDesc">Медиана замеров по игре и технологии</x:String>
+    <x:String x:Key="TxtHistEmpty">Замеров пока нет. Запустите игру и нажмите «Новый замер».</x:String>
+    <x:String x:Key="TxtHistNew">Новый замер</x:String>
+    <x:String x:Key="TxtHistFolder">Открыть папку</x:String>
+    <x:String x:Key="TxtHistRefresh">Обновить</x:String>
+    <x:String x:Key="TxtHistBest">Лучшая производительность: {0}</x:String>
+    <x:String x:Key="TxtHistReal">Реальные FPS</x:String>
+    <x:String x:Key="TxtHistLow">1% low</x:String>
+    <x:String x:Key="TxtHistRuns">Замеры</x:String>
+    <x:String x:Key="TxtHistFew">В некоторых строках меньше 3 замеров: результат может измениться.</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Обнаружен античит</x:String>
     <x:String x:Key="TxtAntiCheatDesc">Эта игра использует античит. Внедрение OptiScaler или замена DLL может привести к бану аккаунта в онлайн-режимах. Используйте на свой риск.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} использует античит.&#x0a;&#x0a;Внедрение OptiScaler или замена DLL может привести к бану аккаунта в онлайн-режимах. Продолжайте, только если играете офлайн или игра официально это разрешает.&#x0a;&#x0a;Всё равно установить?</x:String>

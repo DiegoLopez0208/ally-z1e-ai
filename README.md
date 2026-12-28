@@ -19,11 +19,17 @@ La ventana de cada juego muestra la **ruta recomendada**. Si no hay nada que Opt
 
 ## Medir rendimiento
 
-1. Bajar y extraer `medir-fps.zip` del mismo release.
-2. Desenchufar la consola y fijar el TDP en Armoury Crate.
-3. Con el juego abierto, doble clic en `Medir.cmd` y volver al juego.
+1. Desenchufar la consola y fijar el TDP en Armoury Crate.
+2. Con el juego abierto, entrar a **Historial de rendimiento → Nueva medición** y completar los datos.
+3. Volver al juego y repetir siempre el mismo recorrido.
 
-Mide 30 segundos y agrega una fila a `Documentos\AllyZ1E-mediciones\resumen.csv`. Los watts son de toda la consola, pantalla incluida.
+Mide 30 segundos y agrega una fila a `Documentos\AllyZ1E-mediciones\resumen.csv`. Conviene hacer 3 corridas por tecnología: el historial muestra la mediana.
+
+- **FPS reales** son los que calcula el juego. Con generación de cuadros se obtienen dividiendo por el factor (2x); con el escalador universal se miden.
+- **Mejor rendimiento** compara FPS reales y, si empatan, watts. No juzga calidad de imagen.
+- Los watts son de toda la consola, pantalla incluida.
+
+Sin la app: `medir-fps.zip`, en el mismo release.
 
 ## Qué cambia respecto del original
 

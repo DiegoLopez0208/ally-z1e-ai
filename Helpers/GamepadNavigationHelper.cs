@@ -78,11 +78,14 @@ public partial class GamepadNavigationHelper : GamepadHelperBase, IDisposable
 
     // Sidebar button names in visual top-to-bottom order
     private static readonly string[] SidebarButtonNames =
-        { "NavGames", "NavProfiles", "NavHelp", "NavSettings" };
+        { "NavGames", "NavProfiles", "NavHelp", "NavSettings", "NavHistory" };
+
+    // Opens a dialog instead of a view, so it never becomes the active tab.
+    private const int HistoryIndex = 4;
 
     // Active view name for each sidebar position
     private static readonly string[] SidebarViewNames =
-        { "ViewGames", "ViewProfiles", "ViewHelp", "ViewSettings" };
+        { "ViewGames", "ViewProfiles", "ViewHelp", "ViewSettings", "ViewGames" };
 
     public event EventHandler<bool>? GamepadConnectionChanged;
     public event EventHandler? GamepadActivity;

@@ -87,6 +87,21 @@ namespace OptiscalerClient.Views
             LoadProfilesView();
         }
 
+        // A dialog, not a view: when it closes, the button of the view behind it is checked again.
+        private async void NavHistory_Click(object sender, RoutedEventArgs e)
+        {
+            var previous = ViewName(Navigation.CurrentView) switch
+            {
+                "ViewProfiles" or "ViewProfileEditor" => "NavProfiles",
+                "ViewHelp" => "NavHelp",
+                "ViewSettings" => "NavSettings",
+                _ => "NavGames"
+            };
+            try { await new MeasurementHistoryWindow(this).ShowDialog(this); }
+            catch (Exception ex) { DebugWindow.Log($"[History] {ex.Message}"); }
+            if (this.FindControl<RadioButton>(previous) is { } button) button.IsChecked = true;
+        }
+
         public void NavigateToProfiles()
         {
             var nav = this.FindControl<RadioButton>("NavProfiles");

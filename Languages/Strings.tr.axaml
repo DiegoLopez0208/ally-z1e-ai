@@ -1096,6 +1096,17 @@ Bu sürüm indirilemez. İnternet bağlantınızı kontrol edip daha sonra tekra
     <x:String x:Key="TxtRouteUniversal">Değiştirilecek ölçekleyici yok. Evrensel ölçekleyiciyi kullanın: oyuna dokunmaz.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Hile önleyici tespit edildi. Oyunun kendi seçeneklerini veya evrensel ölçekleyiciyi kullanın. DLL eklemeyin.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Evrensel ölçekleyiciyi aç</x:String>
+    <x:String x:Key="TxtHistTitle">Performans geçmişi</x:String>
+    <x:String x:Key="TxtHistDesc">Oyun ve teknoloji başına ölçümlerin medyanı</x:String>
+    <x:String x:Key="TxtHistEmpty">Henüz ölçüm yok. Bir oyun açın ve Yeni ölçüm'ü kullanın.</x:String>
+    <x:String x:Key="TxtHistNew">Yeni ölçüm</x:String>
+    <x:String x:Key="TxtHistFolder">Klasörü aç</x:String>
+    <x:String x:Key="TxtHistRefresh">Yenile</x:String>
+    <x:String x:Key="TxtHistBest">En iyi performans: {0}</x:String>
+    <x:String x:Key="TxtHistReal">Gerçek FPS</x:String>
+    <x:String x:Key="TxtHistLow">%1 düşük</x:String>
+    <x:String x:Key="TxtHistRuns">Ölçüm</x:String>
+    <x:String x:Key="TxtHistFew">Bazı satırlarda 3'ten az ölçüm var: sonuç değişebilir.</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Hile önleyici tespit edildi</x:String>
     <x:String x:Key="TxtAntiCheatDesc">Bu oyun hile önleyici koruma kullanıyor. OptiScaler enjekte etmek veya DLL değiştirmek çevrimiçi modlarda hesabınızın yasaklanmasına yol açabilir. Riski size aittir.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} hile önleyici koruma kullanıyor.&#x0a;&#x0a;OptiScaler enjekte etmek veya DLL değiştirmek çevrimiçi modlarda hesabınızın yasaklanmasına yol açabilir. Yalnızca çevrimdışı oynuyorsanız veya oyun resmi olarak izin veriyorsa devam edin.&#x0a;&#x0a;Yine de yüklensin mi?</x:String>

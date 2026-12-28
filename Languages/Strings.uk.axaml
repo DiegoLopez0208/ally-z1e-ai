@@ -1105,6 +1105,17 @@
     <x:String x:Key="TxtRouteUniversal">Немає апскейлера для заміни. Використовуйте універсальний масштабувальник: він не змінює гру.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Виявлено античит. Використовуйте налаштування гри або універсальний масштабувальник. Не додавайте DLL.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Відкрити універсальний масштабувальник</x:String>
+    <x:String x:Key="TxtHistTitle">Історія продуктивності</x:String>
+    <x:String x:Key="TxtHistDesc">Медіана вимірювань за грою та технологією</x:String>
+    <x:String x:Key="TxtHistEmpty">Вимірювань ще немає. Запустіть гру й натисніть «Нове вимірювання».</x:String>
+    <x:String x:Key="TxtHistNew">Нове вимірювання</x:String>
+    <x:String x:Key="TxtHistFolder">Відкрити папку</x:String>
+    <x:String x:Key="TxtHistRefresh">Оновити</x:String>
+    <x:String x:Key="TxtHistBest">Найкраща продуктивність: {0}</x:String>
+    <x:String x:Key="TxtHistReal">Реальні FPS</x:String>
+    <x:String x:Key="TxtHistLow">1% low</x:String>
+    <x:String x:Key="TxtHistRuns">Заміри</x:String>
+    <x:String x:Key="TxtHistFew">У деяких рядках менше 3 вимірювань: результат може змінитися.</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Виявлено античит</x:String>
     <x:String x:Key="TxtAntiCheatDesc">Ця гра використовує захист античитом. Впровадження OptiScaler або заміна DLL може призвести до бану облікового запису в онлайн-режимах. Використовуйте на свій ризик.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} використовує захист античитом.&#x0a;&#x0a;Впровадження OptiScaler або заміна DLL може призвести до бану облікового запису в онлайн-режимах. Продовжуйте лише якщо граєте офлайн або гра офіційно це дозволяє.&#x0a;&#x0a;Все одно встановити?</x:String>

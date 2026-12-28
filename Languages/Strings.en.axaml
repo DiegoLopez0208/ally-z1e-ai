@@ -1105,6 +1105,17 @@ This version is unavailable for download. Check your internet connection and try
     <x:String x:Key="TxtRouteUniversal">No upscaler to replace. Use the universal scaler: it does not touch the game.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Anti-cheat detected. Use the game's own options or the universal scaler. Do not add DLLs.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Open universal scaler</x:String>
+    <x:String x:Key="TxtHistTitle">Performance history</x:String>
+    <x:String x:Key="TxtHistDesc">Median of the runs per game and technology</x:String>
+    <x:String x:Key="TxtHistEmpty">No measurements yet. Open a game and use New measurement.</x:String>
+    <x:String x:Key="TxtHistNew">New measurement</x:String>
+    <x:String x:Key="TxtHistFolder">Open folder</x:String>
+    <x:String x:Key="TxtHistRefresh">Refresh</x:String>
+    <x:String x:Key="TxtHistBest">Best performance: {0}</x:String>
+    <x:String x:Key="TxtHistReal">Real FPS</x:String>
+    <x:String x:Key="TxtHistLow">1% low</x:String>
+    <x:String x:Key="TxtHistRuns">Runs</x:String>
+    <x:String x:Key="TxtHistFew">Fewer than 3 runs in some rows: the result may change.</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Anti-cheat detected</x:String>
     <x:String x:Key="TxtAntiCheatDesc">This game uses anti-cheat protection. Injecting OptiScaler or swapping DLLs can get your account banned in online modes. Use at your own risk.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} uses anti-cheat protection.&#x0a;&#x0a;Injecting OptiScaler or swapping DLLs can get your account banned in online modes. Only continue if you play offline or the game officially allows it.&#x0a;&#x0a;Install anyway?</x:String>

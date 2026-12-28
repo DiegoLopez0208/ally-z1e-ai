@@ -1098,6 +1098,17 @@
     <x:String x:Key="TxtRouteUniversal">置き換えるアップスケーラーがありません。ゲームを変更しないユニバーサルスケーラーを使用してください。</x:String>
     <x:String x:Key="TxtRouteAntiCheat">アンチチートを検出しました。ゲーム内の設定またはユニバーサルスケーラーを使用し、DLL は追加しないでください。</x:String>
     <x:String x:Key="TxtRouteOpenScaler">ユニバーサルスケーラーを開く</x:String>
+    <x:String x:Key="TxtHistTitle">パフォーマンス履歴</x:String>
+    <x:String x:Key="TxtHistDesc">ゲームと技術ごとの測定の中央値</x:String>
+    <x:String x:Key="TxtHistEmpty">まだ測定がありません。ゲームを起動して「新しい測定」を使用してください。</x:String>
+    <x:String x:Key="TxtHistNew">新しい測定</x:String>
+    <x:String x:Key="TxtHistFolder">フォルダーを開く</x:String>
+    <x:String x:Key="TxtHistRefresh">更新</x:String>
+    <x:String x:Key="TxtHistBest">最高のパフォーマンス: {0}</x:String>
+    <x:String x:Key="TxtHistReal">実 FPS</x:String>
+    <x:String x:Key="TxtHistLow">1% Low</x:String>
+    <x:String x:Key="TxtHistRuns">回数</x:String>
+    <x:String x:Key="TxtHistFew">測定が 3 回未満の行があります。結果が変わる可能性があります。</x:String>
     <x:String x:Key="TxtAntiCheatTitle">アンチチートを検出しました</x:String>
     <x:String x:Key="TxtAntiCheatDesc">このゲームはアンチチート保護を使用しています。OptiScalerの注入やDLLの差し替えは、オンラインモードでアカウントBANの原因になる可能性があります。自己責任で使用してください。</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0}はアンチチート保護を使用しています。&#x0a;&#x0a;OptiScalerの注入やDLLの差し替えは、オンラインモードでアカウントBANの原因になる可能性があります。オフラインでプレイする場合、またはゲームが公式に許可している場合のみ続行してください。&#x0a;&#x0a;それでもインストールしますか？</x:String>

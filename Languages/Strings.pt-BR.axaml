@@ -1102,6 +1102,17 @@ Esta versão não está disponível para download. Verifique sua conexão com a 
     <x:String x:Key="TxtRouteUniversal">Não há upscaler para substituir. Use o escalador universal: ele não altera o jogo.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Anti-cheat detectado. Use as opções do próprio jogo ou o escalador universal. Não adicione DLLs.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Abrir escalador universal</x:String>
+    <x:String x:Key="TxtHistTitle">Histórico de desempenho</x:String>
+    <x:String x:Key="TxtHistDesc">Mediana das medições por jogo e tecnologia</x:String>
+    <x:String x:Key="TxtHistEmpty">Ainda não há medições. Abra um jogo e use Nova medição.</x:String>
+    <x:String x:Key="TxtHistNew">Nova medição</x:String>
+    <x:String x:Key="TxtHistFolder">Abrir pasta</x:String>
+    <x:String x:Key="TxtHistRefresh">Atualizar</x:String>
+    <x:String x:Key="TxtHistBest">Melhor desempenho: {0}</x:String>
+    <x:String x:Key="TxtHistReal">FPS reais</x:String>
+    <x:String x:Key="TxtHistLow">1% baixo</x:String>
+    <x:String x:Key="TxtHistRuns">Medições</x:String>
+    <x:String x:Key="TxtHistFew">Algumas linhas têm menos de 3 medições: o resultado pode mudar.</x:String>
     <x:String x:Key="TxtAntiCheatTitle">Anti-cheat detectado</x:String>
     <x:String x:Key="TxtAntiCheatDesc">Este jogo usa proteção anti-cheat. Injetar o OptiScaler ou substituir DLLs pode fazer sua conta ser banida nos modos online. Use por sua conta e risco.</x:String>
     <x:String x:Key="TxtAntiCheatConfirmMsg">{0} usa proteção anti-cheat.&#x0a;&#x0a;Injetar o OptiScaler ou substituir DLLs pode fazer sua conta ser banida nos modos online. Continue apenas se você joga offline ou se o jogo permite oficialmente.&#x0a;&#x0a;Instalar mesmo assim?</x:String>

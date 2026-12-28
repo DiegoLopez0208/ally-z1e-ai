@@ -1,0 +1,122 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:OptiscalerClient.Views.Controls"
+        x:Class="OptiscalerClient.Views.MeasurementHistoryWindow"
+        Title="Ally Z1E AI"
+        Width="820"
+        Height="620"
+        WindowStartupLocation="CenterOwner"
+        SystemDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        CanResize="False"
+        ShowInTaskbar="False">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.Num">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="FontSize" Value="{StaticResource FontSizeBody}"/>
+            <Setter Property="Foreground" Value="{StaticResource BrTextPrimary}"/>
+        </Style>
+        <Style Selector="TextBlock.Head">
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}"/>
+            <Setter Property="Foreground" Value="{StaticResource BrTextSecondary}"/>
+        </Style>
+    </Window.Styles>
+
+    <Panel Margin="16" Name="RootPanel" Opacity="0">
+        <Border CornerRadius="12" Background="{StaticResource BrBgBase}" BoxShadow="0 10 30 0 #A0000000">
+            <Grid>
+                <Border CornerRadius="12" BorderBrush="{StaticResource BrBorderSubtle}" BorderThickness="1" ZIndex="10" IsHitTestVisible="False"/>
+                <Border CornerRadius="12" ClipToBounds="True">
+                    <Grid RowDefinitions="Auto, *, Auto">
+                        <controls:WindowChrome Grid.Row="0"
+                                               Name="Chrome"
+                                               RegisterDim="False"
+                                               Title="{DynamicResource TxtHistTitle}"
+                                               Subtitle="{DynamicResource TxtHistDesc}"
+                                               TitleFontSize="18"
+                                               Padding="24,18"
+                                               BorderBrush="{StaticResource BrBorderSubtle}"
+                                               BorderThickness="0,0,0,1"/>
+
+                        <TextBlock Grid.Row="1"
+                                   Name="TxtEmpty"
+                                   Text="{DynamicResource TxtHistEmpty}"
+                                   Foreground="{StaticResource BrTextSecondary}"
+                                   FontSize="{StaticResource FontSizeBody}"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   MaxWidth="460"
+                                   VerticalAlignment="Center"/>
+
+                        <ScrollViewer Grid.Row="1" Name="MainScrollViewer" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl Name="LstGames" Margin="24,16,24,4">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource BrBgCard}"
+                                                BorderBrush="{StaticResource BrBorderSubtle}"
+                                                BorderThickness="1"
+                                                CornerRadius="{StaticResource RadiusMedium}"
+                                                Padding="16,12"
+                                                Margin="0,0,0,12">
+                                            <StackPanel Spacing="6">
+                                                <TextBlock Text="{Binding Game}" FontWeight="SemiBold" FontSize="{StaticResource FontSizeBody}" Foreground="{StaticResource BrTextPrimary}"/>
+                                                <TextBlock Text="{Binding Conditions}" FontSize="{StaticResource FontSizeCaption}" Foreground="{StaticResource BrTextSecondary}"/>
+                                                <Grid ColumnDefinitions="*,80,80,80,80,80" Margin="0,6,0,0">
+                                                    <TextBlock Grid.Column="1" Classes="Head" Text="FPS"/>
+                                                    <TextBlock Grid.Column="2" Classes="Head" Text="{DynamicResource TxtHistReal}"/>
+                                                    <TextBlock Grid.Column="3" Classes="Head" Text="{DynamicResource TxtHistLow}"/>
+                                                    <TextBlock Grid.Column="4" Classes="Head" Text="W"/>
+                                                    <TextBlock Grid.Column="5" Classes="Head" Text="{DynamicResource TxtHistRuns}"/>
+                                                </Grid>
+                                                <ItemsControl ItemsSource="{Binding Rows}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Grid ColumnDefinitions="*,80,80,80,80,80" Margin="0,3">
+                                                                <TextBlock Text="{Binding Name}" FontSize="{StaticResource FontSizeBody}" Foreground="{StaticResource BrTextPrimary}" TextTrimming="CharacterEllipsis"/>
+                                                                <TextBlock Grid.Column="1" Classes="Num" Text="{Binding Fps}"/>
+                                                                <TextBlock Grid.Column="2" Classes="Num" Text="{Binding Real}"/>
+                                                                <TextBlock Grid.Column="3" Classes="Num" Text="{Binding Low}"/>
+                                                                <TextBlock Grid.Column="4" Classes="Num" Text="{Binding Watts}"/>
+                                                                <TextBlock Grid.Column="5" Classes="Num" Text="{Binding Runs}"/>
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                                <TextBlock Text="{Binding Verdict}"
+                                                           IsVisible="{Binding HasVerdict}"
+                                                           Foreground="{StaticResource BrAccent}"
+                                                           FontWeight="SemiBold"
+                                                           FontSize="{StaticResource FontSizeBody}"
+                                                           TextWrapping="Wrap"/>
+                                                <TextBlock Text="{DynamicResource TxtHistFew}"
+                                                           IsVisible="{Binding FewRuns}"
+                                                           Foreground="{StaticResource BrWarning}"
+                                                           FontSize="{StaticResource FontSizeCaption}"
+                                                           TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+
+                        <Border Grid.Row="2"
+                                Background="{StaticResource BrBgDeep}"
+                                BorderBrush="{StaticResource BrBorderSubtle}"
+                                BorderThickness="0,1,0,0"
+                                Padding="24,16">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12">
+                                <Button Name="BtnFolder" Content="{DynamicResource TxtHistFolder}" Classes="BtnSecondary" Padding="20,10" Click="BtnFolder_Click"/>
+                                <Button Name="BtnRefresh" Content="{DynamicResource TxtHistRefresh}" Classes="BtnSecondary" Padding="20,10" Click="BtnRefresh_Click"/>
+                                <Button Name="BtnMeasure" Content="{DynamicResource TxtHistNew}" Classes="BtnPrimary" Padding="20,10" Click="BtnMeasure_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Panel>
+</Window>
