@@ -1108,6 +1108,10 @@ This version is unavailable for download. Check your internet connection and try
     <x:String x:Key="TxtHandheldMode">Handheld mode</x:String>
     <x:String x:Key="TxtDesktopMode">Desktop mode</x:String>
     <x:String x:Key="TxtOptimize">Optimize</x:String>
+    <x:String x:Key="TxtPowerLimit">Power limit</x:String>
+    <x:String x:Key="TxtFpsLimit">FPS limit</x:String>
+    <x:String x:Key="TxtLimitDefault">Default</x:String>
+    <x:String x:Key="TxtLimitsFailed">The console refused the power or FPS limit.</x:String>
     <x:String x:Key="TxtPlay">Play</x:String>
     <x:String x:Key="TxtPlayStarting">Starting {0}…</x:String>
     <x:String x:Key="TxtPlayFailed">Could not start {0}.</x:String>

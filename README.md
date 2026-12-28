@@ -22,6 +22,15 @@ New versions download by themselves and install the next time you open the app.
 
 The app remembers the last mode you chose.
 
+## Power and FPS limits
+
+Each game can have its own power limit (TDP, 7 to 30 W, ROG Ally only) and FPS limit (30 to 120, consoles with an AMD GPU). In handheld mode press up on the D-pad to reach them and left or right to change them; in desktop mode they are next to **Play**. PCs that are not consoles do not show them.
+
+They apply when you start the game from this app and are undone when it closes, so keep the app open while you play. They use the ASUS and AMD drivers, without administrator rights and without touching the game.
+
+- If you use the **Manual** mode of Armoury Crate, its custom watts cannot be read: afterwards the console returns to Manual mode, but you may have to set your watts again.
+- Changing the mode in Armoury Crate while you play replaces the game's limit.
+
 ## Games without FSR, DLSS or XeSS
 
 Each game shows its **recommended route**. When there is nothing OptiScaler can replace, it offers the [universal scaler](escalador/README.md): it enlarges the game with AI from the outside, without touching its files.
@@ -52,7 +61,7 @@ Without the app: `measure-fps.zip`, in the same release.
 ## Plan
 
 - [ ] Measure native, FSR 3, FSR 4 INT8 and XeFG at 15 W and 25 W
-- [ ] TDP and FPS limit per game
+- [x] TDP and FPS limit per game
 - [ ] Optimizer that finds the lowest power draw for a target FPS
 - [ ] Measure the universal scaler on the 780M
 - [ ] Gamepad overlay
@@ -63,4 +72,4 @@ With the .NET 10 SDK: `dotnet build OptiscalerClient.csproj`. [CLAUDE.md](CLAUDE
 
 ## License
 
-[GPL-3.0-or-later](LICENSE). Original code © 2026 Agustín Montaña (Agustinm28) and contributors; you can support their work on [Ko-fi](https://ko-fi.com/agustinm28). The [original README](https://github.com/Optiscaler-Client/Optiscaler-Client#readme) documents the other features and the third-party credits. Font: [Sofia Sans](assets/fonts/OFL.txt), SIL Open Font License.
+[GPL-3.0-or-later](LICENSE). Original code © 2026 Agustín Montaña (Agustinm28) and contributors; you can support their work on [Ko-fi](https://ko-fi.com/agustinm28). The [original README](https://github.com/Optiscaler-Client/Optiscaler-Client#readme) documents the other features and the third-party credits. The power and FPS controls follow [G-Helper](https://github.com/seerge/g-helper) (GPL-3.0). Font: [Sofia Sans](assets/fonts/OFL.txt), SIL Open Font License.

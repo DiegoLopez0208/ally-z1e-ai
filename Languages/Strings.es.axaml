@@ -1109,6 +1109,10 @@ Esta versión no está disponible para descarga. Verificá tu conexión a intern
     <x:String x:Key="TxtHandheldMode">Modo portátil</x:String>
     <x:String x:Key="TxtDesktopMode">Modo escritorio</x:String>
     <x:String x:Key="TxtOptimize">Optimizar</x:String>
+    <x:String x:Key="TxtPowerLimit">Límite de energía</x:String>
+    <x:String x:Key="TxtFpsLimit">Límite de FPS</x:String>
+    <x:String x:Key="TxtLimitDefault">Sin cambios</x:String>
+    <x:String x:Key="TxtLimitsFailed">La consola rechazó el límite de energía o de FPS.</x:String>
     <x:String x:Key="TxtPlay">Jugar</x:String>
     <x:String x:Key="TxtPlayStarting">Iniciando {0}…</x:String>
     <x:String x:Key="TxtPlayFailed">No se pudo iniciar {0}.</x:String>

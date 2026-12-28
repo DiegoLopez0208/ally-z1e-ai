@@ -1,3 +1,16 @@
+#### [0.5.0] ####
+
+# What's Changed
+
+Each game can have its own power (TDP) and FPS limit.
+
+# Changelog
+
+### New Features
+
+- **Power limit per game** (7 to 30 W) on the ROG Ally, and **FPS limit per game** (30 to 120) on consoles with an AMD GPU. Set them in handheld mode with the D-pad (up, then left and right) or next to **Play** in desktop mode.
+- Both apply when you press Play and go back to the previous setting when the game closes. After a crash they are restored the next time the app opens.
+
 #### [0.4.0] ####
 
 # What's Changed

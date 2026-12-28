@@ -58,7 +58,7 @@ public class DlssNrInstallSessionTests
         File.WriteAllText(Path.Combine(gameDir, StagedExe), "setup");
         File.WriteAllText(Path.Combine(gameDir, Marker), "weights");
         File.WriteAllText(Path.Combine(gameDir, "created.dll"), "new proxy");
-        File.WriteAllText(dllPath, "replaced");
+        File.WriteAllText(dllPath, "replaced by the mod");
         File.WriteAllText(Path.Combine(gameDir, "dlssnr_on_amd.log"), "runtime log");
 
         Assert.True(session.IsMarkerFromThisSession(Marker));
@@ -117,7 +117,7 @@ public class DlssNrInstallSessionTests
         var session = Begin(gameDir, store);
         File.WriteAllText(Path.Combine(gameDir, StagedExe), "setup");
         File.WriteAllText(Path.Combine(gameDir, Marker), "weights");
-        File.WriteAllText(dllPath, "replaced");
+        File.WriteAllText(dllPath, "replaced by the mod");
         session.SaveManifest();
 
         // Simulate a locked/corrupt backup: the only copy of the original is gone, so uninstall

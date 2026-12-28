@@ -33,6 +33,10 @@ namespace OptiscalerClient.Helpers
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool GetSystemPowerStatus(out PowerStatus status);
 
+        /// <summary>Null when Windows does not know.</summary>
+        public static bool? OnCharger() =>
+            OperatingSystem.IsWindows() && GetSystemPowerStatus(out var s) && s.Ac <= 1 ? s.Ac == 1 : null;
+
         /// <summary>Charge left, or null without a battery (255 means Windows does not know).</summary>
         public static int? Percent() =>
             OperatingSystem.IsWindows() && GetSystemPowerStatus(out var s) && s.Percent <= 100 ? s.Percent : null;
@@ -43,15 +47,19 @@ namespace OptiscalerClient.Helpers
         // Product names as reported by the BIOS of each console.
         private static readonly string[] Consoles = ["ROG Ally", "ROG Xbox Ally", "Legion Go", "Claw A", "Claw 8", "Jupiter", "Galileo", "AYANEO", "GPD WIN"];
 
-        public static bool IsHandheld(string? productName) =>
-            productName != null && Array.Exists(Consoles, c => productName.Contains(c, StringComparison.OrdinalIgnoreCase));
+        public static bool IsHandheld(string? productName) => IsOneOf(productName, Consoles);
 
-        public static bool IsThisDevice()
+        private static bool IsOneOf(string? productName, string[] names) =>
+            productName != null && Array.Exists(names, c => productName.Contains(c, StringComparison.OrdinalIgnoreCase));
+
+        public static bool IsThisDevice() => IsThisDevice(Consoles);
+
+        public static bool IsThisDevice(params string[] names)
         {
             if (!OperatingSystem.IsWindows()) return false;
             using var bios = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\BIOS");
             // Lenovo puts the model code in the product name and "Legion Go" in the version.
-            return IsHandheld(bios?.GetValue("SystemProductName") as string) || IsHandheld(bios?.GetValue("SystemVersion") as string);
+            return IsOneOf(bios?.GetValue("SystemProductName") as string, names) || IsOneOf(bios?.GetValue("SystemVersion") as string, names);
         }
     }
 }

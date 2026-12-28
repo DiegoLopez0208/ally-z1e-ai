@@ -289,6 +289,8 @@ namespace OptiscalerClient.Views
                             scannedGame.IconImagePath = existing.IconImagePath;
                             scannedGame.IsFavorite = existing.IsFavorite;
                             scannedGame.LastPlayed = existing.LastPlayed;
+                            scannedGame.PowerLimitWatts = existing.PowerLimitWatts;
+                            scannedGame.FpsLimit = existing.FpsLimit;
                         }
 
                         // HideWithoutUpscaler: add the game but mark it hidden

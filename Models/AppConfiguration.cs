@@ -120,6 +120,8 @@ namespace OptiscalerClient.Models
         public bool PreferGridView { get; set; } = true;
         /// <summary>Last launcher mode chosen; null until the user picks one.</summary>
         public bool? HandheldMode { get; set; }
+        /// <summary>Console limits to put back; only set while a game with its own limits runs.</summary>
+        public OptiscalerClient.Helpers.LimitSnapshot? LimitsToRestore { get; set; }
         public bool ShowExperimentalFeatures { get; set; } = false;
         public string RenderingModePreference { get; set; } = "hardware";
         public bool ForcedSoftwareRenderingActive { get; set; } = false;
@@ -230,6 +232,7 @@ namespace OptiscalerClient.Models
         public bool AnimationsEnabled { get => Preferences.AnimationsEnabled; set => Preferences.AnimationsEnabled = value; }
         public bool PreferGridView { get => Preferences.PreferGridView; set => Preferences.PreferGridView = value; }
         public bool? HandheldMode { get => Preferences.HandheldMode; set => Preferences.HandheldMode = value; }
+        public OptiscalerClient.Helpers.LimitSnapshot? LimitsToRestore { get => Preferences.LimitsToRestore; set => Preferences.LimitsToRestore = value; }
         public bool ShowExperimentalFeatures { get => Preferences.ShowExperimentalFeatures; set => Preferences.ShowExperimentalFeatures = value; }
         public string RenderingModePreference { get => Preferences.RenderingModePreference; set => Preferences.RenderingModePreference = value; }
         public bool ForcedSoftwareRenderingActive { get => Preferences.ForcedSoftwareRenderingActive; set => Preferences.ForcedSoftwareRenderingActive = value; }

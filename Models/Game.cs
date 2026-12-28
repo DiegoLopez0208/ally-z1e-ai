@@ -195,4 +195,7 @@ public class Game
     public bool IsFavorite { get; set; } = false;
     public int DisplayOrder { get; set; } = 0;
     public DateTime? LastPlayed { get; set; }
+    /// <summary>Applied while the game runs; null leaves the console's own setting.</summary>
+    public int? PowerLimitWatts { get; set; }
+    public int? FpsLimit { get; set; }
 }

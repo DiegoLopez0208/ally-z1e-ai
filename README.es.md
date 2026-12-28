@@ -24,6 +24,15 @@ Las versiones nuevas se bajan solas y se instalan en el próximo arranque.
 
 La app recuerda el último modo elegido.
 
+## Límites de energía y FPS
+
+Cada juego puede tener su límite de energía (TDP, de 7 a 30 W, solo ROG Ally) y de FPS (de 30 a 120, consolas con GPU AMD). En modo portátil se llega con la cruceta hacia arriba y se cambian con izquierda y derecha; en modo escritorio están al lado de **Jugar**. En una PC que no es consola no aparecen.
+
+Se aplican al iniciar el juego desde esta app y se deshacen al cerrarlo, así que hay que dejar la app abierta mientras jugás. Usan los drivers de ASUS y AMD, sin permisos de administrador y sin tocar el juego.
+
+- Si usás el modo **Manual** de Armoury Crate, sus watts no se pueden leer: al terminar la consola vuelve al modo Manual, pero quizás tengas que poner tus watts otra vez.
+- Cambiar el modo en Armoury Crate mientras jugás reemplaza el límite del juego.
+
 ## Juegos sin FSR, DLSS ni XeSS
 
 La ventana de cada juego muestra la **ruta recomendada**. Si no hay nada que OptiScaler pueda reemplazar, ofrece el [escalador universal](escalador/README.md): agranda el juego con IA desde afuera, sin tocar sus archivos.
@@ -54,7 +63,7 @@ Sin la app: `measure-fps.zip`, en el mismo release.
 ## Plan
 
 - [ ] Medir nativo, FSR 3, FSR 4 INT8 y XeFG a 15 W y 25 W
-- [ ] TDP y límite de FPS por juego
+- [x] TDP y límite de FPS por juego
 - [ ] Optimizador que busque la configuración de menor consumo para un objetivo de FPS
 - [ ] Medir el escalador universal en la 780M
 - [ ] Overlay con gamepad
@@ -65,4 +74,4 @@ Con el SDK de .NET 10: `dotnet build OptiscalerClient.csproj`. [CLAUDE.md](CLAUD
 
 ## Licencia
 
-[GPL-3.0-or-later](LICENSE). Código original © 2026 Agustín Montaña (Agustinm28) y colaboradores; se puede apoyar su trabajo en [Ko-fi](https://ko-fi.com/agustinm28). El [README original](https://github.com/Optiscaler-Client/Optiscaler-Client#readme) documenta el resto de las funciones y los créditos de terceros. Tipografía: [Sofia Sans](assets/fonts/OFL.txt), SIL Open Font License.
+[GPL-3.0-or-later](LICENSE). Código original © 2026 Agustín Montaña (Agustinm28) y colaboradores; se puede apoyar su trabajo en [Ko-fi](https://ko-fi.com/agustinm28). El [README original](https://github.com/Optiscaler-Client/Optiscaler-Client#readme) documenta el resto de las funciones y los créditos de terceros. El control de energía y FPS sigue a [G-Helper](https://github.com/seerge/g-helper) (GPL-3.0). Tipografía: [Sofia Sans](assets/fonts/OFL.txt), SIL Open Font License.

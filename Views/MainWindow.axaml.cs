@@ -366,6 +366,7 @@ namespace OptiscalerClient.Views
             }
 
             _gamepadHelper?.Dispose();
+            _limiter?.Stop();
 
             if (!_windowLifetimeCts.IsCancellationRequested)
             {

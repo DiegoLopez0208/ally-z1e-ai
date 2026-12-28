@@ -1101,6 +1101,10 @@
     <x:String x:Key="TxtHandheldMode">掌機模式</x:String>
     <x:String x:Key="TxtDesktopMode">桌面模式</x:String>
     <x:String x:Key="TxtOptimize">最佳化</x:String>
+    <x:String x:Key="TxtPowerLimit">功耗限制</x:String>
+    <x:String x:Key="TxtFpsLimit">FPS 限制</x:String>
+    <x:String x:Key="TxtLimitDefault">預設</x:String>
+    <x:String x:Key="TxtLimitsFailed">裝置拒絕了功耗或 FPS 限制。</x:String>
     <x:String x:Key="TxtPlay">開始遊戲</x:String>
     <x:String x:Key="TxtPlayStarting">正在啟動 {0}…</x:String>
     <x:String x:Key="TxtPlayFailed">無法啟動 {0}。</x:String>

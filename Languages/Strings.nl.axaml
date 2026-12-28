@@ -1105,6 +1105,10 @@ Deze versie is niet beschikbaar om te downloaden. Controleer uw internetverbindi
     <x:String x:Key="TxtHandheldMode">Handheldmodus</x:String>
     <x:String x:Key="TxtDesktopMode">Bureaubladmodus</x:String>
     <x:String x:Key="TxtOptimize">Optimaliseren</x:String>
+    <x:String x:Key="TxtPowerLimit">Vermogenslimiet</x:String>
+    <x:String x:Key="TxtFpsLimit">FPS-limiet</x:String>
+    <x:String x:Key="TxtLimitDefault">Standaard</x:String>
+    <x:String x:Key="TxtLimitsFailed">De console weigerde de vermogens- of FPS-limiet.</x:String>
     <x:String x:Key="TxtPlay">Spelen</x:String>
     <x:String x:Key="TxtPlayStarting">{0} wordt gestart…</x:String>
     <x:String x:Key="TxtPlayFailed">{0} kon niet worden gestart.</x:String>

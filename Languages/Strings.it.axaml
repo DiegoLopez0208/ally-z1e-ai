@@ -1105,6 +1105,10 @@ Questa versione non è disponibile per il download. Controlla la tua connessione
     <x:String x:Key="TxtHandheldMode">Modalità portatile</x:String>
     <x:String x:Key="TxtDesktopMode">Modalità desktop</x:String>
     <x:String x:Key="TxtOptimize">Ottimizza</x:String>
+    <x:String x:Key="TxtPowerLimit">Limite di potenza</x:String>
+    <x:String x:Key="TxtFpsLimit">Limite FPS</x:String>
+    <x:String x:Key="TxtLimitDefault">Predefinito</x:String>
+    <x:String x:Key="TxtLimitsFailed">La console ha rifiutato il limite di potenza o di FPS.</x:String>
     <x:String x:Key="TxtPlay">Gioca</x:String>
     <x:String x:Key="TxtPlayStarting">Avvio di {0}…</x:String>
     <x:String x:Key="TxtPlayFailed">Impossibile avviare {0}.</x:String>

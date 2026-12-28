@@ -1101,6 +1101,10 @@
     <x:String x:Key="TxtHandheldMode">ハンドヘルドモード</x:String>
     <x:String x:Key="TxtDesktopMode">デスクトップモード</x:String>
     <x:String x:Key="TxtOptimize">最適化</x:String>
+    <x:String x:Key="TxtPowerLimit">電力制限</x:String>
+    <x:String x:Key="TxtFpsLimit">FPS 制限</x:String>
+    <x:String x:Key="TxtLimitDefault">標準</x:String>
+    <x:String x:Key="TxtLimitsFailed">本体が電力または FPS の制限を拒否しました。</x:String>
     <x:String x:Key="TxtPlay">プレイ</x:String>
     <x:String x:Key="TxtPlayStarting">{0} を起動しています…</x:String>
     <x:String x:Key="TxtPlayFailed">{0} を起動できませんでした。</x:String>

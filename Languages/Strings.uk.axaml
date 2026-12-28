@@ -1108,6 +1108,10 @@
     <x:String x:Key="TxtHandheldMode">Портативний режим</x:String>
     <x:String x:Key="TxtDesktopMode">Режим робочого стола</x:String>
     <x:String x:Key="TxtOptimize">Оптимізувати</x:String>
+    <x:String x:Key="TxtPowerLimit">Ліміт потужності</x:String>
+    <x:String x:Key="TxtFpsLimit">Ліміт FPS</x:String>
+    <x:String x:Key="TxtLimitDefault">Типово</x:String>
+    <x:String x:Key="TxtLimitsFailed">Консоль відхилила ліміт потужності або FPS.</x:String>
     <x:String x:Key="TxtPlay">Грати</x:String>
     <x:String x:Key="TxtPlayStarting">Запуск {0}…</x:String>
     <x:String x:Key="TxtPlayFailed">Не вдалося запустити {0}.</x:String>

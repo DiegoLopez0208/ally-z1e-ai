@@ -1099,6 +1099,10 @@ Bu sürüm indirilemez. İnternet bağlantınızı kontrol edip daha sonra tekra
     <x:String x:Key="TxtHandheldMode">El konsolu modu</x:String>
     <x:String x:Key="TxtDesktopMode">Masaüstü modu</x:String>
     <x:String x:Key="TxtOptimize">Optimize et</x:String>
+    <x:String x:Key="TxtPowerLimit">Güç sınırı</x:String>
+    <x:String x:Key="TxtFpsLimit">FPS sınırı</x:String>
+    <x:String x:Key="TxtLimitDefault">Varsayılan</x:String>
+    <x:String x:Key="TxtLimitsFailed">Konsol güç veya FPS sınırını reddetti.</x:String>
     <x:String x:Key="TxtPlay">Oyna</x:String>
     <x:String x:Key="TxtPlayStarting">{0} başlatılıyor…</x:String>
     <x:String x:Key="TxtPlayFailed">{0} başlatılamadı.</x:String>

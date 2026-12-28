@@ -1101,6 +1101,10 @@
     <x:String x:Key="TxtHandheldMode">휴대용 모드</x:String>
     <x:String x:Key="TxtDesktopMode">데스크톱 모드</x:String>
     <x:String x:Key="TxtOptimize">최적화</x:String>
+    <x:String x:Key="TxtPowerLimit">전력 제한</x:String>
+    <x:String x:Key="TxtFpsLimit">FPS 제한</x:String>
+    <x:String x:Key="TxtLimitDefault">기본값</x:String>
+    <x:String x:Key="TxtLimitsFailed">기기가 전력 또는 FPS 제한을 거부했습니다.</x:String>
     <x:String x:Key="TxtPlay">플레이</x:String>
     <x:String x:Key="TxtPlayStarting">{0} 시작 중…</x:String>
     <x:String x:Key="TxtPlayFailed">{0}을(를) 시작할 수 없습니다.</x:String>

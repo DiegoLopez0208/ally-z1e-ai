@@ -374,7 +374,7 @@
                                         HorizontalAlignment="Left"
                                         Margin="0,0,0,12"
                                         Foreground="{StaticResource BrTextSecondary}"/>
-                             <StackPanel Orientation="Horizontal" Spacing="10">
+                             <WrapPanel Orientation="Horizontal" ItemSpacing="10" LineSpacing="8">
                                  <Button Name="BtnSpotlightPlay" Classes="BtnPrimary" Focusable="False" Padding="30,9" Click="BtnSpotlightPlay_Click">
                                      <StackPanel Orientation="Horizontal" Spacing="10">
                                          <Border Name="BadgeSpotlightPlayX" IsVisible="False" Width="20" Height="20" CornerRadius="10" Background="{StaticResource BrOnAccent}">
@@ -385,7 +385,9 @@
                                  </Button>
                                  <Button Name="BtnSpotlightManage" Classes="BtnSecondary" Focusable="False" Padding="22,9" Content="{DynamicResource TxtManageGame}" Click="BtnManage_Click"/>
                                  <Button Name="BtnSpotlightScaler" Classes="BtnSecondary" Focusable="False" Padding="18,9" Content="{DynamicResource TxtRouteOpenScaler}" Click="BtnSpotlightScaler_Click"/>
-                             </StackPanel>
+                                 <ComboBox Name="CmbPowerLimit" IsVisible="False" MinWidth="150" VerticalAlignment="Center"/>
+                                 <ComboBox Name="CmbFpsLimit" IsVisible="False" MinWidth="150" VerticalAlignment="Center"/>
+                             </WrapPanel>
                          </StackPanel>
                          <StackPanel Name="PnlSpotlightResult" Grid.Column="2" VerticalAlignment="Center" IsVisible="False">
                              <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">

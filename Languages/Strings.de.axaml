@@ -1105,6 +1105,10 @@ Diese Version steht nicht zum Herunterladen zur Verfügung. Überprüfen Sie Ihr
     <x:String x:Key="TxtHandheldMode">Handheld-Modus</x:String>
     <x:String x:Key="TxtDesktopMode">Desktop-Modus</x:String>
     <x:String x:Key="TxtOptimize">Optimieren</x:String>
+    <x:String x:Key="TxtPowerLimit">Leistungslimit</x:String>
+    <x:String x:Key="TxtFpsLimit">FPS-Limit</x:String>
+    <x:String x:Key="TxtLimitDefault">Standard</x:String>
+    <x:String x:Key="TxtLimitsFailed">Die Konsole hat das Leistungs- oder FPS-Limit abgelehnt.</x:String>
     <x:String x:Key="TxtPlay">Spielen</x:String>
     <x:String x:Key="TxtPlayStarting">{0} wird gestartet…</x:String>
     <x:String x:Key="TxtPlayFailed">{0} konnte nicht gestartet werden.</x:String>

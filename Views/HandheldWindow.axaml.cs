@@ -89,6 +89,7 @@ namespace OptiscalerClient.Views
             var info = _main.DescribeGame(game);
             this.FindControl<TextBlock>("TxtRoute")!.Text = info.Route;
             this.FindControl<Button>("BtnPlay")!.IsVisible = info.CanPlay;
+            ShowLimits();
             this.FindControl<StackPanel>("PnlResult")!.IsVisible = info.Best != null;
             if (info.Best is not { } best) return;
             this.FindControl<TextBlock>("TxtFps")!.Text = $"{best.Config.RealFps:0}";
@@ -109,6 +110,55 @@ namespace OptiscalerClient.Views
             _shelf.ScrollIntoView(_shelf.SelectedIndex);
         }
 
+        // ── Limits, above the shelf ─────────────────────────────────────────────
+
+        // 0 is the shelf; the limits go up from it.
+        private int _row;
+
+        private Border[] LimitRows() => new[] { "RowFpsLimit", "RowPower" }
+            .Select(name => this.FindControl<Border>(name)!).Where(row => row.IsVisible).ToArray();
+
+        private void ShowLimits()
+        {
+            if (_main == null || Selected is not { } game) return;
+            this.FindControl<Border>("RowPower")!.IsVisible = _main.LimitHardware.CanLimitPower;
+            this.FindControl<Border>("RowFpsLimit")!.IsVisible = _main.LimitHardware.CanLimitFps;
+            this.FindControl<TextBlock>("TxtPower")!.Text = _main.DescribeLimit(game.PowerLimitWatts, "W");
+            this.FindControl<TextBlock>("TxtFpsLimit")!.Text = _main.DescribeLimit(game.FpsLimit, "FPS");
+        }
+
+        private void ChangeRow(int step)
+        {
+            var rows = LimitRows();
+            _row = Math.Clamp(_row + step, 0, rows.Length);
+            for (var i = 0; i < rows.Length; i++) rows[i].Classes.Set("Active", i == _row - 1);
+        }
+
+        private void Sideways(int step)
+        {
+            var rows = LimitRows();
+            if (_row == 0 || _row > rows.Length) Move(step);
+            else ChangeLimit(rows[_row - 1].Name == "RowPower", step);
+        }
+
+        private void ChangeLimit(bool power, int step)
+        {
+            if (_main == null || Selected is not { } game) return;
+            if (power) game.PowerLimitWatts = Next(GameLimiter.PowerOptions, game.PowerLimitWatts, step);
+            else game.FpsLimit = Next(GameLimiter.FpsOptions, game.FpsLimit, step);
+            _main.SaveLibrary();
+            ShowLimits();
+        }
+
+        private static int? Next(IReadOnlyList<int?> options, int? current, int step) =>
+            options[Math.Clamp(options.ToList().IndexOf(current) + step, 0, options.Count - 1)];
+
+        private void BtnLimit_Click(object? sender, RoutedEventArgs e)
+        {
+            var name = ((Button)sender!).Name!;
+            ChangeLimit(name.StartsWith("BtnPower"), name.EndsWith("More") ? +1 : -1);
+        }
+
         /// <summary>Always reports the button as handled: nothing here uses the dialog's Tab navigation.</summary>
         internal bool HandleGamepad(GamepadButton button)
         {
@@ -116,8 +166,10 @@ namespace OptiscalerClient.Views
             if (!IsActive) return true;
             switch (button)
             {
-                case GamepadButton.DPadLeft or GamepadButton.ThumbLeftLeft: Move(-1); break;
-                case GamepadButton.DPadRight or GamepadButton.ThumbLeftRight: Move(+1); break;
+                case GamepadButton.DPadLeft or GamepadButton.ThumbLeftLeft: Sideways(-1); break;
+                case GamepadButton.DPadRight or GamepadButton.ThumbLeftRight: Sideways(+1); break;
+                case GamepadButton.DPadUp or GamepadButton.ThumbLeftUp: ChangeRow(+1); break;
+                case GamepadButton.DPadDown or GamepadButton.ThumbLeftDown: ChangeRow(-1); break;
                 case GamepadButton.L1: Move(-5); break;
                 case GamepadButton.R1: Move(+5); break;
                 case GamepadButton.A: Play(); break;
@@ -132,8 +184,10 @@ namespace OptiscalerClient.Views
         {
             switch (key)
             {
-                case Key.Left: Move(-1); return true;
-                case Key.Right: Move(+1); return true;
+                case Key.Left: Sideways(-1); return true;
+                case Key.Right: Sideways(+1); return true;
+                case Key.Up: ChangeRow(+1); return true;
+                case Key.Down: ChangeRow(-1); return true;
                 case Key.Enter: Play(); return true;
                 case Key.Escape: Close(); return true;
                 default: return false;
@@ -152,13 +206,14 @@ namespace OptiscalerClient.Views
 
         private DateTime _playAgainAt;
 
-        private void Play()
+        private async void Play()
         {
             // The window stays put: the game opens over it and closing the game brings it back.
             // Loading takes a while, so extra presses must not start the game again.
             if (Selected is not { } game || _main == null || DateTime.UtcNow < _playAgainAt) return;
-            var started = _main.TryPlay(game);
-            if (started) _playAgainAt = DateTime.UtcNow.AddSeconds(10);
+            _playAgainAt = DateTime.UtcNow.AddSeconds(10);
+            var started = await _main.TryPlayAsync(game);
+            if (!started) _playAgainAt = default;
             this.FindControl<TextBlock>("TxtRoute")!.Text = started
                 ? string.Format(_main.GetResourceString("TxtPlayStarting", "Starting {0}…"), game.Name)
                 : string.Format(_main.GetResourceString("TxtPlayFailed", "Could not start {0}."), game.Name);

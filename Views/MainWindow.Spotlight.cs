@@ -19,6 +19,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using OptiscalerClient.Helpers;
@@ -39,6 +40,7 @@ namespace OptiscalerClient.Views
 
         private void InitializeSpotlight()
         {
+            InitializeLimits();
             foreach (var list in new[] { _lstGames, _lstGamesGrid })
                 if (list != null) list.SelectionChanged += Spotlight_SelectionChanged;
             _games.CollectionChanged += (_, _) => UpdateSpotlight();
@@ -78,6 +80,7 @@ namespace OptiscalerClient.Views
             this.FindControl<TextBlock>("TxtSpotlightRoute")!.Text = info.Route;
             this.FindControl<Button>("BtnSpotlightPlay")!.IsVisible = info.CanPlay;
             this.FindControl<Button>("BtnSpotlightScaler")!.IsVisible = info.CanOpenScaler;
+            ShowLimits(game);
             this.FindControl<Panel>("PnlSpotlightResult")!.IsVisible = info.Best != null;
             if (info.Best is not { } result) return;
             this.FindControl<TextBlock>("TxtSpotlightFps")!.Text = $"{result.Config.RealFps:0}";
@@ -112,16 +115,19 @@ namespace OptiscalerClient.Views
         }
 
         /// <summary>Starts the selected game and gets out of its way.</summary>
-        public void PlaySpotlightGame()
+        public async void PlaySpotlightGame()
         {
-            if (!_isEditMode && _spotlightGame is { } game && TryPlay(game)) WindowState = Avalonia.Controls.WindowState.Minimized;
+            if (!_isEditMode && _spotlightGame is { } game && await TryPlayAsync(game)) WindowState = Avalonia.Controls.WindowState.Minimized;
         }
 
-        internal bool TryPlay(Game game)
+        internal async Task<bool> TryPlayAsync(Game game)
         {
             if (GameLaunchHelper.Resolve(game, GameLaunchHelper.EpicManifests) is not { } target) return false;
             try
             {
+                // Before the game: some only read the driver's FPS cap when they open.
+                if (!await Task.Run(() => _limiter!.Start(game)))
+                    ShowSecondaryToast(GetResourceString("TxtLimitsFailed", "The console refused the power or FPS limit."));
                 Process.Start(new ProcessStartInfo(target)
                 {
                     UseShellExecute = true,
@@ -130,6 +136,7 @@ namespace OptiscalerClient.Views
             }
             catch (Exception ex)
             {
+                _ = Task.Run(() => _limiter!.Stop());
                 DebugWindow.Log($"[Launcher] Could not start {game.Name}: {ex.Message}");
                 ShowSecondaryToast(string.Format(GetResourceString("TxtPlayFailed", "Could not start {0}."), game.Name));
                 return false;
