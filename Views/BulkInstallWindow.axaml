@@ -839,7 +839,7 @@
 
                                             <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
                                                 <!-- OptiScaler badge (violet) -->
-                                                <Border Background="#15343B"
+                                                <Border Background="#171B23"
                                                         BorderBrush="{StaticResource BrAccent}"
                                                         BorderThickness="1"
                                                         CornerRadius="3"

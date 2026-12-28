@@ -2,6 +2,7 @@
 //! Our own window around Velopack's silent setup, which does the real work (see pack.sh).
 //! `--silent` installs without a window; `--render out.bmp state` draws one state to a file.
 
+mod scene;
 mod view;
 
 use std::io::{Error, ErrorKind, Read, Result, Seek, SeekFrom};
@@ -10,7 +11,7 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::time::Duration;
 
-use view::{State, View, HEIGHT, WIDTH};
+use view::{Frame, State, View, HEIGHT, WIDTH};
 use windows::core::{w, PCWSTR};
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Dwm::*;
@@ -83,6 +84,10 @@ struct Installer {
     state: State,
     error: String,
     tick: u32,
+    split: f32,
+    pointer: (f32, f32),
+    /// Windows' "Animation effects" setting.
+    animate: bool,
     pad: u16,
 }
 
@@ -91,6 +96,7 @@ impl Installer {
         match self.state {
             State::Ready | State::Failed => {
                 self.state = State::Installing;
+                self.error.clear();
                 let target = h.0 as isize;
                 std::thread::spawn(move || {
                     let error = install().err().map(|e| Box::into_raw(Box::new(e.to_string())) as isize);
@@ -101,7 +107,7 @@ impl Installer {
                 let app = app_path();
                 match Command::new(&app).current_dir(app.parent().unwrap()).spawn() {
                     Ok(_) => { let _ = DestroyWindow(h); }
-                    Err(e) => { self.error = e.to_string(); self.state = State::Failed; }
+                    Err(e) => self.error = e.to_string(),
                 }
             }
             State::Installing => {}
@@ -112,6 +118,25 @@ impl Installer {
     /// Closing halfway would leave the app half installed.
     unsafe fn close(&self, h: HWND) {
         if self.state != State::Installing { let _ = DestroyWindow(h); }
+    }
+
+    /// Moves the picture and the pointer highlight; draws only if something changed.
+    unsafe fn step(&mut self, h: HWND) {
+        if self.state == State::Installing && self.animate { self.tick += 1 } else { self.tick = 0 }
+        let target = self.state.split(self.tick);
+        let mut split = self.split + (target - self.split) * 0.12;
+        if !self.animate || (target - split).abs() < 0.5 { split = target }
+
+        let mut p = POINT::default();
+        let _ = GetCursorPos(&mut p);
+        let over = WindowFromPoint(p) == h;
+        let _ = ScreenToClient(h, &mut p);
+        let pointer = if over { (p.x as f32 / self.view.scale, p.y as f32 / self.view.scale) } else { (-1.0, -1.0) };
+        let hover = |p| (view::ACCEPT.contains(p), view::CLOSE.contains(p));
+        if split != self.split || hover(pointer) != hover(self.pointer) {
+            let _ = InvalidateRect(h, None, false);
+        }
+        (self.split, self.pointer) = (split, pointer);
     }
 
     unsafe fn poll_pad(&mut self, h: HWND) {
@@ -135,15 +160,22 @@ unsafe fn window() -> windows::core::Result<()> {
         lpfnWndProc: Some(proc), hInstance: module.into(), lpszClassName: class,
         hIcon: LoadIconW(module, PCWSTR(1 as _))?, hCursor: LoadCursorW(None, IDC_ARROW)?, ..Default::default()
     });
-    let scale = GetDpiForSystem() as f32 / 96.0;
+    // With large text the window could be bigger than a handheld's screen.
+    let fits = (GetSystemMetrics(SM_CXSCREEN) as f32 / WIDTH).min(GetSystemMetrics(SM_CYSCREEN) as f32 / HEIGHT) * 0.92;
+    let scale = (GetDpiForSystem() as f32 / 96.0).min(fits);
     let (width, height) = ((WIDTH * scale) as i32, (HEIGHT * scale) as i32);
     let (x, y) = ((GetSystemMetrics(SM_CXSCREEN) - width) / 2, (GetSystemMetrics(SM_CYSCREEN) - height) / 2);
     let h = CreateWindowExW(WINDOW_EX_STYLE(0), class, w!("Ally Z1E AI installer"), WS_POPUP | WS_MINIMIZEBOX | WS_SYSMENU, x, y, width, height, None, None, module, None)?;
     let corners = DWMWCP_ROUND;
     let _ = DwmSetWindowAttribute(h, DWMWA_WINDOW_CORNER_PREFERENCE, (&corners as *const DWM_WINDOW_CORNER_PREFERENCE).cast(), 4);
-    let me = Box::new(Installer { view: View::new(scale), state: State::Ready, error: String::new(), tick: 0, pad: u16::MAX });
+    let mut animate = BOOL(1);
+    let _ = SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, Some((&mut animate as *mut BOOL).cast()), SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS(0));
+    let me = Box::new(Installer {
+        view: View::new(scale), state: State::Ready, error: String::new(), tick: 0,
+        split: State::Ready.split(0), pointer: (-1.0, -1.0), animate: animate.as_bool(), pad: u16::MAX,
+    });
     SetWindowLongPtrW(h, GWLP_USERDATA, Box::into_raw(me) as isize);
-    SetTimer(h, TIMER, Duration::from_millis(33).as_millis() as u32, None);
+    SetTimer(h, TIMER, Duration::from_millis(16).as_millis() as u32, None);
     let _ = ShowWindow(h, SW_SHOW);
     let _ = SetForegroundWindow(h);
     let mut m = MSG::default();
@@ -163,16 +195,14 @@ extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
             WM_PAINT => {
                 let mut paint = PAINTSTRUCT::default();
                 let dc = BeginPaint(h, &mut paint);
-                me.view.paint(dc, me.state, &me.error, me.tick);
+                me.view.paint(dc, &Frame { state: me.state, error: &me.error, split: me.split, pointer: me.pointer });
                 let _ = EndPaint(h, &paint);
             }
             WM_ERASEBKGND => return LRESULT(1),
             WM_TIMER => {
+                me.step(h);
+                // Last: closing from the gamepad frees `me`.
                 me.poll_pad(h);
-                if me.state == State::Installing {
-                    me.tick += 1;
-                    let _ = InvalidateRect(h, None, false);
-                }
             }
             WM_LBUTTONDOWN => {
                 let p = point();

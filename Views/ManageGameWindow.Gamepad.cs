@@ -937,7 +937,7 @@ namespace OptiscalerClient.Views
                 var badge = new Border
                 {
                     CornerRadius = new CornerRadius(4),
-                    Background = new SolidColorBrush(Color.Parse("#1F7A8A")),
+                    Background = new SolidColorBrush(Color.Parse("#3565B8")),
                     Padding = new Thickness(5, 1),
                     Child = new TextBlock { Text = "LATEST", FontSize = 10, Foreground = Brushes.White, FontWeight = Avalonia.Media.FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center }
                 };

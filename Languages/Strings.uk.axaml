@@ -1219,4 +1219,6 @@
     <x:String x:Key="TxtSetupNrDanielInstallFailed">Не вдалося встановити мод danielblnc.</x:String>
     <x:String x:Key="TxtTooltipFakenvapi">Емулює API Nvidia на GPU AMD/Intel, щоб ігри могли використовувати Nvidia Reflex із трансляцією в AMD Anti-Lag 2 або LatencyFleX. Потрібно для деяких конфігурацій генерації кадрів.&#10;&#10;Відображається лише для версій OptiScaler старіших за 0.9 або кастомних збірок; новіші версії вже містять його.</x:String>
     <x:String x:Key="TxtTooltipNukemFG">Мод Nukem (dlssg-to-fsr3), який замінює DLSS Frame Generation на FSR 3 Frame Generation, дозволяючи іграм із DLSS-G використовувати генерацію кадрів на будь-якому GPU.&#10;&#10;Відображається лише для версій OptiScaler старіших за 0.9 або кастомних збірок; новіші версії вже містять його.</x:String>
+    <x:String x:Key="TxtTabAll">Усі</x:String>
+    <x:String x:Key="TxtTabFavorites">Вибране</x:String>
 </ResourceDictionary>

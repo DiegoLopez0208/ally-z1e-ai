@@ -1210,4 +1210,6 @@ Bu sürüm indirilemez. İnternet bağlantınızı kontrol edip daha sonra tekra
     <x:String x:Key="TxtSetupNrDanielInstallFailed">danielblnc modu yüklenemedi.</x:String>
     <x:String x:Key="TxtTooltipFakenvapi">AMD/Intel GPU'larda Nvidia API'sini taklit ederek oyunların AMD Anti-Lag 2 veya LatencyFleX'e çevrilen Nvidia Reflex'i kullanmasını sağlar. Bazı kare oluşturma kurulumları buna ihtiyaç duyar.&#10;&#10;Yalnızca 0.9'dan eski OptiScaler sürümlerinde veya özel derlemelerde gösterilir; yeni sürümler bunu zaten içerir.</x:String>
     <x:String x:Key="TxtTooltipNukemFG">DLSS Frame Generation'ı FSR 3 Frame Generation ile değiştiren Nukem modu (dlssg-to-fsr3); böylece DLSS-G içeren oyunlar her GPU'da kare oluşturmayı kullanabilir.&#10;&#10;Yalnızca 0.9'dan eski OptiScaler sürümlerinde veya özel derlemelerde gösterilir; yeni sürümler bunu zaten içerir.</x:String>
+    <x:String x:Key="TxtTabAll">Tümü</x:String>
+    <x:String x:Key="TxtTabFavorites">Favoriler</x:String>
 </ResourceDictionary>

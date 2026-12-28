@@ -17,7 +17,7 @@ New versions download by themselves and install the next time you open the app.
 
 ## Two modes
 
-- **Handheld:** full screen, for the gamepad or touch. A plays, X optimizes, Y opens the performance history, B goes to the desktop mode. Consoles start in this mode.
+- **Handheld:** full screen, for the gamepad or touch. A plays, X optimizes, Y opens the performance history, B goes to the desktop mode. L1 and R1 change tab (all, favorites, OptiScaler) and the right stick jumps five games. Consoles start in this mode.
 - **Desktop:** the full library and every setting. The **Handheld mode** button or the gamepad's View button switches.
 
 The app remembers the last mode you chose.

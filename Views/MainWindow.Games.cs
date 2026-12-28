@@ -689,8 +689,8 @@ namespace OptiscalerClient.Views
                         .OfType<Border>().FirstOrDefault(x => x.Name == "GridEditOverlayBorder");
                     if (overlayBorder != null)
                         overlayBorder.Background = game.IsHidden
-                            ? new SolidColorBrush(Color.Parse("#CC071A1D"))
-                            : new SolidColorBrush(Color.Parse("#66071A1D"));
+                            ? new SolidColorBrush(Color.Parse("#CC08090D"))
+                            : new SolidColorBrush(Color.Parse("#6608090D"));
                 }
             }
         }

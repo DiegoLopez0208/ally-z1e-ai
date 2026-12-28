@@ -19,7 +19,7 @@ Las versiones nuevas se bajan solas y se instalan en el próximo arranque.
 
 ## Dos modos
 
-- **Portátil:** pantalla completa, para mando o pantalla táctil. A juega, X optimiza, Y abre el historial de rendimiento, B pasa al modo escritorio. Las consolas arrancan en este modo.
+- **Portátil:** pantalla completa, para mando o pantalla táctil. A juega, X optimiza, Y abre el historial de rendimiento, B pasa al modo escritorio. L1 y R1 cambian de pestaña (todos, favoritos, OptiScaler) y el stick derecho salta de a cinco juegos. Las consolas arrancan en este modo.
 - **Escritorio:** la biblioteca completa y todos los ajustes. Se cambia con el botón **Modo portátil** o con el botón Vista del mando.
 
 La app recuerda el último modo elegido.

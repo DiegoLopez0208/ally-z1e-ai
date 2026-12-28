@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-GROUND, AMBER, PALE = "#0F2B30", "#FFB938", "#FFF1CF"
+GROUND, BLUE, PALE = "#11141A", "#86B0FF", "#F3F5F9"
 # Left half, one row per line: filled cells counted from the centre line outwards.
 PIXELS = [(0, 1), (0, 2), (0, 2), (1, 3), (1, 3), (0, 4), (2, 4), (3, 5)]
 
@@ -24,7 +24,7 @@ def draw(size):
     for y, (a, b) in enumerate(PIXELS):
         (x0, y0), (x1, y1) = at(-b, y), at(-a, y + 1)
         d.rectangle((x0, y0, x1 - 1, y1 - 1), fill=PALE)
-    d.polygon([at(0, 0), at(1, 0), at(5, 8), at(2.9, 8), at(2.15, 6), at(0, 6)], fill=AMBER)
+    d.polygon([at(0, 0), at(1, 0), at(5, 8), at(2.9, 8), at(2.15, 6), at(0, 6)], fill=BLUE)
     d.polygon([at(0, 2.2), at(1.4, 5), at(0, 5)], fill=GROUND)
     return img.resize((size, size), Image.LANCZOS)
 

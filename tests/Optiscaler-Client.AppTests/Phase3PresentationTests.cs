@@ -55,7 +55,7 @@ public class Phase3PresentationTests
     {
         var xaml = View("MainWindow.axaml");
         foreach (var view in Views.Select(v => (string)v[0]!))
-            Assert.Contains($"<presentation:{view} />", xaml);
+            Assert.Contains($"<presentation:{view} ", xaml);
         Assert.Contains("Name=\"NavGames\"", xaml);
         Assert.Contains("Name=\"NavProfiles\"", xaml);
         Assert.Contains("Name=\"NavSettings\"", xaml);

@@ -382,7 +382,7 @@ namespace OptiscalerClient.Views
                     stack.Children.Add(new Border
                     {
                         CornerRadius = new CornerRadius(4),
-                        Background = new SolidColorBrush(Color.Parse("#1F7A8A")),
+                        Background = new SolidColorBrush(Color.Parse("#3565B8")),
                         Padding = new Thickness(5, 1),
                         Child = new TextBlock
                         {

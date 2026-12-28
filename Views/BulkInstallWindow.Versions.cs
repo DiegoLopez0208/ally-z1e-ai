@@ -121,7 +121,7 @@ public partial class BulkInstallWindow
         var latestBeta = _componentService.LatestBetaVersion;
         var latestNightly = _componentService.LatestNightlyVersion;
         string? latestInChannel = _optiShowingCustom ? null : _optiShowingNightly ? latestNightly : (_optiShowingBeta ? latestBeta : latestStable);
-        string latestBadgeColor = _optiShowingNightly ? "#0EA5E9" : _optiShowingBeta ? "#D4A017" : "#1F7A8A";
+        string latestBadgeColor = _optiShowingNightly ? "#0EA5E9" : _optiShowingBeta ? "#D4A017" : "#3565B8";
 
         var cmb = this.FindControl<ComboBox>("CmbOptiVersion");
         if (cmb == null) return;
@@ -321,7 +321,7 @@ public partial class BulkInstallWindow
             var badge = new Border
             {
                 CornerRadius = new CornerRadius(4),
-                Background = new SolidColorBrush(Color.Parse("#1F7A8A")),
+                Background = new SolidColorBrush(Color.Parse("#3565B8")),
                 Padding = new Thickness(5, 1),
                 Child = new TextBlock { Text = "LATEST", FontSize = 10, Foreground = Brushes.White, FontWeight = FontWeight.Bold }
             };

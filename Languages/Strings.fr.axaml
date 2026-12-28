@@ -1216,4 +1216,6 @@ Cette version n'est pas disponible en téléchargement. Vérifiez votre connexio
     <x:String x:Key="TxtSetupNrDanielInstallFailed">Impossible d'installer le mod de danielblnc.</x:String>
     <x:String x:Key="TxtTooltipFakenvapi">Émule l'API Nvidia sur les GPU AMD/Intel pour que les jeux puissent utiliser Nvidia Reflex, traduit en AMD Anti-Lag 2 ou LatencyFleX. Certaines configurations de génération d'images en ont besoin.&#10;&#10;Affiché uniquement pour les versions d'OptiScaler antérieures à 0.9 ou les builds personnalisés ; les versions récentes l'incluent déjà.</x:String>
     <x:String x:Key="TxtTooltipNukemFG">Mod de Nukem (dlssg-to-fsr3) qui remplace la génération d'images DLSS par celle de FSR 3, pour que les jeux avec DLSS-G puissent l'utiliser sur n'importe quel GPU.&#10;&#10;Affiché uniquement pour les versions d'OptiScaler antérieures à 0.9 ou les builds personnalisés ; les versions récentes l'incluent déjà.</x:String>
+    <x:String x:Key="TxtTabAll">Tous</x:String>
+    <x:String x:Key="TxtTabFavorites">Favoris</x:String>
 </ResourceDictionary>

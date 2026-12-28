@@ -220,7 +220,7 @@ namespace OptiscalerClient.Views
 
                 if (i == index)
                 {
-                    border.Background = new SolidColorBrush(Color.Parse("#FFB938")); // Accent color
+                    border.Background = new SolidColorBrush(Color.Parse("#86B0FF")); // Accent color
                     border.BorderBrush = new SolidColorBrush(Color.Parse("#FFFFFF"));
                     border.BorderThickness = new Thickness(2);
                 }

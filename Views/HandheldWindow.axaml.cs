@@ -25,6 +25,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using OptiscalerClient.Helpers;
 using OptiscalerClient.Models;
+using OptiscalerClient.Views.Controls;
 
 namespace OptiscalerClient.Views
 {
@@ -50,6 +51,7 @@ namespace OptiscalerClient.Views
             _shelf = this.FindControl<ListBox>("LstShelf")!;
             _shelf.SelectionChanged += (_, _) => ShowSelected();
             _shelf.Tapped += Shelf_Tapped;
+            this.FindControl<GameBackdrop>("Backdrop")!.LogoChanged += logo => ShowTitle(logo, true);
             KeyDown += (_, e) => e.Handled = HandleKey(e.Key);
             _clock.Tick += (_, _) => UpdateStatus();
             Opened += (_, _) =>
@@ -75,7 +77,9 @@ namespace OptiscalerClient.Views
         {
             if (_main == null) return;
             var selected = Selected;
-            var games = _main.HandheldLibrary();
+            var library = _main.HandheldLibrary();
+            ShowTabs(library);
+            var games = library.Where(_tab.Shows).ToList();
             _shelf.ItemsSource = games;
             _shelf.SelectedItem = selected != null && games.Contains(selected) ? selected : games.FirstOrDefault();
             ShowSelected();
@@ -85,17 +89,72 @@ namespace OptiscalerClient.Views
         {
             this.FindControl<Grid>("PnlGame")!.IsVisible = Selected != null;
             if (Selected is not { } game || _main == null) return;
-            this.FindControl<Grid>("PnlGame")!.DataContext = game;
+            if (this.FindControl<Grid>("PnlGame")!.DataContext != game)
+            {
+                this.FindControl<Grid>("PnlGame")!.DataContext = game;
+                ShowTitle(null, false); // Until its logo is ready: nothing, rather than the name for an instant.
+            }
+            this.FindControl<GameBackdrop>("Backdrop")!.Show(game, _main.GameMetadata, _main.AnimationsEnabled);
             var info = _main.DescribeGame(game);
             this.FindControl<TextBlock>("TxtRoute")!.Text = info.Route;
             this.FindControl<Button>("BtnPlay")!.IsVisible = info.CanPlay;
             ShowLimits();
-            this.FindControl<StackPanel>("PnlResult")!.IsVisible = info.Best != null;
+            this.FindControl<Grid>("PnlResult")!.IsVisible = info.Best != null;
+            this.FindControl<Border>("PnlTuning")!.IsVisible = info.Best != null || LimitRows().Length > 0;
             if (info.Best is not { } best) return;
             this.FindControl<TextBlock>("TxtFps")!.Text = $"{best.Config.RealFps:0}";
             this.FindControl<TextBlock>("TxtConfig")!.Text = best.Config.Describe();
             this.FindControl<TextBlock>("TxtConditions")!.Text = best.Conditions;
         }
+
+        private void ShowTitle(Avalonia.Media.IImage? logo, bool ready)
+        {
+            this.FindControl<Image>("ImgLogo")!.Source = logo;
+            this.FindControl<TextBlock>("TxtTitle")!.IsVisible = ready && logo == null;
+        }
+
+        // ── Tabs ────────────────────────────────────────────────────────────────
+
+        private sealed record Tab(string Key, string Text, Func<Game, bool> Shows);
+
+        private static readonly Tab[] Tabs =
+        [
+            new("TxtTabAll", "All", _ => true),
+            new("TxtTabFavorites", "Favorites", game => game.IsFavorite),
+            new("", "OptiScaler", game => game.IsOptiscalerInstalled),
+        ];
+
+        private Tab _tab = Tabs[0];
+        private Tab[] _visibleTabs = [];
+
+        /// <summary>Only tabs with games in them; with a single one there is nothing to choose.</summary>
+        private void ShowTabs(IReadOnlyCollection<Game> library)
+        {
+            _visibleTabs = Tabs.Where(tab => tab == Tabs[0] || library.Any(tab.Shows)).ToArray();
+            if (!_visibleTabs.Contains(_tab)) _tab = Tabs[0];
+            this.FindControl<StackPanel>("PnlTabs")!.IsVisible = _visibleTabs.Length > 1;
+            var panel = this.FindControl<StackPanel>("PnlTabButtons")!;
+            panel.Children.Clear();
+            foreach (var tab in _visibleTabs)
+            {
+                var button = new Button { Content = tab.Key == "" ? tab.Text : _main!.GetResourceString(tab.Key, tab.Text) };
+                button.Classes.Add("Tab");
+                button.Classes.Set("Active", tab == _tab);
+                button.Click += (_, _) => OpenTab(tab);
+                panel.Children.Add(button);
+            }
+        }
+
+        private void OpenTab(Tab tab)
+        {
+            _tab = tab;
+            _row = 0;
+            Reload();
+            if (_shelf.SelectedIndex >= 0) _shelf.ScrollIntoView(_shelf.SelectedIndex);
+        }
+
+        private void NextTab(int step) =>
+            OpenTab(_visibleTabs[(Array.IndexOf(_visibleTabs, _tab) + step + _visibleTabs.Length) % _visibleTabs.Length]);
 
         private void UpdateStatus()
         {
@@ -110,7 +169,7 @@ namespace OptiscalerClient.Views
             _shelf.ScrollIntoView(_shelf.SelectedIndex);
         }
 
-        // ── Limits, above the shelf ─────────────────────────────────────────────
+        // ── Limits, beside the title ─────────────────────────────────────────────
 
         // 0 is the shelf; the limits go up from it.
         private int _row;
@@ -169,8 +228,10 @@ namespace OptiscalerClient.Views
                 case GamepadButton.DPadRight or GamepadButton.ThumbLeftRight: Sideways(+1); break;
                 case GamepadButton.DPadUp or GamepadButton.ThumbLeftUp: ChangeRow(+1); break;
                 case GamepadButton.DPadDown or GamepadButton.ThumbLeftDown: ChangeRow(-1); break;
-                case GamepadButton.L1: Move(-5); break;
-                case GamepadButton.R1: Move(+5); break;
+                case GamepadButton.ThumbRightLeft: Move(-5); break;
+                case GamepadButton.ThumbRightRight: Move(+5); break;
+                case GamepadButton.L1: NextTab(-1); break;
+                case GamepadButton.R1: NextTab(+1); break;
                 case GamepadButton.A: Play(); break;
                 case GamepadButton.X: Optimize(); break;
                 case GamepadButton.Y: OpenHistory(); break;

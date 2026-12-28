@@ -11,21 +11,21 @@
                 <ResourceInclude Source="avares://OptiscalerClient/Styles/Icons.axaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <Color x:Key="BgDeepColor">#0A2024</Color>
-            <Color x:Key="BgBaseColor">#0F2B30</Color>
-            <Color x:Key="BgSurfaceColor">#16373D</Color>
-            <Color x:Key="BgCardColor">#1A4047</Color>
-            <Color x:Key="BgElevatedColor">#22515A</Color>
-            <Color x:Key="BorderSubtleColor">#2A5A64</Color>
-            <Color x:Key="BorderDefaultColor">#3E7580</Color>
-            <Color x:Key="AccentPrimaryColor">#FFB938</Color>
-            <Color x:Key="AccentPrimaryHoverColor">#FFCB66</Color>
-            <Color x:Key="AccentPrimaryPressedColor">#DE9A1C</Color>
-            <Color x:Key="AccentWarmColor">#FF7F50</Color>
-            <Color x:Key="AccentWarmHoverColor">#FF9A73</Color>
-            <Color x:Key="TextPrimaryColor">#F2F5EC</Color>
-            <Color x:Key="TextSecondaryColor">#A3C0BF</Color>
-            <Color x:Key="TextDisabledColor">#5C7F82</Color>
+            <Color x:Key="BgDeepColor">#090A0E</Color>
+            <Color x:Key="BgBaseColor">#0C0E13</Color>
+            <Color x:Key="BgSurfaceColor">#191D25</Color>
+            <Color x:Key="BgCardColor">#1F242E</Color>
+            <Color x:Key="BgElevatedColor">#2A303C</Color>
+            <Color x:Key="BorderSubtleColor">#272D38</Color>
+            <Color x:Key="BorderDefaultColor">#3B4353</Color>
+            <Color x:Key="AccentPrimaryColor">#86B0FF</Color>
+            <Color x:Key="AccentPrimaryHoverColor">#A6C5FF</Color>
+            <Color x:Key="AccentPrimaryPressedColor">#6390E6</Color>
+            <Color x:Key="AccentWarmColor">#FF8F6B</Color>
+            <Color x:Key="AccentWarmHoverColor">#FFAA8D</Color>
+            <Color x:Key="TextPrimaryColor">#F3F5F9</Color>
+            <Color x:Key="TextSecondaryColor">#A6AEBD</Color>
+            <Color x:Key="TextDisabledColor">#667082</Color>
             <Color x:Key="StatusSuccessColor">#5FD6A0</Color>
             <Color x:Key="StatusErrorColor">#FF7070</Color>
             <Color x:Key="StatusWarningColor">#FF9F45</Color>
@@ -46,8 +46,14 @@
             <SolidColorBrush x:Key="BrAccentPressed"   Color="{StaticResource AccentPrimaryPressedColor}"/>
             <SolidColorBrush x:Key="BrAccentWarm"      Color="{StaticResource AccentWarmColor}"/>
             <SolidColorBrush x:Key="BrAccentWarmHover" Color="{StaticResource AccentWarmHoverColor}"/>
-            <!-- Text on amber: white would be unreadable. -->
-            <SolidColorBrush x:Key="BrOnAccent" Color="#10292D"/>
+            <!-- Text on the accent: white would be unreadable. -->
+            <SolidColorBrush x:Key="BrOnAccent" Color="#0B1020"/>
+            <!-- Taken from the art of the game on screen (see GameBackdrop); these are the values without art. -->
+            <SolidColorBrush x:Key="BrGame" Color="{StaticResource AccentPrimaryColor}"/>
+            <!-- Surfaces over the art. -->
+            <SolidColorBrush x:Key="BrGlass" Color="#B3161A22"/>
+            <SolidColorBrush x:Key="BrGlassEdge" Color="#1FFFFFFF"/>
+            <SolidColorBrush x:Key="BrGlassHover" Color="#E62A303C"/>
             <SolidColorBrush x:Key="BrTextPrimary"   Color="{StaticResource TextPrimaryColor}"/>
             <SolidColorBrush x:Key="BrTextSecondary" Color="{StaticResource TextSecondaryColor}"/>
             <SolidColorBrush x:Key="BrTextDisabled"  Color="{StaticResource TextDisabledColor}"/>
@@ -58,14 +64,29 @@
 
             <!-- Modern Design System & Ambient Tokens -->
             <SolidColorBrush x:Key="BrHover"        Color="#0DFFFFFF"/>
-            <SolidColorBrush x:Key="BrAccentSoft"   Color="#24FFB938"/>
+            <SolidColorBrush x:Key="BrAccentSoft"   Color="#2486B0FF"/>
             <SolidColorBrush x:Key="BrSuccessSoft"  Color="#245FD6A0"/>
             <SolidColorBrush x:Key="BrErrorSoft"    Color="#24FF7070"/>
             <SolidColorBrush x:Key="BrWarningSoft"  Color="#24FF9F45"/>
 
+            <!-- From the art to the background: keeps the text on the left and below readable. -->
+            <LinearGradientBrush x:Key="BrFadeLeft" StartPoint="0%,0%" EndPoint="100%,0%">
+                <GradientStop Color="#EB0C0E13" Offset="0"/>
+                <GradientStop Color="#A60C0E13" Offset="0.35"/>
+                <GradientStop Color="#260C0E13" Offset="0.75"/>
+                <GradientStop Color="#400C0E13" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="BrFadeBottom" StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Color="#8C0C0E13" Offset="0"/>
+                <GradientStop Color="#1A0C0E13" Offset="0.25"/>
+                <GradientStop Color="#590C0E13" Offset="0.55"/>
+                <GradientStop Color="#E60C0E13" Offset="0.85"/>
+                <GradientStop Color="#FF0C0E13" Offset="0.97"/>
+            </LinearGradientBrush>
+
             <LinearGradientBrush x:Key="BrHeroGradient" StartPoint="0%,0%" EndPoint="100%,100%">
-                <GradientStop Color="#30FFB938" Offset="0"/>
-                <GradientStop Color="#001A4047" Offset="0.75"/>
+                <GradientStop Color="#3086B0FF" Offset="0"/>
+                <GradientStop Color="#001F242E" Offset="0.75"/>
             </LinearGradientBrush>
 
             <FontFamily x:Key="FontPrimary">avares://OptiscalerClient/assets/fonts#Sofia Sans, Segoe UI Variable, Segoe UI, sans-serif</FontFamily>
@@ -79,10 +100,10 @@
             <x:Double x:Key="FontSizeSubtitle">19</x:Double>
             <x:Double x:Key="FontSizeTitle">24</x:Double>
 
-            <CornerRadius x:Key="RadiusSmall">3</CornerRadius>
-            <CornerRadius x:Key="RadiusMedium">6</CornerRadius>
-            <CornerRadius x:Key="RadiusLarge">8</CornerRadius>
-            <CornerRadius x:Key="RadiusXL">10</CornerRadius>
+            <CornerRadius x:Key="RadiusSmall">6</CornerRadius>
+            <CornerRadius x:Key="RadiusMedium">9</CornerRadius>
+            <CornerRadius x:Key="RadiusLarge">12</CornerRadius>
+            <CornerRadius x:Key="RadiusXL">16</CornerRadius>
             <CornerRadius x:Key="RadiusPill">50</CornerRadius>
 
             <!-- Override FluentTheme default Resource Dictionary keys for ComboBox -->
@@ -104,7 +125,7 @@
     <Application.Styles>
         <FluentTheme>
             <FluentTheme.Palettes>
-                <ColorPaletteResources x:Key="Dark" Accent="#FFB938"/>
+                <ColorPaletteResources x:Key="Dark" Accent="#86B0FF"/>
             </FluentTheme.Palettes>
         </FluentTheme>
 
@@ -146,7 +167,7 @@
             <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
         </Style>
 
-        <!-- Primary button — amber accent -->
+        <!-- Primary button — accent -->
         <Style Selector="Button.BtnPrimary">
             <Setter Property="Background"   Value="{StaticResource BrAccent}"/>
             <Setter Property="BorderBrush"  Value="{StaticResource BrAccent}"/>
@@ -178,6 +199,29 @@
             <Setter Property="Opacity" Value="0.85"/>
         </Style>
 
+        <!-- Tool button: icon on glass, over the art -->
+        <Style Selector="Button.Tool">
+            <Setter Property="Background" Value="{StaticResource BrGlass}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BrGlassEdge}"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="MinWidth" Value="38"/>
+            <Setter Property="Padding" Value="11,0"/>
+        </Style>
+        <Style Selector="Button.Tool:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BrGlassHover}"/>
+        </Style>
+        <!-- Play: the only control that takes the colour of the game -->
+        <Style Selector="Button.Play">
+            <Setter Property="Background" Value="{DynamicResource BrGame}"/>
+            <Setter Property="Foreground" Value="{StaticResource BrOnAccent}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style Selector="Button.Play:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BrTextPrimary}"/>
+            <Setter Property="Foreground" Value="{StaticResource BrOnAccent}"/>
+        </Style>
+
         <!-- Danger button — red -->
         <Style Selector="Button.BtnDanger">
             <Setter Property="Background"  Value="#43262A"/>
@@ -192,12 +236,12 @@
 
         <!-- Success button — green -->
         <Style Selector="Button.BtnSuccess">
-            <Setter Property="Background"  Value="#14463C"/>
+            <Setter Property="Background"  Value="#16332A"/>
             <Setter Property="BorderBrush" Value="{StaticResource BrSuccess}"/>
             <Setter Property="Foreground"  Value="{StaticResource BrSuccess}"/>
         </Style>
         <Style Selector="Button.BtnSuccess:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#1B574A"/>
+            <Setter Property="Background" Value="#1D4236"/>
             <Setter Property="Foreground" Value="{StaticResource BrSuccess}"/>
             <Setter Property="BorderBrush" Value="{StaticResource BrSuccess}"/>
         </Style>
@@ -223,7 +267,7 @@
                · PathIcon#DropDownGlyph  — the chevron arrow
                · Border#PopupBorder      — the open dropdown panel -->
         <Style Selector="ComboBox.BtnSuccess">
-            <Setter Property="Background"    Value="#14463C"/>
+            <Setter Property="Background"    Value="#16332A"/>
             <Setter Property="BorderBrush"   Value="{StaticResource BrSuccess}"/>
             <Setter Property="Foreground"    Value="{StaticResource BrSuccess}"/>
             <Setter Property="CornerRadius"  Value="{StaticResource RadiusMedium}"/>
@@ -235,12 +279,12 @@
         </Style>
         <!-- Hover: correct template part is Border#Background (no PART_ prefix in Fluent 11) -->
         <Style Selector="ComboBox.BtnSuccess:pointerover /template/ Border#Background">
-            <Setter Property="Background"  Value="#1B574A"/>
+            <Setter Property="Background"  Value="#1D4236"/>
             <Setter Property="BorderBrush" Value="{StaticResource BrSuccess}"/>
         </Style>
         <!-- Open dropdown panel — green-tinted background + green border -->
         <Style Selector="ComboBox.BtnSuccess /template/ Border#PopupBorder">
-            <Setter Property="Background"  Value="#103A33"/>
+            <Setter Property="Background"  Value="#13291F"/>
             <Setter Property="BorderBrush" Value="{StaticResource BrSuccess}"/>
         </Style>
         <!-- Placeholder text — same green as the foreground so it reads like the button label -->
@@ -333,7 +377,7 @@
              accent-tinted so it reads like a compact button embedded in the list, echoing
              this app's real buttons (RadiusMedium, accent border) instead of an unstyled row. -->
         <Style Selector="ComboBoxItem.ActionOption">
-            <Setter Property="Background" Value="#1FFFB938"/>
+            <Setter Property="Background" Value="#1F86B0FF"/>
             <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="{StaticResource RadiusMedium}"/>
@@ -347,7 +391,7 @@
              needing a separate white variant once the row itself goes fully accent-colored.
              Targets /template/ ContentPresenter for the same reason as SentinelOption above. -->
         <Style Selector="ComboBoxItem.ActionOption:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#3DFFB938"/>
+            <Setter Property="Background" Value="#3D86B0FF"/>
         </Style>
 
         <Style Selector="CheckBox">
@@ -388,8 +432,8 @@
 
         <Style Selector="Border.FilterOption.ActiveFocus, Border.FilterOption:focus-within">
             <Setter Property="Background"  Value="{StaticResource BrBgElevated}"/>
-            <Setter Property="BorderBrush" Value="#FFB938"/>
-            <Setter Property="BoxShadow"   Value="0 0 10 1 #50FFB938"/>
+            <Setter Property="BorderBrush" Value="#86B0FF"/>
+            <Setter Property="BoxShadow"   Value="0 0 10 1 #5086B0FF"/>
         </Style>
 
         <Style Selector="ListBox">
@@ -447,7 +491,7 @@
 
         <!-- Callouts (informational banners with 3px accent stroke) -->
         <Style Selector="Border.Callout">
-            <Setter Property="Background" Value="#14FFB938"/>
+            <Setter Property="Background" Value="#1486B0FF"/>
             <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
             <Setter Property="BorderThickness" Value="3,0,0,0"/>
             <Setter Property="CornerRadius" Value="6"/>
@@ -528,80 +572,30 @@
 
         <!-- Upscaler & Status Badges -->
         <Style Selector="Border.Badge">
-            <Setter Property="CornerRadius" Value="6"/>
-            <Setter Property="Padding" Value="8,3"/>
-            <Setter Property="Margin" Value="0,0,6,0"/>
-            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <Style Selector="Border.Badge TextBlock">
             <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{StaticResource BrTextSecondary}"/>
         </Style>
-
-        <Style Selector="Border.Badge.Dlss">
-            <Setter Property="Background" Value="#1F5FD6A0"/>
-            <Setter Property="BorderBrush" Value="#405FD6A0"/>
+        <!-- Added by OptiScaler rather than by the game. -->
+        <Style Selector="Border.Badge.Injected TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BrAccent}"/>
         </Style>
-        <Style Selector="Border.Badge.Dlss TextBlock">
-            <Setter Property="Foreground" Value="#7FE3B4"/>
-        </Style>
-        <Style Selector="Border.Badge.Dlss.Injected">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="#405FD6A0"/>
-        </Style>
-        <Style Selector="Border.Badge.Dlss.Injected TextBlock">
-            <Setter Property="Foreground" Value="#7FE3B4"/>
-            <Setter Property="Opacity" Value="0.75"/>
-        </Style>
-
-        <Style Selector="Border.Badge.Fsr">
-            <Setter Property="Background" Value="#1FFF7070"/>
-            <Setter Property="BorderBrush" Value="#40FF7070"/>
-        </Style>
-        <Style Selector="Border.Badge.Fsr TextBlock">
-            <Setter Property="Foreground" Value="#FF9D9D"/>
-        </Style>
-        <Style Selector="Border.Badge.Fsr.Injected">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="#40FF7070"/>
-        </Style>
-        <Style Selector="Border.Badge.Fsr.Injected TextBlock">
-            <Setter Property="Foreground" Value="#FF9D9D"/>
-            <Setter Property="Opacity" Value="0.75"/>
-        </Style>
-        <Style Selector="Border.Badge.Fsr.Swapped">
-            <Setter Property="Background" Value="#1FFF9F45"/>
-            <Setter Property="BorderBrush" Value="#40FF9F45"/>
-        </Style>
-        <Style Selector="Border.Badge.Fsr.Swapped TextBlock">
-            <Setter Property="Foreground" Value="#FFB877"/>
-        </Style>
-
-        <Style Selector="Border.Badge.Xess">
-            <Setter Property="Background" Value="#1F5CB6E8"/>
-            <Setter Property="BorderBrush" Value="#405CB6E8"/>
-        </Style>
-        <Style Selector="Border.Badge.Xess TextBlock">
-            <Setter Property="Foreground" Value="#8FD0F5"/>
-        </Style>
-        <Style Selector="Border.Badge.Xess.Injected">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="#405CB6E8"/>
-        </Style>
-        <Style Selector="Border.Badge.Xess.Injected TextBlock">
-            <Setter Property="Foreground" Value="#8FD0F5"/>
-            <Setter Property="Opacity" Value="0.75"/>
+        <Style Selector="Border.Badge.Swapped TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BrWarning}"/>
         </Style>
 
         <Style Selector="Border.Badge.OptiScaler">
-            <Setter Property="Background" Value="#2EFFB938"/>
-            <Setter Property="BorderBrush" Value="#80FFB938"/>
-            <Setter Property="BoxShadow" Value="0 0 10 0 #25FFB938"/>
+            <Setter Property="Background" Value="{StaticResource BrAccentSoft}"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="8,2"/>
         </Style>
         <Style Selector="Border.Badge.OptiScaler TextBlock">
-            <Setter Property="Foreground" Value="#FFDC94"/>
+            <Setter Property="Foreground" Value="#C3D7FF"/>
             <Setter Property="FontWeight" Value="Bold"/>
         </Style>
 
@@ -698,7 +692,7 @@
             <Setter Property="BorderThickness" Value="2"/>
         </Style>
 
-        <!-- Primary button: white focus ring so it stands out against the amber background -->
+        <!-- Primary button: white focus ring so it stands out against the accent background -->
         <Style Selector="Button.BtnPrimary:focus /template/ ContentPresenter,
                          Button.BtnPrimary:focus-visible /template/ ContentPresenter">
             <Setter Property="BorderBrush" Value="White"/>
@@ -726,7 +720,7 @@
         <Style Selector="TextBox, ComboBox">
             <Setter Property="FocusAdorner">
                 <FocusAdornerTemplate>
-                    <Border BorderBrush="#FFB938"
+                    <Border BorderBrush="#86B0FF"
                             BorderThickness="2"
                             CornerRadius="8"
                             Background="Transparent"

@@ -10,7 +10,7 @@ using OptiscalerClient.Models;
 
 namespace OptiscalerClient.Services;
 
-public class GameMetadataService
+public partial class GameMetadataService
 {
     private readonly HttpClient _httpClient;
     private readonly IDiagnosticSink _diagnostics;
@@ -366,6 +366,19 @@ public class GameMetadataService
     private async Task<List<string>> GetSteamCapsuleUrlsAsync(int appId, Stopwatch? sw)
     {
         var urls = new List<string>();
+        if (await GetSteamAssetsAsync(appId, sw) is not { } assets || assets.GetProperty("asset_url_format").GetString() is not { Length: > 0 } format)
+            return urls;
+        foreach (var key in new[] { "library_capsule_2x", "library_capsule" })
+        {
+            if (assets.TryGetProperty(key, out var fileEl) && fileEl.GetString() is { Length: > 0 } file)
+                urls.Add("https://shared.akamai.steamstatic.com/store_item_assets/" + format.Replace("${FILENAME}", file));
+        }
+        return urls;
+    }
+
+    /// <summary>The art the store knows for an app, always with its asset_url_format; null when it has none.</summary>
+    private async Task<JsonElement?> GetSteamAssetsAsync(int appId, Stopwatch? sw = null)
+    {
         try
         {
             var input = $"{{\"ids\":[{{\"appid\":{appId}}}],\"context\":{{\"language\":\"english\",\"country_code\":\"US\"}},\"data_request\":{{\"include_assets\":true}}}}";
@@ -376,7 +389,7 @@ public class GameMetadataService
             if (!response.IsSuccessStatusCode)
             {
                 _diagnostics.Log(() => $"[Cover]     Steam GetItems {(int)response.StatusCode}");
-                return urls;
+                return null;
             }
 
             using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
@@ -384,24 +397,17 @@ public class GameMetadataService
                 || !resp.TryGetProperty("store_items", out var items)
                 || items.ValueKind != JsonValueKind.Array || items.GetArrayLength() == 0
                 || !items[0].TryGetProperty("assets", out var assets)
-                || !assets.TryGetProperty("asset_url_format", out var formatEl))
-                return urls;
+                || !assets.TryGetProperty("asset_url_format", out var format) || format.ValueKind != JsonValueKind.String)
+                return null;
 
-            var format = formatEl.GetString();
-            if (string.IsNullOrEmpty(format)) return urls;
-
-            foreach (var key in new[] { "library_capsule_2x", "library_capsule" })
-            {
-                if (assets.TryGetProperty(key, out var fileEl) && fileEl.GetString() is { Length: > 0 } file)
-                    urls.Add("https://shared.akamai.steamstatic.com/store_item_assets/" + format.Replace("${FILENAME}", file));
-            }
-            _diagnostics.Log(() => $"[Cover]     Steam GetItems: {urls.Count} capsule(s) in {(sw?.ElapsedMilliseconds ?? 0) - t0}ms");
+            _diagnostics.Log(() => $"[Cover]     Steam GetItems in {(sw?.ElapsedMilliseconds ?? 0) - t0}ms");
+            return assets.Clone();
         }
         catch (Exception ex)
         {
             _diagnostics.Log(() => $"[Cover]     Steam GetItems exception: {ex.GetType().Name}: {ex.Message}");
         }
-        return urls;
+        return null;
     }
 
     private async Task<(string url, byte[]? bytes)> TryFetchImageBytesAsync(string url, Stopwatch? sw, CancellationToken ct)

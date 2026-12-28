@@ -1,79 +1,115 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:converters="clr-namespace:OptiscalerClient.Converters"
+        xmlns:controls="clr-namespace:OptiscalerClient.Views.Controls"
         xmlns:models="clr-namespace:OptiscalerClient.Models"
         x:Class="OptiscalerClient.Views.HandheldWindow"
         Title="Ally Z1E AI"
         Width="1280" Height="720"
         WindowState="FullScreen"
         SystemDecorations="None"
-        Background="{StaticResource BrBgDeep}"
+        Background="{StaticResource BrBgBase}"
         Foreground="{StaticResource BrTextPrimary}"
         Icon="avares://OptiscalerClient/assets/icon.png">
 
     <Window.Resources>
         <converters:BitmapValueConverter x:Key="BitmapValueConverter"/>
+        <!-- The chosen cover has its own ring: no selection colour behind it. -->
+        <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="Transparent"/>
+        <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="Transparent"/>
+        <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="Transparent"/>
     </Window.Resources>
 
     <Window.Styles>
-        <!-- Footer actions: big touch targets that double as the gamepad legend. -->
+        <!-- Actions: big touch targets that double as the gamepad legend. -->
         <Style Selector="Button.Pad">
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="14,10"/>
-            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="FontSize" Value="17"/>
         </Style>
         <Style Selector="Button.Pad Border">
-            <Setter Property="Width" Value="30"/>
-            <Setter Property="Height" Value="30"/>
-            <Setter Property="CornerRadius" Value="15"/>
-            <Setter Property="Background" Value="{StaticResource BrBgElevated}"/>
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Background" Value="{StaticResource BrTextPrimary}"/>
         </Style>
         <Style Selector="Button.Pad Border TextBlock">
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{StaticResource BrOnAccent}"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
-        <Style Selector="Button.Pad.Main Border">
-            <Setter Property="Background" Value="{StaticResource BrAccent}"/>
+        <Style Selector="Button.Pad.Play">
+            <Setter Property="Background" Value="{DynamicResource BrGame}"/>
+            <Setter Property="Padding" Value="16,12,34,12"/>
+            <Setter Property="FontSize" Value="21"/>
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusMedium}"/>
         </Style>
-        <Style Selector="Button.Pad.Main Border TextBlock">
+        <Style Selector="Button.Pad.Play Border">
+            <Setter Property="Background" Value="{StaticResource BrOnAccent}"/>
+        </Style>
+        <Style Selector="Button.Pad.Play Border TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource BrGame}"/>
+        </Style>
+
+        <Style Selector="Button.Tab">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="18,8"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="{StaticResource BrTextSecondary}"/>
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusPill}"/>
+        </Style>
+        <Style Selector="Button.Tab.Active">
+            <Setter Property="Background" Value="{StaticResource BrTextPrimary}"/>
             <Setter Property="Foreground" Value="{StaticResource BrOnAccent}"/>
+        </Style>
+        <Style Selector="TextBlock.Bumper">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{StaticResource BrTextSecondary}"/>
         </Style>
 
         <!-- Limits: a row lights up when the D-pad is on it. -->
         <Style Selector="Border.Limit">
-            <Setter Property="Padding" Value="12,2"/>
-            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}"/>
+            <Setter Property="Padding" Value="14,2,4,2"/>
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusMedium}"/>
             <Setter Property="Background" Value="Transparent"/>
         </Style>
         <Style Selector="Border.Limit.Active">
-            <Setter Property="Background" Value="{StaticResource BrBgElevated}"/>
+            <Setter Property="Background" Value="{StaticResource BrTextPrimary}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource BrOnAccent}"/>
         </Style>
         <Style Selector="Border.Limit.Active PathIcon">
-            <Setter Property="Foreground" Value="{StaticResource BrAccent}"/>
+            <Setter Property="Foreground" Value="{StaticResource BrOnAccent}"/>
         </Style>
         <Style Selector="Button.Step">
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Width" Value="44"/>
-            <Setter Property="Height" Value="38"/>
+            <Setter Property="Height" Value="40"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
         </Style>
 
         <Style Selector="ListBox#LstShelf ListBoxItem">
             <Setter Property="Padding" Value="0"/>
-            <Setter Property="Margin" Value="0,0,14,0"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
             <Setter Property="VerticalAlignment" Value="Bottom"/>
             <Setter Property="FocusAdorner" Value="{x:Null}"/>
         </Style>
         <Style Selector="ListBox#LstShelf ListBoxItem /template/ ContentPresenter#PART_ContentPresenter,
                          ListBox#LstShelf ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter,
                          ListBox#LstShelf ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter,
-                         ListBox#LstShelf ListBoxItem:focus /template/ ContentPresenter#PART_ContentPresenter">
+                         ListBox#LstShelf ListBoxItem:focus /template/ ContentPresenter#PART_ContentPresenter,
+                         ListBox#LstShelf ListBoxItem:selected:focus /template/ ContentPresenter#PART_ContentPresenter,
+                         ListBox#LstShelf ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
         </Style>
@@ -81,131 +117,136 @@
             <Setter Property="BorderBrush" Value="Transparent"/>
         </Style>
         <Style Selector="Border.Cover">
-            <Setter Property="Width" Value="138"/>
-            <Setter Property="Height" Value="196"/>
-            <Setter Property="Opacity" Value="0.6"/>
+            <Setter Property="Width" Value="142"/>
+            <Setter Property="Height" Value="213"/>
         </Style>
         <Style Selector="ListBoxItem:selected Border.Cover">
-            <Setter Property="Width" Value="170"/>
-            <Setter Property="Height" Value="240"/>
-            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="Width" Value="166"/>
+            <Setter Property="Height" Value="249"/>
         </Style>
         <Style Selector="ListBoxItem:selected Border.CoverFrame">
-            <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BrTextPrimary}"/>
         </Style>
     </Window.Styles>
 
-    <Grid RowDefinitions="Auto,*,Auto,Auto">
-        <Grid ColumnDefinitions="Auto,*,Auto" Margin="40,22,40,0">
-            <Image Source="avares://OptiscalerClient/assets/icon.png" Width="44" Height="44" RenderOptions.BitmapInterpolationMode="HighQuality"/>
-            <TextBlock Name="TxtStatus" Grid.Column="2" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    <Panel>
+        <!-- The art fills the top; the shelf stands on its fade. -->
+        <Grid RowDefinitions="3*,1*">
+            <controls:GameBackdrop Name="Backdrop"/>
+            <Border Background="{StaticResource BrFadeLeft}"/>
+            <Border Background="{StaticResource BrFadeBottom}"/>
         </Grid>
 
-        <Grid Name="PnlGame" Grid.Row="1" ColumnDefinitions="*,Auto" Margin="40,0,40,8" VerticalAlignment="Center">
-            <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{Binding Name}"
-                           FontFamily="{StaticResource FontDisplay}"
-                           FontWeight="ExtraBold"
-                           FontSize="104"
-                           LineHeight="104"
-                           MaxLines="1"
-                           TextTrimming="CharacterEllipsis"/>
-                <TextBlock Name="TxtRoute"
-                           FontSize="20"
-                           TextWrapping="Wrap"
-                           MaxLines="3"
-                           MaxWidth="720"
-                           HorizontalAlignment="Left"
-                           Foreground="{StaticResource BrTextSecondary}"/>
-                <StackPanel Name="PnlLimits" Margin="-12,10,0,0" HorizontalAlignment="Left">
-                    <Border Name="RowUpscaler" Classes="Limit">
-                        <Grid ColumnDefinitions="190,Auto,160,Auto">
-                            <TextBlock Text="{DynamicResource TxtUpscaler}" FontSize="18" VerticalAlignment="Center"/>
-                            <Button Name="BtnUpscalerLess" Grid.Column="1" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M8 0 L0 8 L8 16 Z" Width="10" Height="14"/></Button>
-                            <TextBlock Name="TxtUpscalerMode" Grid.Column="2" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            <Button Name="BtnUpscalerMore" Grid.Column="3" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M0 0 L8 8 L0 16 Z" Width="10" Height="14"/></Button>
-                        </Grid>
-                    </Border>
-                    <Border Name="RowPower" Classes="Limit">
-                        <Grid ColumnDefinitions="190,Auto,160,Auto">
-                            <TextBlock Text="{DynamicResource TxtPowerLimit}" FontSize="18" VerticalAlignment="Center"/>
-                            <Button Name="BtnPowerLess" Grid.Column="1" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M8 0 L0 8 L8 16 Z" Width="10" Height="14"/></Button>
-                            <TextBlock Name="TxtPower" Grid.Column="2" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            <Button Name="BtnPowerMore" Grid.Column="3" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M0 0 L8 8 L0 16 Z" Width="10" Height="14"/></Button>
-                        </Grid>
-                    </Border>
-                    <Border Name="RowFpsLimit" Classes="Limit">
-                        <Grid ColumnDefinitions="190,Auto,160,Auto">
-                            <TextBlock Text="{DynamicResource TxtFpsLimit}" FontSize="18" VerticalAlignment="Center"/>
-                            <Button Name="BtnFpsLimitLess" Grid.Column="1" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M8 0 L0 8 L8 16 Z" Width="10" Height="14"/></Button>
-                            <TextBlock Name="TxtFpsLimit" Grid.Column="2" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            <Button Name="BtnFpsLimitMore" Grid.Column="3" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M0 0 L8 8 L0 16 Z" Width="10" Height="14"/></Button>
-                        </Grid>
-                    </Border>
+        <Grid RowDefinitions="Auto,*,Auto,Auto">
+            <Grid ColumnDefinitions="*,Auto,*" Margin="44,20,44,0">
+                <Image Source="avares://OptiscalerClient/assets/icon.png" Width="38" Height="38" HorizontalAlignment="Left" RenderOptions.BitmapInterpolationMode="HighQuality"/>
+                <StackPanel Name="PnlTabs" Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Classes="Bumper" Text="L1"/>
+                    <StackPanel Name="PnlTabButtons" Orientation="Horizontal" Spacing="4"/>
+                    <TextBlock Classes="Bumper" Text="R1"/>
                 </StackPanel>
-            </StackPanel>
-            <StackPanel Name="PnlResult" Grid.Column="1" VerticalAlignment="Center" Margin="32,0,0,0">
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-                    <TextBlock Name="TxtFps" FontFamily="{StaticResource FontDisplay}" FontWeight="ExtraBold" FontSize="120" LineHeight="108" Foreground="{StaticResource BrAccent}"/>
-                    <TextBlock Text="{DynamicResource TxtHistReal}" FontSize="20" VerticalAlignment="Bottom" Margin="0,0,0,18"/>
-                </StackPanel>
-                <TextBlock Name="TxtConfig" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Right"/>
-                <TextBlock Name="TxtConditions" FontSize="18" HorizontalAlignment="Right" Foreground="{StaticResource BrTextSecondary}"/>
-            </StackPanel>
-        </Grid>
+                <TextBlock Name="TxtStatus" Grid.Column="2" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
 
-        <ListBox Name="LstShelf"
-                 Grid.Row="2"
-                 Height="252"
-                 Padding="40,0"
-                 ScrollViewer.HorizontalScrollBarVisibility="Hidden"
-                 ScrollViewer.VerticalScrollBarVisibility="Disabled">
-            <ListBox.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <VirtualizingStackPanel Orientation="Horizontal"/>
-                </ItemsPanelTemplate>
-            </ListBox.ItemsPanel>
-            <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="models:Game">
-                    <Border Classes="CoverFrame" BorderThickness="4" CornerRadius="8" Padding="2">
-                        <Border Classes="Cover" CornerRadius="3" ClipToBounds="True" Background="{StaticResource BrBgElevated}">
+            <Grid Name="PnlGame" Grid.Row="1" ColumnDefinitions="*,Auto" Margin="44,0,44,18" VerticalAlignment="Bottom">
+                <StackPanel VerticalAlignment="Bottom" Spacing="14">
+                    <Panel Height="132" Margin="0,0,24,0">
+                        <Image Name="ImgLogo" Stretch="Uniform" MaxWidth="460" HorizontalAlignment="Left" VerticalAlignment="Bottom" RenderOptions.BitmapInterpolationMode="HighQuality"/>
+                        <TextBlock Name="TxtTitle" Text="{Binding Name}" FontWeight="Bold" FontSize="54" LineHeight="58" MaxLines="2" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Bottom"/>
+                    </Panel>
+                    <TextBlock Name="TxtRoute" FontSize="17" LineHeight="23" TextWrapping="Wrap" MaxLines="3" MaxWidth="600" HorizontalAlignment="Left"/>
+                    <Button Name="BtnPlay" Classes="Pad Play" HorizontalAlignment="Left" Click="BtnPlay_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <Border><TextBlock Text="A"/></Border>
+                            <TextBlock Text="{DynamicResource TxtPlay}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <Border Name="PnlTuning" Grid.Column="1" Width="420" VerticalAlignment="Bottom" Padding="10" CornerRadius="{StaticResource RadiusXL}" Background="{StaticResource BrGlass}" BorderBrush="{StaticResource BrGlassEdge}" BorderThickness="1">
+                    <StackPanel>
+                        <Grid Name="PnlResult" ColumnDefinitions="Auto,Auto,*" Margin="14,2,14,10">
+                            <TextBlock Name="TxtFps" FontFamily="{StaticResource FontDisplay}" FontWeight="ExtraBold" FontSize="68" LineHeight="66" Foreground="{DynamicResource BrGame}"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource TxtHistReal}" FontSize="15" VerticalAlignment="Bottom" Margin="8,0,0,11"/>
+                            <StackPanel Grid.Column="2" VerticalAlignment="Bottom" Margin="12,0,0,10">
+                                <TextBlock Name="TxtConfig" FontSize="15" FontWeight="SemiBold" TextAlignment="Right" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Name="TxtConditions" FontSize="15" TextAlignment="Right" TextTrimming="CharacterEllipsis" Foreground="{StaticResource BrTextSecondary}"/>
+                            </StackPanel>
+                        </Grid>
+                        <StackPanel Name="PnlLimits">
+                        <Border Name="RowUpscaler" Classes="Limit">
+                            <Grid ColumnDefinitions="*,Auto,140,Auto">
+                                <TextBlock Text="{DynamicResource TxtUpscaler}" FontSize="17" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <Button Name="BtnUpscalerLess" Grid.Column="1" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M8 0 L0 8 L8 16 Z" Width="9" Height="13"/></Button>
+                                <TextBlock Name="TxtUpscalerMode" Grid.Column="2" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Name="BtnUpscalerMore" Grid.Column="3" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M0 0 L8 8 L0 16 Z" Width="9" Height="13"/></Button>
+                            </Grid>
+                        </Border>
+                        <Border Name="RowPower" Classes="Limit">
+                            <Grid ColumnDefinitions="*,Auto,140,Auto">
+                                <TextBlock Text="{DynamicResource TxtPowerLimit}" FontSize="17" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <Button Name="BtnPowerLess" Grid.Column="1" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M8 0 L0 8 L8 16 Z" Width="9" Height="13"/></Button>
+                                <TextBlock Name="TxtPower" Grid.Column="2" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Name="BtnPowerMore" Grid.Column="3" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M0 0 L8 8 L0 16 Z" Width="9" Height="13"/></Button>
+                            </Grid>
+                        </Border>
+                        <Border Name="RowFpsLimit" Classes="Limit">
+                            <Grid ColumnDefinitions="*,Auto,140,Auto">
+                                <TextBlock Text="{DynamicResource TxtFpsLimit}" FontSize="17" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <Button Name="BtnFpsLimitLess" Grid.Column="1" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M8 0 L0 8 L8 16 Z" Width="9" Height="13"/></Button>
+                                <TextBlock Name="TxtFpsLimit" Grid.Column="2" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Name="BtnFpsLimitMore" Grid.Column="3" Classes="Step" Click="BtnLimit_Click"><PathIcon Data="M0 0 L8 8 L0 16 Z" Width="9" Height="13"/></Button>
+                            </Grid>
+                        </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <ListBox Name="LstShelf"
+                     Grid.Row="2"
+                     Height="261"
+                     Padding="38,0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                     ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="models:Game">
+                        <Border Classes="CoverFrame" BorderThickness="3" CornerRadius="14" Padding="3">
+                            <Border Classes="Cover" CornerRadius="9" ClipToBounds="True" Background="{StaticResource BrBgElevated}">
                             <Panel>
                                 <TextBlock Text="{Binding Name}" IsVisible="{Binding CoverImageUrl, Converter={x:Static StringConverters.IsNullOrEmpty}}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="8"/>
                                 <Image Source="{Binding CoverImageUrl, Converter={StaticResource BitmapValueConverter}}" Stretch="UniformToFill"/>
                             </Panel>
+                            </Border>
                         </Border>
-                    </Border>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
 
-        <Border Grid.Row="3" Background="{StaticResource BrBgSurface}" Padding="26,8" Margin="0,20,0,0">
-            <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto">
-                <Button Name="BtnPlay" Classes="Pad Main" Click="BtnPlay_Click">
-                    <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Border><TextBlock Text="A"/></Border>
-                        <TextBlock Text="{DynamicResource TxtPlay}" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-                <Button Name="BtnOptimize" Grid.Column="1" Classes="Pad" Click="BtnOptimize_Click">
+            <Grid Grid.Row="3" ColumnDefinitions="Auto,Auto,*,Auto" Margin="32,8,32,10">
+                <Button Name="BtnOptimize" Classes="Pad" Click="BtnOptimize_Click">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <Border><TextBlock Text="X"/></Border>
                         <TextBlock Text="{DynamicResource TxtOptimize}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
-                <Button Name="BtnHistory" Grid.Column="2" Classes="Pad" Click="BtnHistory_Click">
+                <Button Name="BtnHistory" Grid.Column="1" Classes="Pad" Click="BtnHistory_Click">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <Border><TextBlock Text="Y"/></Border>
                         <TextBlock Text="{DynamicResource TxtHistTitle}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
-                <Button Name="BtnDesktop" Grid.Column="4" Classes="Pad" Click="BtnDesktop_Click">
+                <Button Name="BtnDesktop" Grid.Column="3" Classes="Pad" Click="BtnDesktop_Click">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <Border><TextBlock Text="B"/></Border>
                         <TextBlock Text="{DynamicResource TxtDesktopMode}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
             </Grid>
-        </Border>
-    </Grid>
+        </Grid>
+    </Panel>
 </Window>

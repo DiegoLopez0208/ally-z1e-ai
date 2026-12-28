@@ -25,6 +25,7 @@ using Avalonia.Controls.Primitives;
 using OptiscalerClient.Helpers;
 using OptiscalerClient.Models;
 using OptiscalerClient.Services;
+using OptiscalerClient.Views.Controls;
 
 namespace OptiscalerClient.Views
 {
@@ -41,6 +42,7 @@ namespace OptiscalerClient.Views
         private void InitializeSpotlight()
         {
             InitializeLimits();
+            if (this.FindControl<GameBackdrop>("Backdrop") is { } backdrop) backdrop.LogoChanged += logo => ShowSpotlightTitle(logo, true);
             foreach (var list in new[] { _lstGames, _lstGamesGrid })
                 if (list != null) list.SelectionChanged += Spotlight_SelectionChanged;
             _games.CollectionChanged += (_, _) => UpdateSpotlight();
@@ -70,8 +72,11 @@ namespace OptiscalerClient.Views
             if (this.FindControl<Border>("PnlSpotlight") is not { } panel) return;
             if (_spotlightGame == null || !_games.Contains(_spotlightGame)) _spotlightGame = _games.MaxBy(g => g.LastPlayed ?? DateTime.MinValue);
             panel.IsVisible = _spotlightGame != null && !_isEditMode && Bounds.Height >= SpotlightMinHeight;
+            this.FindControl<Panel>("PnlBackdrop")!.IsVisible = panel.IsVisible;
             if (_spotlightGame is not { } game) return;
 
+            if (panel.DataContext != game) ShowSpotlightTitle(null, false);
+            if (panel.IsVisible) this.FindControl<GameBackdrop>("Backdrop")!.Show(game, _metadataService, AnimationsEnabled);
             // Same instance after an install: reset the context so the bindings read it again.
             panel.DataContext = null;
             panel.DataContext = game;
@@ -86,6 +91,16 @@ namespace OptiscalerClient.Views
             this.FindControl<TextBlock>("TxtSpotlightFps")!.Text = $"{result.Config.RealFps:0}";
             this.FindControl<TextBlock>("TxtSpotlightConfig")!.Text = result.Config.Describe();
             this.FindControl<TextBlock>("TxtSpotlightConditions")!.Text = result.Conditions;
+        }
+
+        internal GameMetadataService GameMetadata => _metadataService;
+
+        internal bool AnimationsEnabled => _componentService.Config.AnimationsEnabled;
+
+        private void ShowSpotlightTitle(Avalonia.Media.IImage? logo, bool ready)
+        {
+            this.FindControl<Image>("ImgSpotlightLogo")!.Source = logo;
+            this.FindControl<TextBlock>("TxtSpotlightTitle")!.IsVisible = ready && logo == null;
         }
 
         internal sealed record GameSummary(string Route, bool CanPlay, bool CanOpenScaler, (MeasuredConfig Config, string Conditions)? Best);

@@ -7,6 +7,7 @@ Game launcher and per-game tuning for the ASUS ROG Ally with the Ryzen Z1 Extrem
 - `/` — the app: C#, Avalonia 11, .NET 10. Assembly `OptiscalerClient`, installed as `AllyZ1EAI`, data in `%AppData%\AllyZ1EAI`.
   - `Views/MainWindow.*.cs` — desktop mode. `MainWindow.Spotlight.cs` holds the highlight panel, Play and the switch to handheld mode.
   - `Views/HandheldWindow.axaml` — full screen mode. The main window stays hidden and owns the library.
+  - `Views/Controls/GameBackdrop.cs` — the art behind both modes; it also sets `BrGame`, the colour of the game on screen. `Services/GameMetadataService.Art.cs` finds the background and logo, `Helpers/ArtColors.cs` reads their colours. Outside **Play** and the FPS, use the fixed palette in `App.axaml`.
   - `Helpers/GameLaunchHelper.cs` — what to start for each store. `UpscaleRouteHelper.cs` — recommended route. `MeasurementHistory.cs` — reads the measurements.
   - `Helpers/GameLimiter.cs` — power and FPS limits per game: applies, watches the game, restores. `Services/AllyLimitHardware.cs` talks to the ASUS and AMD drivers. `Views/MainWindow.Limits.cs` — its controls.
   - `Views/OverlayWindow.axaml(.cs)`, `Views/MainWindow.Overlay.cs` — the in-game overlay, shown while View is held. It must never take the focus nor load anything into the game.
@@ -47,7 +48,7 @@ Everything below was only checked on a laptop, with synthetic data or offscreen.
 
 1. Installer: opens, installs with the gamepad's A button, and **Open** works.
 2. Update: a console with an older version gets the latest one after a restart and keeps its games.
-3. Handheld mode: starts by itself, fits 1920x1080 at the console's display scale, and A, X, Y, B, L1, R1 and touch respond. The gamepad must do nothing in the launcher while a game is in front.
+3. Handheld mode: starts by itself, fits 1920x1080 at the console's display scale, and A, X, Y, B, L1, R1, the right stick and touch respond. The art loads and changes without stutter, also in games that are not from Steam. The gamepad must do nothing in the launcher while a game is in front.
 4. Play: Steam, Epic, Xbox and a manually added game. Closing the game returns to the launcher.
 5. Limits: with a game at 10 W and 30 FPS, check with Armoury Crate's overlay that both hold, that they hold after sleeping and after plugging the charger, and that both are undone when the game closes. Try it starting from Silent, Performance, Turbo and Manual. Then kill the app while playing and check that opening it again restores them. Whether the FPS limit works in each game depends on AMD's driver.
 6. Auto power: first check that the driver's frame rate matches the game's own counter or PresentMon (also with frame generation, and in full screen and borderless). Then, with a 45 FPS limit, note the watts it settles at, and compare with fixed limits one step below and above. Watch for visible stutter when it lowers the limit, a cutscene locked at 30, a loading screen, and unplugging the charger above 25 W. The debug window logs each session's average.

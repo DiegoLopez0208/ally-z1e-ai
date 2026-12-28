@@ -118,8 +118,8 @@
             <Setter Property="Foreground" Value="{StaticResource BrTextPrimary}"/>
         </Style>
         <Style Selector="RadioButton.NavBtnStyle:checked">
-            <Setter Property="Foreground" Value="{StaticResource BrOnAccent}"/>
-            <Setter Property="Background" Value="{StaticResource BrAccent}"/>
+            <Setter Property="Foreground" Value="{StaticResource BrTextPrimary}"/>
+            <Setter Property="Background" Value="{StaticResource BrBgElevated}"/>
         </Style>
         <Style Selector="RadioButton.NavBtnStyle:not(:checked):pointerover">
             <Setter Property="Foreground" Value="{StaticResource BrTextPrimary}"/>
@@ -129,10 +129,10 @@
         <!-- Gamepad / keyboard focus ring for sidebar nav buttons.
              Inset BoxShadow is never clipped by parent containers. -->
         <Style Selector="RadioButton.NavBtnStyle:focus /template/ Border#RootBorder">
-            <Setter Property="BoxShadow" Value="inset 0 0 0 2 #FFB938"/>
+            <Setter Property="BoxShadow" Value="inset 0 0 0 2 #86B0FF"/>
         </Style>
         <Style Selector="RadioButton.NavBtnStyle:checked:focus /template/ Border#RootBorder">
-            <Setter Property="BoxShadow" Value="inset 0 0 0 3 #F2F5EC"/>
+            <Setter Property="BoxShadow" Value="inset 0 0 0 3 #F3F5F9"/>
         </Style>
 
         <!-- Organize mode: hide action buttons, show edit controls via ListBox class -->
@@ -315,7 +315,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- SIDEBAR -->
-        <Border Name="SidebarArea" Grid.Column="0" Background="{StaticResource BrBgDeep}" BorderBrush="{StaticResource BrBorderSubtle}" BorderThickness="0,0,1,0" ZIndex="10">
+        <Border Name="SidebarArea" Grid.Column="0" Background="{StaticResource BrBgDeep}" ZIndex="10">
             <Grid Margin="0,16">
                 <!-- Top actions: Logo + Games + Profiles -->
                 <StackPanel VerticalAlignment="Top" HorizontalAlignment="Center">
@@ -337,13 +337,13 @@
         <!-- MAIN CONTENT AREA -->
         <Panel Grid.Column="1">
 
-            <DockPanel>
+            <Panel>
 
             <!-- Custom title bar (SystemDecorations="None"): drag to move, double click to maximize -->
-            <Grid Name="TitleBar" DockPanel.Dock="Top" Height="38" Background="Transparent" ColumnDefinitions="*,Auto">
-                <TextBlock Name="TxtGpuInfo" Margin="24,0" VerticalAlignment="Center" FontSize="{StaticResource FontSizeCaption}" FontWeight="SemiBold" Foreground="{StaticResource BrTextSecondary}"/>
+            <Grid Name="TitleBar" ZIndex="1" VerticalAlignment="Top" Height="38" Background="Transparent" ColumnDefinitions="*,Auto">
+                <TextBlock Name="TxtGpuInfo" Margin="28,0" VerticalAlignment="Center" FontSize="{StaticResource FontSizeCaption}" FontWeight="SemiBold" Foreground="{StaticResource BrTextSecondary}"/>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" Margin="0,0,6,0" VerticalAlignment="Center">
-                <Button Name="BtnHandheld" Classes="BtnSecondary" Focusable="False" Padding="12,4" Margin="0,0,10,0" FontSize="{StaticResource FontSizeCaption}" Content="{DynamicResource TxtHandheldMode}" Click="BtnHandheld_Click"/>
+                <Button Name="BtnHandheld" Classes="Tool" Height="28" Focusable="False" Padding="14,0" Margin="0,0,10,0" FontSize="{StaticResource FontSizeCaption}" Content="{DynamicResource TxtHandheldMode}" Click="BtnHandheld_Click"/>
                 <Button Name="BtnWindowMinimize" Classes="WindowBtn" ToolTip.Tip="{DynamicResource TxtWindowMinimize}">
                     <PathIcon Data="{StaticResource IconWindowMinimize}"/>
                 </Button>
@@ -364,25 +364,26 @@
              <!-- ════════════════════════════════════════════════════════
                   1. GAMES VIEW
                   ════════════════════════════════════════════════════════ -->
+             <!-- Its art goes up behind the title bar; the other views start below it. -->
              <presentation:GamesView />
 
              <!-- ════════════════════════════════════════════════════════
                   2. PROFILES VIEW
                   ════════════════════════════════════════════════════════ -->
-             <presentation:ProfilesView />
+             <presentation:ProfilesView Margin="0,38,0,0" />
 
              <!-- ══ 3. PROFILE EDITOR VIEW ══════════════════════════════════════════════ -->
-             <presentation:ProfileEditorView />
+             <presentation:ProfileEditorView Margin="0,38,0,0" />
 
              <!-- ════════════════════════════════════════════════════════
                   3. SETTINGS VIEW
                   ════════════════════════════════════════════════════════ -->
-             <presentation:SettingsView />
+             <presentation:SettingsView Margin="0,38,0,0" />
 
              <!-- ════════════════════════════════════════════════════════
                   3. HELP / COMPONENT INFO VIEW
                   ════════════════════════════════════════════════════════ -->
-             <presentation:HelpView />
+             <presentation:HelpView Margin="0,38,0,0" />
 
 
              <!-- SCANNING MODAL OVERLAY (Sits on top of EVERYTHING in column 1) -->
@@ -480,7 +481,7 @@
              </Border>
 
         </Grid>
-        </DockPanel>
+        </Panel>
         </Panel>
 
         <!-- LOADING RESOURCES OVERLAY (covers full window while version data is being fetched) -->

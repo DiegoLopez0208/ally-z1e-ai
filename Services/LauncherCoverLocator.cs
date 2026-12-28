@@ -101,6 +101,17 @@ public class LauncherCoverLocator
             yield return file;
     }
 
+    /// <summary>A file of the game's art in Steam's local cache, such as library_hero.jpg or logo.png.</summary>
+    internal static string? FindSteamArt(string appId, string fileName)
+    {
+        if (_steamPath.Value is not { } steamPath) return null;
+        var cacheDir = Path.Combine(steamPath, "appcache", "librarycache");
+        var legacy = Path.Combine(cacheDir, $"{appId}_{fileName}");
+        if (File.Exists(legacy)) return legacy;
+        try { return Directory.EnumerateFiles(Path.Combine(cacheDir, appId), fileName, SearchOption.AllDirectories).FirstOrDefault(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }
+    }
+
     private static IEnumerable<string> FindLutrisCovers(string configSlug)
     {
         // Config files are "<slug>-<id>.yml" while cover art is stored as "<slug>.jpg".

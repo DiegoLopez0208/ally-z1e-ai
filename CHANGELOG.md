@@ -1,3 +1,19 @@
+#### [0.8.0] ####
+
+# What's Changed
+
+New look: the art of each game fills the screen and gives the launcher its colour.
+
+# Changelog
+
+### New Features
+
+- **Background and logo of each game**, in handheld and desktop modes. They come from Steam's cache on your computer or, if they are not there, from Steam's public servers. Games without them use their cover, out of focus.
+- **New colours:** neutral dark grey instead of green and amber. **Play** and the measured FPS take the main colour of the game.
+- **Tabs in handheld mode:** all the games, favorites and games with OptiScaler. **L1** and **R1** change tab; the right stick now jumps five games.
+- Desktop library with larger covers, without frames, and a simpler toolbar. New icon.
+- **New installer window:** the picture goes from large pixels to sharp while the app installs.
+
 #### [0.7.0] ####
 
 # What's Changed

@@ -21,7 +21,7 @@ public class HandheldTests
         library.AddRange([
             new Game { Name = "Never" },
             new Game { Name = "Hidden", IsHidden = true, LastPlayed = DateTime.UtcNow },
-            new Game { Name = "Old", LastPlayed = DateTime.UtcNow.AddDays(-3) },
+            new Game { Name = "Old", IsFavorite = true, LastPlayed = DateTime.UtcNow.AddDays(-3) },
             new Game { Name = "Recent", LastPlayed = DateTime.UtcNow.AddHours(-1) },
         ]);
 
@@ -35,8 +35,24 @@ public class HandheldTests
         handheld.HandleGamepad(GamepadButton.DPadRight);
         ((Game)shelf.SelectedItem!).Name.Should().Be("Old");
         handheld.HandleGamepad(GamepadButton.R1);
+        shelf.Items.Cast<Game>().Select(g => g.Name).Should().Equal(["Old"], because: "R1 opens the favorites, and there is no OptiScaler tab without games");
+        handheld.HandleGamepad(GamepadButton.R1);
+        shelf.ItemCount.Should().Be(3);
+        handheld.HandleGamepad(GamepadButton.ThumbRightRight);
         ((Game)shelf.SelectedItem!).Name.Should().Be("Never", because: "the shelf stops at its end");
         handheld.Close();
+    }
+
+    [AvaloniaFact]
+    public void ArtColors_UsesTheVividColour_AndIgnoresGreyArt()
+    {
+        var grey = Enumerable.Repeat(Avalonia.Media.Color.FromRgb(90, 92, 91), 900);
+        OptiscalerClient.Helpers.ArtColors.Tint(grey.ToArray()).Should().BeNull();
+
+        var gold = Enumerable.Repeat(Avalonia.Media.Color.FromRgb(200, 150, 20), 124);
+        var tint = OptiscalerClient.Helpers.ArtColors.Tint(grey.Concat(gold).ToArray())!.Value.ToHsl();
+        tint.H.Should().BeInRange(35, 50);
+        tint.L.Should().BeApproximately(0.72, 0.02, because: "dark text goes on top of it");
     }
 
     private sealed class Limits : OptiscalerClient.Helpers.ILimitHardware

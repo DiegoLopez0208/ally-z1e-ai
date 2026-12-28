@@ -75,11 +75,11 @@
             <Setter Property="Padding" Value="0"/>
         </Style>
         <Style Selector="Button.SidebarToggleBtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#2AFFB938"/>
+            <Setter Property="Background" Value="#2A86B0FF"/>
             <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
         </Style>
         <Style Selector="Button.SidebarToggleBtn:pressed /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#3DFFB938"/>
+            <Setter Property="Background" Value="#3D86B0FF"/>
         </Style>
 
         <!-- These two open an external browser via Process.Start, which hands OS focus to that
@@ -483,7 +483,7 @@
                                                     <Setter Property="BorderBrush" Value="{StaticResource BrBorderSubtle}"/>
                                                 </Style>
                                                 <Style Selector="Border.ViaOptiscaler">
-                                                    <Setter Property="Background" Value="#15343B"/>
+                                                    <Setter Property="Background" Value="#171B23"/>
                                                     <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
                                                 </Style>
                                                 <!-- Distinct from both native (default) and ViaOptiscaler (purple) —
@@ -495,7 +495,7 @@
                                                 <!-- Distinct from native, ViaOptiscaler and Swapped — a standalone mod
                                                      the client added (DLSS FG for RTX 20/30). -->
                                                 <Style Selector="Border.AddedMod">
-                                                    <Setter Property="Background" Value="#12363F"/>
+                                                    <Setter Property="Background" Value="#171B23"/>
                                                     <Setter Property="BorderBrush" Value="#5CB6E8"/>
                                                 </Style>
                                             </Border.Styles>

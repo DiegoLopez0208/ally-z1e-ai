@@ -241,7 +241,7 @@ public partial class BulkInstallWindow
             {
                 var badge = new Border
                 {
-                    Background = new SolidColorBrush(Color.Parse("#1F7A8A")),
+                    Background = new SolidColorBrush(Color.Parse("#3565B8")),
                     CornerRadius = new CornerRadius(4),
                     Padding = new Thickness(5, 1),
                     Margin = new Thickness(0, 0, 4, 0),
