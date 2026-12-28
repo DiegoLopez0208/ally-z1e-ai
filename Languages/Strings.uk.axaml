@@ -31,7 +31,7 @@
     <x:String x:Key="TxtGuideStep4Desc">Після встановлення запустіть гру як завжди. У грі відкрийте меню OptiScaler клавішею «Insert», щоб налаштувати параметри!</x:String>
 
     <!-- MainWindow -->
-    <x:String x:Key="TxtAppTitle">Optiscaler Client</x:String>
+    <x:String x:Key="TxtAppTitle">Ally Z1E AI</x:String>
     <x:String x:Key="TxtWindowMinimize">Згорнути</x:String>
     <x:String x:Key="TxtWindowMaximize">Розгорнути</x:String>
     <x:String x:Key="TxtWindowRestore">Відновити</x:String>
@@ -364,7 +364,7 @@
 
     <!-- App Update -->
     <x:String x:Key="TxtUpdateAvailableTitle">Доступне оновлення</x:String>
-    <x:String x:Key="TxtUpdateAvailablePopupMessage">Доступна нова версія OptiScaler Client: v{0}. Зараз використовується v{1}.</x:String>
+    <x:String x:Key="TxtUpdateAvailablePopupMessage">Доступна нова версія Ally Z1E AI: v{0}. Зараз використовується v{1}.</x:String>
     <x:String x:Key="TxtUpdateAvailableViewGithub">Переглянути на GitHub</x:String>
     <x:String x:Key="TxtAppUpdateAvailBadge">доступна v{0}</x:String>
     <x:String x:Key="TxtUpdateError">Помилка оновлення</x:String>

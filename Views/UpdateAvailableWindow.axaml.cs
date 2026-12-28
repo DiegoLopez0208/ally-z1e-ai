@@ -6,6 +6,7 @@ using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using OptiscalerClient.Helpers;
+using OptiscalerClient.Services;
 
 namespace OptiscalerClient.Views
 {
@@ -17,9 +18,12 @@ namespace OptiscalerClient.Views
             DialogDimHelper.Register(this);
         }
 
-        public UpdateAvailableWindow(Window owner, string latestVersion)
+        public UpdateAvailableWindow(Window owner, string latestVersion, AppUpdateService? updateService = null)
         {
             InitializeComponent();
+            _updateService = updateService;
+            var updateNow = this.FindControl<Button>("BtnUpdateNow");
+            if (updateNow != null) updateNow.IsVisible = updateService?.CanSelfUpdate == true;
             DialogDimHelper.Register(this);
 
             // Flicker-free startup: start invisible, show after positioning
@@ -40,7 +44,7 @@ namespace OptiscalerClient.Views
             if (messageText != null)
             {
                 var format = GetResourceString("TxtUpdateAvailablePopupMessage",
-                    "A new version of OptiScaler Client is available: v{0}. You're currently using v{1}.");
+                    "A new version of Ally Z1E AI is available: v{0}. You're currently using v{1}.");
                 messageText.Text = string.Format(format, latestVersion, App.AppVersion);
             }
 
@@ -65,13 +69,39 @@ namespace OptiscalerClient.Views
 
         private void BtnLater_Click(object sender, RoutedEventArgs e) => _ = CloseAnimated();
 
+        private readonly AppUpdateService? _updateService;
+
+        private async void BtnUpdateNow_Click(object sender, RoutedEventArgs e)
+        {
+            if (_updateService == null || sender is not Button button) return;
+            button.IsEnabled = false;
+            try
+            {
+                await _updateService.DownloadAsync(p =>
+                    Avalonia.Threading.Dispatcher.UIThread.Post(() => button.Content = $"{p} %"));
+                _updateService.InstallAfterShutdown();
+                if (Application.Current?.ApplicationLifetime is
+                    Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop)
+                    desktop.Shutdown();
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.Log($"[AppUpdate] Install failed: {ex.Message}");
+                button.Content = GetResourceString("TxtBtnUpdate", "Update");
+                button.IsEnabled = true;
+                var message = this.FindControl<TextBlock>("TxtUpdateMessage");
+                if (message != null)
+                    message.Text = GetResourceString("TxtUpdateCheckError", "There was a problem checking for updates. Please try again later.");
+            }
+        }
+
         private void BtnViewOnGithub_Click(object sender, RoutedEventArgs e)
         {
             try
             {
                 Process.Start(new ProcessStartInfo
                 {
-                    FileName = "https://github.com/Optiscaler-Client/Optiscaler-Client/releases",
+                    FileName = "https://github.com/DiegoLopez0208/ally-z1e-ai/releases",
                     UseShellExecute = true
                 });
             }

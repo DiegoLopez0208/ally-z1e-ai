@@ -31,7 +31,7 @@
     <x:String x:Key="TxtGuideStep4Desc">Yüklemeden sonra oyununuzu normal şekilde başlatın. Oyun içinde 'Insert' tuşunu kullanarak OptiScaler menüsünü açın ve ayarlarınızı ayarlayın!</x:String>
 
     <!-- MainWindow -->
-    <x:String x:Key="TxtAppTitle">Optiscaler Client</x:String>
+    <x:String x:Key="TxtAppTitle">Ally Z1E AI</x:String>
     <x:String x:Key="TxtWindowMinimize">Simge durumuna küçült</x:String>
     <x:String x:Key="TxtWindowMaximize">Ekranı kapla</x:String>
     <x:String x:Key="TxtWindowRestore">Geri yükle</x:String>
@@ -295,7 +295,7 @@
 
     <!-- App Update -->
     <x:String x:Key="TxtUpdateAvailableTitle">Güncelleme Mevcut</x:String>
-    <x:String x:Key="TxtUpdateAvailablePopupMessage">OptiScaler Client'ın yeni bir sürümü mevcut: v{0}. Şu anda v{1} sürümünü kullanıyorsunuz.</x:String>
+    <x:String x:Key="TxtUpdateAvailablePopupMessage">Ally Z1E AI'ın yeni bir sürümü mevcut: v{0}. Şu anda v{1} sürümünü kullanıyorsunuz.</x:String>
     <x:String x:Key="TxtUpdateAvailableViewGithub">GitHub'da Görüntüle</x:String>
     <x:String x:Key="TxtUpdateError">Güncelleme Hatası</x:String>
     <x:String x:Key="TxtNoUpdateFound">Uygulama zaten güncel.</x:String>

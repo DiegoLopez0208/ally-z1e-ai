@@ -67,6 +67,8 @@ public class GpuSelectionHelperTests
     [InlineData("AMD Radeon 660M", true, false, false, false)]
     [InlineData("AMD Radeon RX 660M", true, false, false, true)]
     [InlineData("AMD Radeon RX 580", false, false, false, false)]
+    [InlineData("AMD Radeon 780M Graphics", false, false, false, true)]
+    [InlineData("AMD Radeon(TM) 760M", false, false, false, true)]
     public void AmdGenerationAndFsr4SdkInt8_DetectExpectedCards(
         string name, bool rdna2, bool rdna3, bool rdna4, bool sdkInt8)
     {
@@ -77,6 +79,24 @@ public class GpuSelectionHelperTests
         Assert.Equal(rdna4, GpuSelectionHelper.IsRdna4(gpu));
         Assert.Equal(rdna3 || rdna4, GpuSelectionHelper.IsRdna3OrRdna4(gpu));
         Assert.Equal(sdkInt8, GpuSelectionHelper.SupportsFsr4SdkInt8(gpu));
+    }
+
+    [Theory]
+    [InlineData("AMD Radeon 780M Graphics", true)]
+    [InlineData("AMD Radeon(TM) 760M", true)]
+    [InlineData("AMD Radeon 740M", true)]
+    [InlineData("AMD Radeon 680M", false)]
+    [InlineData("AMD Radeon 890M", false)]
+    [InlineData("AMD Radeon RX 7800M", false)]
+    [InlineData("AMD Radeon RX 7900 XTX", false)]
+    public void IsRdna3Apu_MatchesOnlyIntegratedRdna3(string name, bool expected)
+        => Assert.Equal(expected, GpuSelectionHelper.IsRdna3Apu(Gpu(GpuVendor.AMD, name)));
+
+    [Fact]
+    public void IsRdna3Apu_RequiresAmdVendor()
+    {
+        Assert.False(GpuSelectionHelper.IsRdna3Apu(null));
+        Assert.False(GpuSelectionHelper.IsRdna3Apu(Gpu(GpuVendor.NVIDIA, "NVIDIA GeForce GT 740M")));
     }
 
     [Fact]

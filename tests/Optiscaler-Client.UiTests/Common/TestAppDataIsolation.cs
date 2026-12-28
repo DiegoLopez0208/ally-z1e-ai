@@ -63,7 +63,7 @@ internal static class TestAppDataIsolation
             var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             if (string.IsNullOrEmpty(appData)) return;
 
-            var source = Path.Combine(appData, "OptiscalerClient");
+            var source = Path.Combine(appData, "AllyZ1EAI");
             if (!Directory.Exists(source)) return;
 
             foreach (var file in Directory.GetFiles(source, "*.json"))

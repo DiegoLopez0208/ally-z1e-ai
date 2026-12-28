@@ -1,3 +1,26 @@
+#### [0.1.0] ####
+
+# What's Changed
+
+Primera versión de Ally Z1E AI, fork de OptiScaler Client 1.1.0 para la ROG Ally Z1 Extreme.
+
+# Changelog
+
+### New
+
+- Instalador de Windows, sin permisos de administrador.
+- Actualización automática: baja en segundo plano y se instala en el próximo arranque, o al momento con «Actualizar».
+- `medir-fps.zip`: mide FPS, 1% bajo, frametime y watts con PresentMon.
+
+### Fixes
+
+- La selección automática ya ofrece los builds FSR 4 SDK INT8 en Radeon 740M, 760M y 780M. Falta confirmar el rendimiento en la consola.
+
+### Changes
+
+- YamlDotNet 18.1.2, que corrige la vulnerabilidad GHSA-r5w3-c3gf-w53h.
+- Datos propios en `%AppData%\AllyZ1EAI`, separados de OptiScaler Client.
+
 #### [1.1.0] ####
 
 # What’s Changed

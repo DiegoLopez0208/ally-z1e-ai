@@ -31,7 +31,7 @@
     <x:String x:Key="TxtGuideStep4Desc">Na installatie, start uw game normaal. Binnen de game, open het OptiScaler menu met de 'Insert' toets om uw instellingen aan te passen!</x:String>
 
     <!-- MainWindow -->
-    <x:String x:Key="TxtAppTitle">Optiscaler Client</x:String>
+    <x:String x:Key="TxtAppTitle">Ally Z1E AI</x:String>
     <x:String x:Key="TxtWindowMinimize">Minimaliseren</x:String>
     <x:String x:Key="TxtWindowMaximize">Maximaliseren</x:String>
     <x:String x:Key="TxtWindowRestore">Herstellen</x:String>
@@ -329,7 +329,7 @@
 
     <!-- App Update -->
     <x:String x:Key="TxtUpdateAvailableTitle">Update Beschikbaar</x:String>
-    <x:String x:Key="TxtUpdateAvailablePopupMessage">Er is een nieuwe versie van OptiScaler Client beschikbaar: v{0}. Je gebruikt momenteel v{1}.</x:String>
+    <x:String x:Key="TxtUpdateAvailablePopupMessage">Er is een nieuwe versie van Ally Z1E AI beschikbaar: v{0}. Je gebruikt momenteel v{1}.</x:String>
     <x:String x:Key="TxtUpdateAvailableViewGithub">Bekijk op GitHub</x:String>
     <x:String x:Key="TxtUpdateError">Update Fout</x:String>
     <x:String x:Key="TxtNoUpdateFound">De applicatie is al up-to-date.</x:String>

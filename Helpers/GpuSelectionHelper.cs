@@ -62,6 +62,15 @@ namespace OptiscalerClient.Helpers
                    gpu.Name.Contains("RX 7", StringComparison.OrdinalIgnoreCase);
         }
 
+        /// <summary>RDNA 3 integrated GPUs: Radeon 740M/760M/780M (Ryzen 7040/8040, Z1 and Z1 Extreme).
+        /// Kept apart from <see cref="IsRdna3"/> because AMD's driver does not whitelist them, so
+        /// they still need the forced INT8 path.</summary>
+        public static bool IsRdna3Apu(GpuInfo? gpu)
+        {
+            return gpu != null && gpu.Vendor == GpuVendor.AMD &&
+                   Regex.IsMatch(gpu.Name, @"\b7[468]0M\b", RegexOptions.IgnoreCase);
+        }
+
         /// <summary>RDNA 2 (Radeon RX 6000 series, plus RDNA2-based APUs/handhelds like Steam Deck's
         /// "Van Gogh" or the Ryzen 6000 mobile "660M"/"680M" iGPUs) needs its own custom amdxc64.dll
         /// loaded via OptiScaler's LoadCustomAmdxc64OnRdna2 to get FSR 4 Swap working.</summary>
@@ -88,9 +97,10 @@ namespace OptiscalerClient.Helpers
         public static bool IsRdna3OrRdna4(GpuInfo? gpu) => IsRdna3(gpu) || IsRdna4(gpu);
 
         /// <summary>AMD's SDK INT8 model supports RX 6000 discrete cards, not the RDNA2 APUs
-        /// that IsRdna2 also matches.</summary>
+        /// that IsRdna2 also matches. RDNA3 APUs run it through Fsr4ForceEnableInt8, which
+        /// ConfigureFsr4IntFallback already sets on every non-RDNA4 GPU.</summary>
         public static bool SupportsFsr4SdkInt8(GpuInfo? gpu) =>
-            IsRdna3OrRdna4(gpu) || (gpu?.Vendor == GpuVendor.AMD &&
+            IsRdna3OrRdna4(gpu) || IsRdna3Apu(gpu) || (gpu?.Vendor == GpuVendor.AMD &&
                 gpu.Name.Contains("RX 6", StringComparison.OrdinalIgnoreCase));
 
         /// <summary>Nvidia Blackwell (GeForce RTX 50 series) is the only Nvidia generation with native

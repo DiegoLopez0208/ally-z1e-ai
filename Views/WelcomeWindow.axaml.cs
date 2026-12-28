@@ -100,7 +100,7 @@ namespace OptiscalerClient.Views
             {
                 Process.Start(new ProcessStartInfo
                 {
-                    FileName = "https://github.com/Optiscaler-Client/Optiscaler-Client/releases",
+                    FileName = "https://github.com/DiegoLopez0208/ally-z1e-ai/releases",
                     UseShellExecute = true
                 });
             }

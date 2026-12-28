@@ -37,10 +37,8 @@ namespace OptiscalerClient.Views
     {
         /// <summary>
         /// Checks only the app's own version against GitHub releases (not OptiScaler/component
-        /// versions, which live under Settings' Local cache & Default version management). No
-        /// self-update: shows the same UpdateAvailableWindow modal as the automatic startup
-        /// check, which only points the user at the GitHub releases page - see AppUpdateService
-        /// for why in-place self-replacing was dropped. When an update is found, persists
+        /// versions, which live under Settings' Local cache & Default version management). Shows
+        /// the same UpdateAvailableWindow modal as the automatic startup check. When an update is found, persists
         /// LastNotifiedUpdateVersion (same field the automatic check writes) so the "vX available"
         /// badge next to the version in this page keeps showing after the modal closes, then
         /// calls PopulateHelpContent() to render it immediately - safe to do here, unlike mid-flow,
@@ -61,7 +59,7 @@ namespace OptiscalerClient.Views
 
                 if (hasUpdate && !string.IsNullOrEmpty(appUpdateService.LatestVersion))
                 {
-                    var popup = new UpdateAvailableWindow(this, appUpdateService.LatestVersion);
+                    var popup = new UpdateAvailableWindow(this, appUpdateService.LatestVersion, appUpdateService);
                     await popup.ShowDialog(this);
 
                     var config = _componentService.Config;

@@ -19,6 +19,7 @@ using Avalonia.Media;
 using System;
 using System.Reflection;
 using OptiscalerClient.Services;
+using Velopack;
 
 namespace OptiscalerClient;
 
@@ -30,6 +31,10 @@ class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        // Must run first: the installer and updater start the app with hook arguments and expect
+        // it to exit without opening a window.
+        VelopackApp.Build().Run();
+
         // Plain file I/O, safe to run before Avalonia initializes — see RenderingSafetyNet for
         // why this can't be done via a normal exception handler instead.
         bool forceSoftwareRendering = OperatingSystem.IsWindows() && RenderingSafetyNet.ShouldForceSoftwareRendering();

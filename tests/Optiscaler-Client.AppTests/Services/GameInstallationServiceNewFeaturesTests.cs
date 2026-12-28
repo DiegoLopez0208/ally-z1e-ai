@@ -50,7 +50,7 @@ public sealed class GameInstallationServiceNewFeaturesTests : IDisposable
         {
             var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             var slug = GameDirectorySlugHelper.ComputeGameSlug(_gameDir);
-            var backupRoot = Path.Combine(appData, "OptiscalerClient", "Backups", slug);
+            var backupRoot = Path.Combine(appData, "AllyZ1EAI", "Backups", slug);
             if (Directory.Exists(backupRoot))
                 Directory.Delete(backupRoot, recursive: true);
         }

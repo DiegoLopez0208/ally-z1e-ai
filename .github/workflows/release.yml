@@ -1,281 +1,78 @@
 name: Release
 
+# Publishes when <Version> in OptiscalerClient.csproj has no v<version> tag yet.
 on:
   push:
-    branches: [main, pre-release]
-    paths-ignore:
-      - "**.md"
-      - LICENSE
-      - .gitattributes
+    branches: [main]
   workflow_dispatch: {}
 
 permissions:
   contents: read
 
-# A second push while a release is being assembled must not start an overlapping
-# run that races to create the same tag (false: wait instead of cancelling a publish).
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
   cancel-in-progress: false
 
 jobs:
-  prepare:
-    runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.gate.outputs.version }}
-      tag: ${{ steps.gate.outputs.tag }}
-      should_release: ${{ steps.gate.outputs.should_release }}
-      prerelease: ${{ steps.gate.outputs.prerelease }}
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      VPK_VERSION: "1.2.161"
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      # Advisory only: hand-maintained version strings can lag behind the csproj;
-      # this must never block a release (the script always exits 0).
-      - name: Check version drift (warnings only)
-        run: bash scripts/check-version-drift.sh
 
       - name: Check for version bump
         id: gate
         run: |
-          VERSION="$(grep -oPm1 '(?<=<Version>)[^<]+' OptiscalerClient.csproj)"
-
-          if [ "${{ github.ref_name }}" = "pre-release" ]; then
-            SUFFIX="-pre"
-            echo "prerelease=true" >> "$GITHUB_OUTPUT"
-          else
-            SUFFIX=""
-            echo "prerelease=false" >> "$GITHUB_OUTPUT"
-          fi
-
-          TAG="OptiscalerClient-$VERSION$SUFFIX"
-          LATEST_TAG="$(git tag -l "OptiscalerClient-*$SUFFIX" | grep -E "^OptiscalerClient-[0-9]+(\.[0-9]+)*$SUFFIX\$" | sort -V | tail -n1)"
-
+          VERSION="$(sed -n 's:.*<Version>\([^<]*\)</Version>.*:\1:p' OptiscalerClient.csproj | head -n1)"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "prev_tag=$LATEST_TAG" >> "$GITHUB_OUTPUT"
-          if [ "$TAG" = "$LATEST_TAG" ]; then
-            echo "No version bump ($TAG already tagged) — skipping release."
-            echo "should_release=false" >> "$GITHUB_OUTPUT"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" >/dev/null 2>&1; then
+            echo "v$VERSION already released."
+            echo "go=false" >> "$GITHUB_OUTPUT"
           else
-            echo "Version bump detected: ${LATEST_TAG:-<none>} -> $TAG"
-            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            bash scripts/check-changelog.sh "$VERSION"
+            awk -v m="#### [$VERSION] ####" '$0 == m { f=1; next } f && /^#### \[/ { exit } f' CHANGELOG.md > notes.md
+            echo "go=true" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Validate changelog block
-        if: steps.gate.outputs.should_release == 'true'
-        run: bash scripts/check-changelog.sh "${{ steps.gate.outputs.version }}"
-
-      - name: Extract changelog block
-        if: steps.gate.outputs.should_release == 'true'
-        run: |
-          VERSION="${{ steps.gate.outputs.version }}"
-          MARKER="#### [$VERSION] ####"
-          awk -v m="$MARKER" '
-            $0 == m { found=1; next }
-            found && /^#### \[/ { exit }
-            found { print }
-          ' CHANGELOG.md > changelog_block.txt
-
-          awk '
-            $0 == "#### [SUPPORT] ####" { found=1; next }
-            found { print }
-          ' CHANGELOG.md > support_block.txt
-
-      - name: Assemble release body
-        if: steps.gate.outputs.should_release == 'true'
-        run: |
-          awk '
-            /^# Changelog$/ {
-              while ((getline line < "support_block.txt") > 0) print line
-              print ""
-            }
-            { print }
-          ' changelog_block.txt > release_body.md
-
-          if [ -n "${{ steps.gate.outputs.prev_tag }}" ]; then
-            {
-              echo
-              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/${{ steps.gate.outputs.prev_tag }}...${{ steps.gate.outputs.tag }}"
-            } >> release_body.md
-          fi
-
-      - uses: actions/upload-artifact@v4
-        if: steps.gate.outputs.should_release == 'true'
-        with:
-          name: release-notes
-          path: release_body.md
-
-  build:
-    needs: prepare
-    if: needs.prepare.outputs.should_release == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
       - uses: actions/setup-dotnet@v4
+        if: steps.gate.outputs.go == 'true'
         with:
           dotnet-version: "10.0.x"
-          cache: true
-          cache-dependency-path: OptiscalerClient.csproj
 
-      - name: Publish win-x64
-        run: dotnet publish OptiscalerClient.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist/win-x64
-
-      - name: Publish linux-x64
-        run: dotnet publish OptiscalerClient.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o dist/linux-x64
-
-      - name: Publish linux-arm64
-        run: dotnet publish OptiscalerClient.csproj -c Release -r linux-arm64 --self-contained true -p:PublishSingleFile=true -o dist/linux-arm64
-
-      # The packaging scripts verify this marker before wrapping the publish output,
-      # so a stale build directory can never be released as the current version.
-      - name: Record published version
-        env:
-          VERSION: ${{ needs.prepare.outputs.version }}
-        run: printf '%s\n' "$VERSION" > dist/linux-x64/optiscaler-client.version
-
-      # Reuse the linux-x64 publish above; build.sh would otherwise publish it a second time.
-      - name: Build AppImage
-        env:
-          PUBLISH_DIR: ${{ github.workspace }}/dist/linux-x64
-        run: bash packaging/appimage/build.sh
-
-      # Hand the same publish output to the Flatpak job so it doesn't pay for another
-      # self-contained publish either.
-      - uses: actions/upload-artifact@v4
-        with:
-          name: publish-linux-x64
-          path: dist/linux-x64/
-          if-no-files-found: error
-
-      - name: Package artifacts
-        env:
-          VERSION: ${{ needs.prepare.outputs.version }}
+      - name: Test
+        if: steps.gate.outputs.go == 'true'
         run: |
-          # The version marker is only needed by the packaging guard; keep it out of release archives.
-          rm -f dist/linux-x64/optiscaler-client.version
-          ( cd dist/win-x64 && zip -r "../OptiscalerClient-$VERSION-win-x64.zip" . )
-          ( cd dist/linux-x64 && zip -r "../OptiscalerClient-$VERSION-linux-x64.zip" . && tar -czf "../OptiscalerClient-$VERSION-linux-x64.tar.gz" . )
-          ( cd dist/linux-arm64 && zip -r "../OptiscalerClient-$VERSION-linux-arm64.zip" . && tar -czf "../OptiscalerClient-$VERSION-linux-arm64.tar.gz" . )
-          # Both packaging scripts write straight into dist/ now; no root-level move.
-          test -x "dist/OptiscalerClient-$VERSION-x86_64.AppImage"
-          rm -rf dist/win-x64 dist/linux-x64 dist/linux-arm64
+          dotnet test tests/Optiscaler-Client.Tests/Optiscaler-Client.Tests.csproj -c Release
+          dotnet test tests/Optiscaler-Client.AppTests/Optiscaler-Client.AppTests.csproj -c Release
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/bench/probar.ps1
 
-      - name: Generate checksums
-        run: |
-          ( cd dist && sha256sum * > ../SHA256SUMS )
-          cat SHA256SUMS
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist/*
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: checksums
-          path: SHA256SUMS
-
-  nix-build:
-    needs: prepare
-    if: needs.prepare.outputs.should_release == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      # The flake supplies its own .NET SDK and nix-deps.json is committed, so a
-      # runner-level setup-dotnet here would only add an unused installation.
-      - uses: cachix/install-nix-action@v27
-        with:
-          extra_nix_config: experimental-features = nix-command flakes
-      - uses: cachix/cachix-action@v14
-        with:
-          name: optiscaler-client
-          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
-      # nix-deps.json is a committed lockfile generated via passthru.fetch-deps, which
-      # excludes the NuGet packages the .NET SDK derivation already provides. Regenerating it
-      # here with a plain `dotnet restore` reintroduces them (SelfContained=true pulls
-      # Microsoft.NETCore.App.Runtime.linux-x64) and configureNuget then fails linking a
-      # duplicate into the fallback folder. nix-build.yml validates the committed file.
-      - run: nix build .#default -L
-
-  flatpak-build:
-    needs: [prepare, build]
-    if: needs.prepare.outputs.should_release == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      # Use the linux-x64 publish from the build job instead of installing an SDK
-      # and publishing a third time. The path matches the `build/publish` source in
-      # packaging/flatpak/*.yml.
-      - uses: actions/download-artifact@v4
-        with:
-          name: publish-linux-x64
-          path: packaging/flatpak/build/publish
-
-      - name: Install flatpak-builder and runtimes
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y flatpak flatpak-builder imagemagick
-          # --user: the runner has no polkit session, so system-wide flatpak operations
-          # are refused with "ConfigureRemote not allowed for user".
-          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//26.08 org.freedesktop.Sdk//26.08
-
-      - name: Build flatpak bundle
+      # Not single-file: Velopack ships small delta updates only when files stay separate.
+      - name: Build installer
+        if: steps.gate.outputs.go == 'true'
         env:
-          PUBLISH_DIR: ${{ github.workspace }}/packaging/flatpak/build/publish
+          VERSION: ${{ steps.gate.outputs.version }}
         run: |
-          # actions/download-artifact@v4 does not preserve POSIX +x permissions.
-          chmod +x "$PUBLISH_DIR/OptiscalerClient"
-          bash packaging/flatpak/build.sh
+          dotnet tool install --global vpk --version "$VPK_VERSION"
+          dotnet publish OptiscalerClient.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o publish
+          # The first release has nothing to build a delta against.
+          vpk download github --repoUrl "https://github.com/$GITHUB_REPOSITORY" --token "$GH_TOKEN" -o velopack || echo "No previous release."
+          vpk pack --packId AllyZ1EAI --packVersion "$VERSION" --packDir publish --mainExe OptiscalerClient.exe \
+            --packTitle "Ally Z1E AI" --packAuthors "Diego Lopez" --icon assets/icon.ico --releaseNotes notes.md -o velopack
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: flatpak
-          path: dist/OptiscalerClient-*-x86_64.flatpak
-
-  release:
-    needs: [prepare, build, nix-build, flatpak-build]
-    if: needs.prepare.outputs.should_release == 'true'
-    runs-on: ubuntu-latest
-    # Only this job pushes the tag and publishes the release; every other job stays read-only.
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: release-notes
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: flatpak
-          path: dist
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: checksums
-          path: dist
-
-      - name: Tag and publish release
+      - name: Publish release
+        if: steps.gate.outputs.go == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ needs.prepare.outputs.tag }}
-          PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+          VERSION: ${{ steps.gate.outputs.version }}
         run: |
-          git tag "$TAG"
-          git push origin "$TAG"
-          FLAGS=()
-          if [ "$PRERELEASE" = "true" ]; then
-            FLAGS+=(--prerelease --latest=false)
-          fi
-          gh release create "$TAG" dist/* --title "$TAG" --notes-file release_body.md "${FLAGS[@]}"
+          vpk upload github --repoUrl "https://github.com/$GITHUB_REPOSITORY" --token "$GH_TOKEN" -o velopack \
+            --tag "v$VERSION" --releaseName "v$VERSION" --targetCommitish "$GITHUB_SHA" --publish
+          powershell -NoProfile -Command "Compress-Archive -Path tools/bench/* -DestinationPath medir-fps.zip"
+          gh release upload "v$VERSION" medir-fps.zip

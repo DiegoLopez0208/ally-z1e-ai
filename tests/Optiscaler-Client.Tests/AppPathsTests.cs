@@ -41,7 +41,7 @@ public sealed class AppPathsTests
         var result = AppPaths.ResolveAppDataRoot(
             overrideRoot, "/home/me/.config", "/xdg", "/home/me", "/app");
 
-        Assert.Equal(Path.Combine("/home/me/.config", "OptiscalerClient"), result);
+        Assert.Equal(Path.Combine("/home/me/.config", "AllyZ1EAI"), result);
     }
 
     [Fact]
@@ -49,7 +49,7 @@ public sealed class AppPathsTests
     {
         var result = AppPaths.ResolveAppDataRoot(null, "", "/xdg/config", "/home/me", "/app");
 
-        Assert.Equal(Path.Combine("/xdg/config", "OptiscalerClient"), result);
+        Assert.Equal(Path.Combine("/xdg/config", "AllyZ1EAI"), result);
     }
 
     [Fact]
@@ -57,7 +57,7 @@ public sealed class AppPathsTests
     {
         var result = AppPaths.ResolveAppDataRoot(null, "", "", "/home/me", "/app");
 
-        Assert.Equal(Path.Combine("/home/me", ".config", "OptiscalerClient"), result);
+        Assert.Equal(Path.Combine("/home/me", ".config", "AllyZ1EAI"), result);
     }
 
     [Fact]
@@ -65,7 +65,7 @@ public sealed class AppPathsTests
     {
         var result = AppPaths.ResolveAppDataRoot(null, "", "", "", "/app/base");
 
-        Assert.Equal(Path.Combine("/app/base", "OptiscalerClient"), result);
+        Assert.Equal(Path.Combine("/app/base", "AllyZ1EAI"), result);
     }
 
     [Fact]

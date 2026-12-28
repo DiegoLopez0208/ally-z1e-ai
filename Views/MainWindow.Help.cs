@@ -390,7 +390,7 @@ namespace OptiscalerClient.Views
 
             var appLabel = new TextBlock
             {
-                Text = "Optiscaler Client",
+                Text = "Ally Z1E AI",
                 FontWeight = FontWeight.SemiBold,
                 FontSize = 15,
                 VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,

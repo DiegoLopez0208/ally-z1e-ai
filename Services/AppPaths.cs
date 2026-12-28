@@ -44,7 +44,7 @@ public static class ServiceLog
 
 /// <summary>
 /// Resolves the app's per-user data directory (config, games.json, backups, cache, logs).
-/// On Windows this is %AppData%\OptiscalerClient. On Linux, SpecialFolder.ApplicationData
+/// On Windows this is %AppData%\AllyZ1EAI. On Linux, SpecialFolder.ApplicationData
 /// already maps to $XDG_CONFIG_HOME (or ~/.config as fallback) via the .NET runtime, but if
 /// neither HOME nor XDG_CONFIG_HOME is set (e.g. a minimal/headless environment) it can come
 /// back empty, silently turning the path relative to the current directory. This centralizes
@@ -52,6 +52,9 @@ public static class ServiceLog
 /// </summary>
 public static class AppPaths
 {
+    /// <summary>Own folder, so this fork never touches an installed OptiScaler Client's data.</summary>
+    internal const string DataFolderName = "AllyZ1EAI";
+
     private static readonly object _lock = new();
     private static volatile string? _cachedRoot;
 
@@ -72,7 +75,7 @@ public static class AppPaths
                     : baseDirectory;
         }
 
-        return Path.Combine(appData, "OptiscalerClient");
+        return Path.Combine(appData, DataFolderName);
     }
 
     public static string GetAppDataRoot()

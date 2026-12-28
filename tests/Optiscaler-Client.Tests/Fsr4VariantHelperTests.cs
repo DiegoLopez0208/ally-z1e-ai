@@ -92,6 +92,9 @@ public class Fsr4VariantHelperTests
             usableOnRdna3, rdna3, isRdna2: false, "FSR_4.0.2c"));
         Assert.Equal("FSR_4.0.2c", Fsr4VariantHelper.GetAutomaticExtrasVersion(
             unsupportedOnRdna2, rdna2, isRdna2: true, "FSR_4.0.2c"));
+        // ROG Ally Z1 Extreme.
+        Assert.Equal("FSR_4.1.2_SDK_INT8", Fsr4VariantHelper.GetAutomaticExtrasVersion(
+            usableOnRdna3, Gpu(GpuVendor.AMD, "AMD Radeon 780M Graphics"), isRdna2: false, "FSR_4.0.2c"));
         // A usable SDK INT8 build is kept even when the isRdna2 flag is set.
         Assert.Equal("FSR_4.1.2_SDK_INT8", Fsr4VariantHelper.GetAutomaticExtrasVersion(
             usableOnRdna3, rdna3, isRdna2: true, "FSR_4.0.2c"));

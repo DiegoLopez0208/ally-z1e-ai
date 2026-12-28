@@ -31,7 +31,7 @@
     <x:String x:Key="TxtGuideStep4Desc">安装后，正常启动游戏，在游戏内，使用「Insert」键打开 OptiScaler 菜单面板来调整设置！</x:String>
 
     <!-- MainWindow -->
-    <x:String x:Key="TxtAppTitle">Optiscaler Client</x:String>
+    <x:String x:Key="TxtAppTitle">Ally Z1E AI</x:String>
     <x:String x:Key="TxtWindowMinimize">最小化</x:String>
     <x:String x:Key="TxtWindowMaximize">最大化</x:String>
     <x:String x:Key="TxtWindowRestore">还原</x:String>
@@ -300,7 +300,7 @@
 
     <!-- App Update -->
     <x:String x:Key="TxtUpdateAvailableTitle">更新可用</x:String>
-    <x:String x:Key="TxtUpdateAvailablePopupMessage">OptiScaler Client 有新版本可用：v{0}。你目前使用的是 v{1}。</x:String>
+    <x:String x:Key="TxtUpdateAvailablePopupMessage">Ally Z1E AI 有新版本可用：v{0}。你目前使用的是 v{1}。</x:String>
     <x:String x:Key="TxtUpdateAvailableViewGithub">在 GitHub 上查看</x:String>
     <x:String x:Key="TxtAppUpdateAvailBadge">v{0} 可用</x:String>
     <x:String x:Key="TxtUpdateError">更新错误</x:String>

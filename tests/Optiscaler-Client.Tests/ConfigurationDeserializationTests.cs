@@ -40,7 +40,7 @@ public sealed class ConfigurationDeserializationTests
         var config = JsonSerializer.Deserialize<AppConfiguration>(File.ReadAllText(BundledConfigPath));
 
         Assert.NotNull(config);
-        Assert.Equal("Optiscaler-Client", config!.App.RepoOwner);
+        Assert.Equal("DiegoLopez0208", config!.App.RepoOwner);
         Assert.Equal("OptiScaler", config.OptiScaler.RepoName);
         Assert.Equal("OptiScaler-nightly", config.OptiScalerNightly.RepoName);
         Assert.Equal("OptiScaler-DlssEnabler", config.DlssEnablerMirror.RepoName);

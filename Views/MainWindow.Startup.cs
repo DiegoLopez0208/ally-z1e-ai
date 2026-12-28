@@ -168,15 +168,28 @@ namespace OptiscalerClient.Views
             var config = _componentService.Config;
 
             bool alreadyNotified = config.LastNotifiedUpdateVersion == latest && config.UpdateNotificationDismissed;
+            if (!alreadyNotified)
+            {
+                var popup = new UpdateAvailableWindow(this, latest, appUpdateService);
+                await popup.ShowDialog(this);
+            }
+
+            // "Later" only postpones it: download in the background, and
+            // VelopackApp.Run() installs it the next time the app starts.
+            _ = DownloadUpdateInBackgroundAsync(appUpdateService);
             if (alreadyNotified)
                 return;
-
-            var popup = new UpdateAvailableWindow(this, latest);
-            await popup.ShowDialog(this);
 
             config.LastNotifiedUpdateVersion = latest;
             config.UpdateNotificationDismissed = true;
             _componentService.SaveConfiguration();
+        }
+
+        private static async Task DownloadUpdateInBackgroundAsync(AppUpdateService updateService)
+        {
+            if (!updateService.CanSelfUpdate) return;
+            try { await updateService.DownloadAsync(); }
+            catch (Exception ex) { DebugWindow.Log($"[AppUpdate] Background update failed: {ex.Message}"); }
         }
 
         private async Task ShowGitHubRateLimitDialogAsync()

@@ -75,10 +75,17 @@
                                         Click="BtnLater_Click"/>
                                 <Button Name="BtnViewOnGithub"
                                         Content="{DynamicResource TxtUpdateAvailableViewGithub}"
-                                        Classes="BtnPrimary"
+                                        Classes="BtnBase"
                                         Padding="16,10"
                                         FontSize="13"
                                         Click="BtnViewOnGithub_Click"/>
+                                <Button Name="BtnUpdateNow"
+                                        Content="{DynamicResource TxtBtnUpdate}"
+                                        Classes="BtnPrimary"
+                                        Padding="16,10"
+                                        FontSize="13"
+                                        IsVisible="False"
+                                        Click="BtnUpdateNow_Click"/>
                             </StackPanel>
                         </Border>
                     </Grid>
