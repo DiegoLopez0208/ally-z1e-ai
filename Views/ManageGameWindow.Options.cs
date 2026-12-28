@@ -156,27 +156,39 @@ namespace OptiscalerClient.Views
             var text = this.FindControl<TextBlock>("TxtRoute");
             if (!_antiCheatChecked || panel == null || text == null) return;
             var route = UpscaleRouteHelper.Recommend(_game, _compatEntry, _antiCheatFound);
-            text.Text = route switch
-            {
-                UpscaleRoute.Native => GetResourceString("TxtRouteNative", "The game has its own upscaler. Install OptiScaler and choose FSR 4."),
-                UpscaleRoute.Luma => GetResourceString("TxtRouteLuma", "Install Luma first, then OptiScaler."),
-                UpscaleRoute.Mod => GetResourceString("TxtRouteMod", "It may need a mod: check the game's guide."),
-                UpscaleRoute.AntiCheat => GetResourceString("TxtRouteAntiCheat", "Anti-cheat detected. Do not add DLLs."),
-                _ => GetResourceString("TxtRouteUniversal", "Use the universal scaler: it does not touch the game."),
-            };
+            text.Text = DescribeRoute(route);
             var button = this.FindControl<Button>("BtnOpenScaler");
             if (button != null)
-                button.IsVisible = (route is UpscaleRoute.Universal or UpscaleRoute.AntiCheat) && File.Exists(ScalerPath);
+                button.IsVisible = CanOpenScaler(route);
             panel.IsVisible = true;
         }
 
         // Built from /escalador; only the Windows release bundles it.
         private static string ScalerPath => System.IO.Path.Combine(AppContext.BaseDirectory, "escalador", "z1e-escalador.exe");
 
-        private void BtnOpenScaler_Click(object? sender, RoutedEventArgs e)
+        internal static bool CanOpenScaler(UpscaleRoute route) =>
+            (route is UpscaleRoute.Universal or UpscaleRoute.AntiCheat) && File.Exists(ScalerPath);
+
+        internal static void OpenScaler()
         {
             try { Process.Start(new ProcessStartInfo(ScalerPath) { UseShellExecute = true })?.Dispose(); }
             catch (Exception ex) { DebugWindow.Log($"[Scaler] Could not start: {ex.Message}"); }
+        }
+
+        private void BtnOpenScaler_Click(object? sender, RoutedEventArgs e) => OpenScaler();
+
+        internal static string DescribeRoute(UpscaleRoute route)
+        {
+            static string Text(string key, string fallback) =>
+                Application.Current?.TryFindResource(key, out var res) == true && res is string str ? str : fallback;
+            return route switch
+            {
+                UpscaleRoute.Native => Text("TxtRouteNative", "The game has its own upscaler. Install OptiScaler and choose FSR 4."),
+                UpscaleRoute.Luma => Text("TxtRouteLuma", "Install Luma first, then OptiScaler."),
+                UpscaleRoute.Mod => Text("TxtRouteMod", "It may need a mod: check the game's guide."),
+                UpscaleRoute.AntiCheat => Text("TxtRouteAntiCheat", "Anti-cheat detected. Do not add DLLs."),
+                _ => Text("TxtRouteUniversal", "Use the universal scaler: it does not touch the game."),
+            };
         }
 
         /// <summary>True when there's no anti-cheat, or the user explicitly accepted the ban risk.</summary>

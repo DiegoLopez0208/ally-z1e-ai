@@ -682,8 +682,8 @@ namespace OptiscalerClient.Views
                 // Info banner
                 content.Children.Add(new Border
                 {
-                    Background = new SolidColorBrush(Color.Parse("#1A42A5F5")),
-                    BorderBrush = new SolidColorBrush(Color.Parse("#42A5F5")),
+                    Background = new SolidColorBrush(Color.Parse("#1A5CB6E8")),
+                    BorderBrush = new SolidColorBrush(Color.Parse("#5CB6E8")),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(6),
                     Padding = new Thickness(10, 8),
@@ -692,7 +692,7 @@ namespace OptiscalerClient.Views
                     {
                         Text = Application.Current?.FindResource("TxtAddFsr4DllDesc") as string
                             ?? "Add a .zip/.7z/.rar package (or a single .dll) and select whether it contains an INT8 or FP8 FSR 4 model.",
-                        Foreground = new SolidColorBrush(Color.Parse("#42A5F5")),
+                        Foreground = new SolidColorBrush(Color.Parse("#5CB6E8")),
                         FontSize = 11,
                         TextWrapping = TextWrapping.Wrap
                     }
@@ -781,8 +781,8 @@ namespace OptiscalerClient.Views
             // Info banner
             content.Children.Add(new Border
             {
-                Background = new SolidColorBrush(Color.Parse("#1A42A5F5")),
-                BorderBrush = new SolidColorBrush(Color.Parse("#42A5F5")),
+                Background = new SolidColorBrush(Color.Parse("#1A5CB6E8")),
+                BorderBrush = new SolidColorBrush(Color.Parse("#5CB6E8")),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(6),
                 Padding = new Thickness(10, 8),
@@ -790,7 +790,7 @@ namespace OptiscalerClient.Views
                 Child = new TextBlock
                 {
                     Text = "NukemFG versions are imported from .zip archives containing dlssg_to_fsr3_amd_is_better.dll.",
-                    Foreground = new SolidColorBrush(Color.Parse("#42A5F5")),
+                    Foreground = new SolidColorBrush(Color.Parse("#5CB6E8")),
                     FontSize = 11,
                     TextWrapping = TextWrapping.Wrap
                 }
@@ -1307,8 +1307,8 @@ namespace OptiscalerClient.Views
 
                 content.Children.Add(new Border
                 {
-                    Background = new SolidColorBrush(Color.Parse("#1A42A5F5")),
-                    BorderBrush = new SolidColorBrush(Color.Parse("#42A5F5")),
+                    Background = new SolidColorBrush(Color.Parse("#1A5CB6E8")),
+                    BorderBrush = new SolidColorBrush(Color.Parse("#5CB6E8")),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(6),
                     Padding = new Thickness(10, 8),
@@ -1317,7 +1317,7 @@ namespace OptiscalerClient.Views
                     {
                         Text = Application.Current?.FindResource("TxtDlssEnablerImportBanner") as string ??
                             "DLSS Enabler versions are imported from a .dll file or a .zip/.7z/.rar archive containing version.dll or dlss-enabler-headless.dll.",
-                        Foreground = new SolidColorBrush(Color.Parse("#42A5F5")),
+                        Foreground = new SolidColorBrush(Color.Parse("#5CB6E8")),
                         FontSize = 11,
                         TextWrapping = TextWrapping.Wrap
                     }

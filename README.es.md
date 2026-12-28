@@ -1,0 +1,68 @@
+# Ally Z1E AI
+
+[English](README.md)
+
+Lanzador de juegos para la **ROG Ally con Ryzen Z1 Extreme** (Radeon 780M) que además optimiza cada juego. Lista los que tenés en Steam, Epic, GOG, Xbox y otros, los inicia, recomienda un upscaler para cada uno y muestra el rendimiento que mediste. Empezó como fork de [OptiScaler Client](https://github.com/Optiscaler-Client/Optiscaler-Client) 1.1.0 y usa [OptiScaler](https://github.com/optiscaler/OptiScaler).
+
+La app abre en inglés; el español se elige en **Settings → Application Language**.
+
+> Proyecto personal en etapa inicial. No está afiliado a OptiScaler, OptiScaler Client, ASUS ni AMD.
+
+## Instalar
+
+1. Bajar `AllyZ1EAI-Installer.exe` de [Releases](https://github.com/DiegoLopez0208/ally-z1e-ai/releases/latest).
+2. Ejecutarlo. No pide administrador. Como no está firmado, SmartScreen puede avisar: **Más información → Ejecutar de todas formas**.
+
+Las versiones nuevas se bajan solas y se instalan en el próximo arranque.
+
+**No usar OptiScaler en juegos con anti-cheat:** inyecta una DLL y puede causar un baneo.
+
+## Dos modos
+
+- **Portátil:** pantalla completa, para mando o pantalla táctil. A juega, X optimiza, Y abre el historial de rendimiento, B pasa al modo escritorio. Las consolas arrancan en este modo.
+- **Escritorio:** la biblioteca completa y todos los ajustes. Se cambia con el botón **Modo portátil** o con el botón Vista del mando.
+
+La app recuerda el último modo elegido.
+
+## Juegos sin FSR, DLSS ni XeSS
+
+La ventana de cada juego muestra la **ruta recomendada**. Si no hay nada que OptiScaler pueda reemplazar, ofrece el [escalador universal](escalador/README.md): agranda el juego con IA desde afuera, sin tocar sus archivos.
+
+## Medir rendimiento
+
+1. Desenchufar la consola y fijar el TDP en Armoury Crate.
+2. Con el juego abierto, entrar a **Historial de rendimiento → Nueva medición** y completar los datos.
+3. Volver al juego y repetir siempre el mismo recorrido.
+
+Mide 30 segundos y agrega una fila a `Documentos\AllyZ1E-mediciones\resumen.csv`. Conviene hacer 3 corridas por tecnología: el historial muestra la mediana.
+
+- **FPS reales** son los que calcula el juego. Con generación de cuadros se obtienen dividiendo por el factor (2x); con el escalador universal se miden.
+- **Mejor rendimiento** compara FPS reales y, si empatan, watts. No juzga calidad de imagen.
+- Los watts son de toda la consola, pantalla incluida.
+
+Sin la app: `measure-fps.zip`, en el mismo release.
+
+## Qué cambia respecto del original
+
+- Lanzador con modo portátil y modo escritorio.
+- Reconoce las Radeon 740M/760M/780M para los builds FSR 4 SDK INT8.
+- Recomienda por juego entre OptiScaler, Luma, un mod o el escalador universal.
+- Historial de rendimiento medido en tu propia consola.
+- Instalador propio y actualización automática (Velopack). Solo se publica para Windows.
+- Datos en `%AppData%\AllyZ1EAI`, separados del original.
+
+## Plan
+
+- [ ] Medir nativo, FSR 3, FSR 4 INT8 y XeFG a 15 W y 25 W
+- [ ] TDP y límite de FPS por juego
+- [ ] Optimizador que busque la configuración de menor consumo para un objetivo de FPS
+- [ ] Medir el escalador universal en la 780M
+- [ ] Overlay con gamepad
+
+## Compilar
+
+Con el SDK de .NET 10: `dotnet build OptiscalerClient.csproj`. [CLAUDE.md](CLAUDE.md) describe el resto del repositorio y sus pruebas.
+
+## Licencia
+
+[GPL-3.0-or-later](LICENSE). Código original © 2026 Agustín Montaña (Agustinm28) y colaboradores; se puede apoyar su trabajo en [Ko-fi](https://ko-fi.com/agustinm28). El [README original](https://github.com/Optiscaler-Client/Optiscaler-Client#readme) documenta el resto de las funciones y los créditos de terceros. Tipografía: [Sofia Sans](assets/fonts/OFL.txt), SIL Open Font License.

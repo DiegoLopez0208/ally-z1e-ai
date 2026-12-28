@@ -54,6 +54,12 @@ public partial class GamepadNavigationHelper
             return;
         }
 
+        if (button == GamepadButton.X && GetGamesSubZone(focused) != GamesSubZone.Header)
+        {
+            (_window as MainWindow)?.PlaySpotlightGame();
+            return;
+        }
+
         switch (GetGamesSubZone(focused))
         {
             case GamesSubZone.Header:   HandleGamesHeaderInput(button, focused);          break;

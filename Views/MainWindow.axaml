@@ -71,9 +71,9 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{StaticResource BrTextSecondary}"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Height" Value="48"/>
-            <Setter Property="Width" Value="48"/>
-            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="MinHeight" Value="58"/>
+            <Setter Property="Width" Value="88"/>
+            <Setter Property="Margin" Value="0,2"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontFamily" Value="{StaticResource FontIcons}"/>
             <Setter Property="FontSize" Value="20"/>
@@ -81,8 +81,10 @@
                 <ControlTemplate>
                     <Border Name="RootBorder" Background="{TemplateBinding Background}" CornerRadius="8">
                         <Grid>
-                            <Border Name="Indicator" Width="3" Height="24" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{StaticResource BrAccent}" IsVisible="False" CornerRadius="1.5" Margin="2,0,0,0"/>
-                            <TextBlock Text="{TemplateBinding Content}" FontFamily="{StaticResource FontIcons}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip.Tip="{TemplateBinding ToolTip.Tip}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="4,8" Spacing="3">
+                                <TextBlock Text="{TemplateBinding Content}" FontFamily="{StaticResource FontIcons}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center"/>
+                                <ContentPresenter Content="{TemplateBinding Tag}" Foreground="{TemplateBinding Foreground}" FontFamily="{StaticResource FontPrimary}" FontSize="{StaticResource FontSizeCaption}" FontWeight="SemiBold" HorizontalAlignment="Center" HorizontalContentAlignment="Center" TextBlock.TextAlignment="Center" TextBlock.TextWrapping="Wrap"/>
+                            </StackPanel>
                         </Grid>
                     </Border>
                 </ControlTemplate>
@@ -115,14 +117,11 @@
             <Setter Property="Background" Value="{StaticResource BrBgCard}"/>
             <Setter Property="Foreground" Value="{StaticResource BrTextPrimary}"/>
         </Style>
-        <Style Selector="RadioButton.NavBtnStyle:checked /template/ Border#Indicator">
-            <Setter Property="IsVisible" Value="True"/>
-        </Style>
         <Style Selector="RadioButton.NavBtnStyle:checked">
-            <Setter Property="Foreground" Value="{StaticResource BrAccent}"/>
-            <Setter Property="Background" Value="{StaticResource BrBgElevated}"/>
+            <Setter Property="Foreground" Value="{StaticResource BrOnAccent}"/>
+            <Setter Property="Background" Value="{StaticResource BrAccent}"/>
         </Style>
-        <Style Selector="RadioButton.NavBtnStyle:pointerover">
+        <Style Selector="RadioButton.NavBtnStyle:not(:checked):pointerover">
             <Setter Property="Foreground" Value="{StaticResource BrTextPrimary}"/>
             <Setter Property="Background" Value="{StaticResource BrBgCard}"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -130,11 +129,10 @@
         <!-- Gamepad / keyboard focus ring for sidebar nav buttons.
              Inset BoxShadow is never clipped by parent containers. -->
         <Style Selector="RadioButton.NavBtnStyle:focus /template/ Border#RootBorder">
-            <Setter Property="Background" Value="{StaticResource BrBgElevated}"/>
-            <Setter Property="BoxShadow" Value="inset 0 0 0 2 #8B73F8"/>
+            <Setter Property="BoxShadow" Value="inset 0 0 0 2 #FFB938"/>
         </Style>
         <Style Selector="RadioButton.NavBtnStyle:checked:focus /template/ Border#RootBorder">
-            <Setter Property="BoxShadow" Value="inset 0 0 0 2 #9D88FF"/>
+            <Setter Property="BoxShadow" Value="inset 0 0 0 3 #F2F5EC"/>
         </Style>
 
         <!-- Organize mode: hide action buttons, show edit controls via ListBox class -->
@@ -312,7 +310,7 @@
     <Panel>
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="68"/> <!-- Sidebar -->
+            <ColumnDefinition Width="100"/> <!-- Sidebar -->
             <ColumnDefinition Width="*"/>  <!-- Main Content Area -->
         </Grid.ColumnDefinitions>
 
@@ -321,31 +319,31 @@
             <Grid Margin="0,16">
                 <!-- Top actions: Logo + Games + Profiles -->
                 <StackPanel VerticalAlignment="Top" HorizontalAlignment="Center">
-                    <Image Source="avares://OptiscalerClient/assets/icon.png" Width="32" Height="32" Margin="0,0,0,24" RenderOptions.BitmapInterpolationMode="HighQuality"/>
+                    <Image Source="avares://OptiscalerClient/assets/icon.png" Width="48" Height="48" Margin="0,0,0,20" RenderOptions.BitmapInterpolationMode="HighQuality"/>
 
-                    <RadioButton Name="NavGames" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xEEB9;" ToolTip.Tip="{DynamicResource TxtNavGames}" IsChecked="True" Click="NavGames_Click"/>
-                    <RadioButton Name="NavProfiles" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xF710;" ToolTip.Tip="{DynamicResource TxtProfViewTitle}" Click="NavProfiles_Click"/>
+                    <RadioButton Name="NavGames" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xEEB9;" Tag="{DynamicResource TxtNavGames}" IsChecked="True" Click="NavGames_Click"/>
+                    <RadioButton Name="NavProfiles" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xF710;" Tag="{DynamicResource TxtProfViewTitle}" Click="NavProfiles_Click"/>
                 </StackPanel>
 
                 <!-- Bottom actions: Settings, Help -->
                 <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
-                    <RadioButton Name="NavHelp" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xF639;" ToolTip.Tip="{DynamicResource TxtAboutTitle}" Click="NavHelp_Click"/>
-                    <RadioButton Name="NavSettings" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xF6AA;" ToolTip.Tip="{DynamicResource TxtSettingsTitle}" Click="NavSettings_Click"/>
-                    <RadioButton Name="NavHistory" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xE45E;" ToolTip.Tip="{DynamicResource TxtHistTitle}" Click="NavHistory_Click"/>
+                    <RadioButton Name="NavHelp" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xF639;" Tag="{DynamicResource TxtAboutTitle}" Click="NavHelp_Click"/>
+                    <RadioButton Name="NavSettings" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xF6AA;" Tag="{DynamicResource TxtSettingsTitle}" Click="NavSettings_Click"/>
+                    <RadioButton Name="NavHistory" GroupName="SidebarNav" Classes="NavBtnStyle" Content="&#xE45E;" Tag="{DynamicResource TxtHistTitle}" Click="NavHistory_Click"/>
                 </StackPanel>
             </Grid>
         </Border>
 
         <!-- MAIN CONTENT AREA -->
         <Panel Grid.Column="1">
-            <!-- Ambient Accent Glow: subtle diffuse lighting behind the content area -->
-            <Border Background="{StaticResource BrAmbientGlow}" IsHitTestVisible="False"/>
 
             <DockPanel>
 
             <!-- Custom title bar (SystemDecorations="None"): drag to move, double click to maximize -->
             <Grid Name="TitleBar" DockPanel.Dock="Top" Height="38" Background="Transparent" ColumnDefinitions="*,Auto">
+                <TextBlock Name="TxtGpuInfo" Margin="24,0" VerticalAlignment="Center" FontSize="{StaticResource FontSizeCaption}" FontWeight="SemiBold" Foreground="{StaticResource BrTextSecondary}"/>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" Margin="0,0,6,0" VerticalAlignment="Center">
+                <Button Name="BtnHandheld" Classes="BtnSecondary" Focusable="False" Padding="12,4" Margin="0,0,10,0" FontSize="{StaticResource FontSizeCaption}" Content="{DynamicResource TxtHandheldMode}" Click="BtnHandheld_Click"/>
                 <Button Name="BtnWindowMinimize" Classes="WindowBtn" ToolTip.Tip="{DynamicResource TxtWindowMinimize}">
                     <PathIcon Data="{StaticResource IconWindowMinimize}"/>
                 </Button>
@@ -427,7 +425,7 @@
                      BorderBrush="{StaticResource BrAccent}"
                      BorderThickness="1"
                      CornerRadius="{StaticResource RadiusMedium}"
-                     BoxShadow="0 8 32 -4 #90000000, 0 0 16 0 #208B73F8"
+                     BoxShadow="0 8 32 -4 #90000000"
                      Padding="14,10"
                      IsVisible="False"
                      ZIndex="200">
@@ -558,13 +556,13 @@
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="32" Margin="0,16,0,0">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Border Background="{StaticResource BrAccent}" CornerRadius="12" Width="24" Height="24">
-                                <TextBlock Text="A" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12"/>
+                            <Border Background="{StaticResource BrSuccess}" CornerRadius="12" Width="24" Height="24">
+                                <TextBlock Text="A" Foreground="{StaticResource BrOnAccent}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12"/>
                             </Border>
                             <TextBlock Text="Select" Foreground="{StaticResource BrTextPrimary}" VerticalAlignment="Center" FontSize="14"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Border Background="#E05252" CornerRadius="12" Width="24" Height="24">
+                            <Border Background="#E0524A" CornerRadius="12" Width="24" Height="24">
                                 <TextBlock Text="B" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12"/>
                             </Border>
                             <TextBlock Text="Close" Foreground="{StaticResource BrTextPrimary}" VerticalAlignment="Center" FontSize="14"/>

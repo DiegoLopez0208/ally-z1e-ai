@@ -110,7 +110,7 @@ namespace OptiscalerClient.Views
             {
                 titleRow.Children.Add(new Border
                 {
-                    Background = new SolidColorBrush(Color.FromArgb(0x25, 0x8B, 0x73, 0xF8)),
+                    Background = new SolidColorBrush(Color.FromArgb(0x25, 0xFF, 0xB9, 0x38)),
                     BorderBrush = Application.Current?.FindResource("BrAccent") as IBrush ?? Brushes.DimGray,
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(6),
@@ -199,7 +199,7 @@ namespace OptiscalerClient.Views
                         : Application.Current?.FindResource("BrBorderSubtle") as IBrush ?? Brushes.DimGray;
                     b.BorderThickness = selected ? new Thickness(1.5) : new Thickness(1);
                     b.BoxShadow = selected
-                        ? BoxShadows.Parse("0 8 24 -4 #70000000, 0 0 14 0 #308B73F8")
+                        ? BoxShadows.Parse("0 8 24 -4 #70000000")
                         : BoxShadows.Parse("0 2 8 -2 #30000000");
                 }
             }

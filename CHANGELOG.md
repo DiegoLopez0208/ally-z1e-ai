@@ -1,3 +1,28 @@
+#### [0.4.0] ####
+
+# What's Changed
+
+The app is now a game launcher, with a handheld mode for the gamepad and a desktop mode. New look, icon and installer.
+
+# Changelog
+
+### New Features
+
+- **Play** button: starts games through Steam, Epic or Xbox, or directly from their executable. X on the gamepad.
+- **Handheld mode:** full screen shelf for gamepad or touch, with the best measured result of each game. Consoles start in this mode; the View button switches.
+- Highlight panel with the selected game, its recommended route and its best measured FPS.
+- Own installer that can be used with the gamepad.
+
+### Improvements
+
+- New colors, typeface and icon.
+- The universal scaler, the measuring tool and the documentation are now in English. Existing measurements still work.
+- Games keep their favorite mark after a new scan.
+
+### Bug Fixes
+
+- Installing, removing or managing a game while a filter or search was active no longer drops the hidden games from the saved library.
+
 #### [0.3.0] ####
 
 # What's Changed

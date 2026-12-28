@@ -1102,6 +1102,12 @@ Deze versie is niet beschikbaar om te downloaden. Controleer uw internetverbindi
     <x:String x:Key="TxtRouteUniversal">Geen upscaler om te vervangen. Gebruik de universele scaler: die wijzigt het spel niet.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Anti-cheat gedetecteerd. Gebruik de opties van het spel of de universele scaler. Voeg geen DLL's toe.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Universele scaler openen</x:String>
+    <x:String x:Key="TxtHandheldMode">Handheldmodus</x:String>
+    <x:String x:Key="TxtDesktopMode">Bureaubladmodus</x:String>
+    <x:String x:Key="TxtOptimize">Optimaliseren</x:String>
+    <x:String x:Key="TxtPlay">Spelen</x:String>
+    <x:String x:Key="TxtPlayStarting">{0} wordt gestart…</x:String>
+    <x:String x:Key="TxtPlayFailed">{0} kon niet worden gestart.</x:String>
     <x:String x:Key="TxtHistTitle">Prestatiegeschiedenis</x:String>
     <x:String x:Key="TxtHistDesc">Mediaan van de metingen per spel en technologie</x:String>
     <x:String x:Key="TxtHistEmpty">Nog geen metingen. Open een spel en gebruik Nieuwe meting.</x:String>

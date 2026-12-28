@@ -1098,6 +1098,12 @@
     <x:String x:Key="TxtRouteUniversal">교체할 업스케일러가 없습니다. 게임을 수정하지 않는 범용 스케일러를 사용하세요.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">안티치트가 감지되었습니다. 게임 자체 옵션이나 범용 스케일러를 사용하고 DLL을 추가하지 마세요.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">범용 스케일러 열기</x:String>
+    <x:String x:Key="TxtHandheldMode">휴대용 모드</x:String>
+    <x:String x:Key="TxtDesktopMode">데스크톱 모드</x:String>
+    <x:String x:Key="TxtOptimize">최적화</x:String>
+    <x:String x:Key="TxtPlay">플레이</x:String>
+    <x:String x:Key="TxtPlayStarting">{0} 시작 중…</x:String>
+    <x:String x:Key="TxtPlayFailed">{0}을(를) 시작할 수 없습니다.</x:String>
     <x:String x:Key="TxtHistTitle">성능 기록</x:String>
     <x:String x:Key="TxtHistDesc">게임 및 기술별 측정 중앙값</x:String>
     <x:String x:Key="TxtHistEmpty">아직 측정 기록이 없습니다. 게임을 실행하고 새 측정을 사용하세요.</x:String>

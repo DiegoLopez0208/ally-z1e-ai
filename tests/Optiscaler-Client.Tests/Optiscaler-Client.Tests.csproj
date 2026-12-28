@@ -50,6 +50,7 @@
     <Compile Include="../../Services/GpuModels.cs" Link="Services/GpuModels.cs" />
     <Compile Include="../../Services/IGpuDetectionService.cs" Link="Services/IGpuDetectionService.cs" />
     <Compile Include="../../Models/FrameGeneration.cs" Link="Models/FrameGeneration.cs" />
+    <Compile Include="../../Helpers/GameLaunchHelper.cs" Link="Helpers/GameLaunchHelper.cs" />
     <Compile Include="../../Helpers/UpscaleRouteHelper.cs" Link="Helpers/UpscaleRouteHelper.cs" />
     <Compile Include="../../Helpers/MeasurementHistory.cs" Link="Helpers/MeasurementHistory.cs" />
     <Compile Include="../../Models/CompatibilityListModels.cs" Link="Models/CompatibilityListModels.cs" />

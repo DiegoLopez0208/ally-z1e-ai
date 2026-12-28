@@ -97,7 +97,7 @@
                                                    HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"/>
                                         <Border Name="BadgeCloseGamepadB"
-                                                Background="#E05252"
+                                                Background="#E0524A"
                                                 CornerRadius="10"
                                                 Width="20" Height="20"
                                                 HorizontalAlignment="Center"

@@ -614,6 +614,7 @@ namespace OptiscalerClient.Views
             else _lstGamesGrid?.Classes.Remove("EditMode");
 
             ApplyFilter(_txtSearch?.Text);
+            UpdateSpotlight();
             Dispatcher.UIThread.Post(() => ApplyEditModeToCards(_isEditMode), DispatcherPriority.Loaded);
         }
 
@@ -629,6 +630,7 @@ namespace OptiscalerClient.Views
             _persistenceService.SaveGames(_allGames);
 
             ApplyFilter(_txtSearch?.Text);
+            UpdateSpotlight();
             Dispatcher.UIThread.Post(() => ApplyEditModeToCards(false), DispatcherPriority.Loaded);
         }
 
@@ -651,7 +653,7 @@ namespace OptiscalerClient.Views
                     if (hideIcon != null)
                     {
                         hideIcon.Text = game.IsHidden ? "\uE5F5" : "\uE5F2";
-                        hideIcon.Foreground = game.IsHidden ? new SolidColorBrush(Color.Parse("#E05252")) : secondaryBrush;
+                        hideIcon.Foreground = game.IsHidden ? new SolidColorBrush(Color.Parse("#E0524A")) : secondaryBrush;
                     }
 
                     container.Opacity = editMode && game.IsHidden ? 0.4 : 1.0;
@@ -672,7 +674,7 @@ namespace OptiscalerClient.Views
                     if (hideIcon != null)
                     {
                         hideIcon.Text = game.IsHidden ? "\uE5F5" : "\uE5F2";
-                        hideIcon.Foreground = game.IsHidden ? new SolidColorBrush(Color.Parse("#E05252")) : secondaryBrush;
+                        hideIcon.Foreground = game.IsHidden ? new SolidColorBrush(Color.Parse("#E0524A")) : secondaryBrush;
                     }
 
                     var hideLabel = container.GetVisualDescendants()
@@ -687,8 +689,8 @@ namespace OptiscalerClient.Views
                         .OfType<Border>().FirstOrDefault(x => x.Name == "GridEditOverlayBorder");
                     if (overlayBorder != null)
                         overlayBorder.Background = game.IsHidden
-                            ? new SolidColorBrush(Color.Parse("#CC0B0E16"))
-                            : new SolidColorBrush(Color.Parse("#660B0E16"));
+                            ? new SolidColorBrush(Color.Parse("#CC071A1D"))
+                            : new SolidColorBrush(Color.Parse("#66071A1D"));
                 }
             }
         }
@@ -1082,7 +1084,7 @@ namespace OptiscalerClient.Views
 
             var ghost = new Border
             {
-                Background      = new SolidColorBrush(Color.FromArgb(0xEC, 0x16, 0x18, 0x2C)),
+                Background      = new SolidColorBrush(Color.FromArgb(0xEC, 0x0A, 0x20, 0x24)),
                 BorderBrush     = accentBrush,
                 BorderThickness = new Thickness(1.5),
                 CornerRadius    = new CornerRadius(12),

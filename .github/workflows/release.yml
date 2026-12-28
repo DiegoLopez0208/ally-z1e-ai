@@ -55,9 +55,11 @@ jobs:
         run: |
           dotnet test tests/Optiscaler-Client.Tests/Optiscaler-Client.Tests.csproj -c Release
           dotnet test tests/Optiscaler-Client.AppTests/Optiscaler-Client.AppTests.csproj -c Release
-          powershell -NoProfile -ExecutionPolicy Bypass -File tools/bench/probar.ps1
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools/bench/test-measure.ps1
           cargo test --release --locked --manifest-path escalador/Cargo.toml
+          cargo test --release --locked --manifest-path installer/Cargo.toml
           cargo build --release --locked --manifest-path escalador/Cargo.toml
+          cargo build --release --locked --manifest-path installer/Cargo.toml
 
       # Not single-file: Velopack ships small delta updates only when files stay separate.
       - name: Build installer
@@ -67,13 +69,17 @@ jobs:
         run: |
           dotnet tool install --global vpk --version "$VPK_VERSION"
           dotnet publish OptiscalerClient.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o publish
-          mkdir publish/escalador publish/medir
-          cp tools/bench/Medir.cmd tools/bench/medir.ps1 publish/medir/
-          cp escalador/target/release/z1e-escalador.exe escalador/Medir-escalador.cmd publish/escalador/
+          mkdir publish/escalador publish/measure
+          cp tools/bench/Measure.cmd tools/bench/measure.ps1 publish/measure/
+          cp escalador/target/release/z1e-escalador.exe escalador/Measure-scaler.cmd publish/escalador/
           # The first release has nothing to build a delta against.
           vpk download github --repoUrl "https://github.com/$GITHUB_REPOSITORY" --token "$GH_TOKEN" -o velopack || echo "No previous release."
           vpk pack --packId AllyZ1EAI --packVersion "$VERSION" --packDir publish --mainExe OptiscalerClient.exe \
             --packTitle "Ally Z1E AI" --packAuthors "Diego Lopez" --icon assets/icon.ico --releaseNotes notes.md -o velopack
+          bash installer/pack.sh installer/target/release/ally-z1e-ai-installer.exe velopack/AllyZ1EAI-win-Setup.exe AllyZ1EAI-Installer.exe
+          # The packed installer must really install before it is published.
+          ./AllyZ1EAI-Installer.exe --silent
+          test -f "$(cygpath -u "$LOCALAPPDATA")/AllyZ1EAI/current/OptiscalerClient.exe"
 
       - name: Publish release
         if: steps.gate.outputs.go == 'true'
@@ -82,5 +88,7 @@ jobs:
         run: |
           vpk upload github --repoUrl "https://github.com/$GITHUB_REPOSITORY" --token "$GH_TOKEN" -o velopack \
             --tag "v$VERSION" --releaseName "v$VERSION" --targetCommitish "$GITHUB_SHA" --publish
-          powershell -NoProfile -Command "Compress-Archive -Path tools/bench/* -DestinationPath medir-fps.zip"
-          gh release upload "v$VERSION" medir-fps.zip
+          powershell -NoProfile -Command "Compress-Archive -Path tools/bench/Measure.cmd,tools/bench/measure.ps1 -DestinationPath measure-fps.zip"
+          gh release upload "v$VERSION" AllyZ1EAI-Installer.exe measure-fps.zip
+          # One installer to choose from: ours already contains this one.
+          gh release delete-asset "v$VERSION" AllyZ1EAI-win-Setup.exe --yes

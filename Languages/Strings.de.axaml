@@ -1102,6 +1102,12 @@ Diese Version steht nicht zum Herunterladen zur Verfügung. Überprüfen Sie Ihr
     <x:String x:Key="TxtRouteUniversal">Kein Upscaler zum Ersetzen. Nutze den universellen Skalierer: Er verändert das Spiel nicht.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Anti-Cheat erkannt. Nutze die Spieloptionen oder den universellen Skalierer. Keine DLLs hinzufügen.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Universellen Skalierer öffnen</x:String>
+    <x:String x:Key="TxtHandheldMode">Handheld-Modus</x:String>
+    <x:String x:Key="TxtDesktopMode">Desktop-Modus</x:String>
+    <x:String x:Key="TxtOptimize">Optimieren</x:String>
+    <x:String x:Key="TxtPlay">Spielen</x:String>
+    <x:String x:Key="TxtPlayStarting">{0} wird gestartet…</x:String>
+    <x:String x:Key="TxtPlayFailed">{0} konnte nicht gestartet werden.</x:String>
     <x:String x:Key="TxtHistTitle">Leistungsverlauf</x:String>
     <x:String x:Key="TxtHistDesc">Median der Durchläufe pro Spiel und Technologie</x:String>
     <x:String x:Key="TxtHistEmpty">Noch keine Messungen. Starte ein Spiel und nutze Neue Messung.</x:String>

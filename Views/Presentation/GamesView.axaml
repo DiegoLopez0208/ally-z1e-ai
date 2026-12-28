@@ -22,6 +22,7 @@
                      <RowDefinition Height="Auto"/>
                      <RowDefinition Height="Auto"/>
                      <RowDefinition Height="Auto"/>
+                     <RowDefinition Height="Auto"/>
                      <RowDefinition Height="*"/>
                  </Grid.RowDefinitions>
 
@@ -59,10 +60,10 @@
                                  <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                                      <PathIcon Data="{StaticResource Icon.Refresh}"
                                                Width="14" Height="14"
-                                               Foreground="White"
+                                               Foreground="{StaticResource BrOnAccent}"
                                                VerticalAlignment="Center"/>
                                      <TextBlock Text="{DynamicResource TxtBtnScan}"
-                                                Foreground="White"
+                                                Foreground="{StaticResource BrOnAccent}"
                                                 FontWeight="SemiBold"
                                                 VerticalAlignment="Center"/>
                                  </StackPanel>
@@ -271,19 +272,6 @@
                                      </Button>
                                  </StackPanel>
                              </Border>
-
-                             <Border Background="{StaticResource BrBgSurface}"
-                                     BorderBrush="{StaticResource BrBorderSubtle}"
-                                     BorderThickness="1"
-                                     CornerRadius="{StaticResource RadiusMedium}"
-                                     Padding="12,5" Margin="0,0,0,8">
-                                 <TextBlock Name="TxtGpuInfo"
-                                            Classes="Mono"
-                                            FontWeight="SemiBold"
-                                            FontSize="{StaticResource FontSizeCaption}"
-                                            Foreground="{StaticResource BrTextSecondary}"
-                                            VerticalAlignment="Center"/>
-                             </Border>
                          </WrapPanel>
                      </Grid>
                  </Border>
@@ -292,7 +280,7 @@
                  <Border Name="EditModeBanner"
                          Grid.Row="1"
                          IsVisible="False"
-                         Background="#1A7C3AED"
+                         Background="#1A1F7A8A"
                          BorderBrush="{StaticResource BrAccent}"
                          BorderThickness="0,0,0,1"
                          Padding="20,8">
@@ -340,27 +328,84 @@
                  <!-- <Border Name="LinuxNotice"
                          Grid.Row="2"
                          IsVisible="False"
-                         Background="#1A3B6B"
-                         BorderBrush="#2E5FA3"
+                         Background="#16373D"
+                         BorderBrush="#3E7580"
                          BorderThickness="0,0,0,1"
                          Padding="24,10">
                      <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                          <TextBlock Text="&#xE783;"
                                     FontFamily="{StaticResource FontIcons}"
                                     FontSize="16"
-                                    Foreground="#90B8F8"
+                                    Foreground="#8FD0F5"
                                     VerticalAlignment="Center"/>
                          <TextBlock Text="{DynamicResource TxtLinuxSteamOnlyNotice}"
-                                    Foreground="#C8DEFF"
+                                    Foreground="#DDEEF2"
                                     FontSize="13"
                                     VerticalAlignment="Center"
                                     TextWrapping="Wrap"/>
                      </StackPanel>
                  </Border> -->
 
+                 <!-- Spotlight: the selected game (see MainWindow.Spotlight.cs). Its buttons repeat actions the
+                      card already offers, so they stay out of the gamepad's focus order. -->
+                 <Border Name="PnlSpotlight"
+                         Grid.Row="3"
+                         IsVisible="False"
+                         Background="{StaticResource BrBgSurface}"
+                         Padding="24,16,32,16">
+                     <Grid ColumnDefinitions="Auto,*,Auto">
+                         <Border Width="112" Height="156" CornerRadius="{StaticResource RadiusSmall}" ClipToBounds="True" Background="{StaticResource BrBgElevated}">
+                             <Image Source="{Binding CoverImageUrl, Converter={StaticResource BitmapValueConverter}}" Stretch="UniformToFill"/>
+                         </Border>
+                         <StackPanel Grid.Column="1" Margin="24,0,24,0" VerticalAlignment="Center">
+                             <TextBlock Text="{Binding Name}"
+                                        FontFamily="{StaticResource FontDisplay}"
+                                        FontWeight="ExtraBold"
+                                        FontSize="52"
+                                        LineHeight="58"
+                                        MaxLines="1"
+                                        TextTrimming="CharacterEllipsis"
+                                        Foreground="{StaticResource BrTextPrimary}"/>
+                             <TextBlock Name="TxtSpotlightRoute"
+                                        FontSize="{StaticResource FontSizeBodyLarge}"
+                                        TextWrapping="Wrap"
+                                        MaxLines="2"
+                                        MaxWidth="620"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,0,0,12"
+                                        Foreground="{StaticResource BrTextSecondary}"/>
+                             <StackPanel Orientation="Horizontal" Spacing="10">
+                                 <Button Name="BtnSpotlightPlay" Classes="BtnPrimary" Focusable="False" Padding="30,9" Click="BtnSpotlightPlay_Click">
+                                     <StackPanel Orientation="Horizontal" Spacing="10">
+                                         <Border Name="BadgeSpotlightPlayX" IsVisible="False" Width="20" Height="20" CornerRadius="10" Background="{StaticResource BrOnAccent}">
+                                             <TextBlock Text="X" FontSize="12" FontWeight="Bold" Foreground="{StaticResource BrAccent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                         </Border>
+                                         <TextBlock Text="{DynamicResource TxtPlay}" FontWeight="Bold" VerticalAlignment="Center" Foreground="{StaticResource BrOnAccent}"/>
+                                     </StackPanel>
+                                 </Button>
+                                 <Button Name="BtnSpotlightManage" Classes="BtnSecondary" Focusable="False" Padding="22,9" Content="{DynamicResource TxtManageGame}" Click="BtnManage_Click"/>
+                                 <Button Name="BtnSpotlightScaler" Classes="BtnSecondary" Focusable="False" Padding="18,9" Content="{DynamicResource TxtRouteOpenScaler}" Click="BtnSpotlightScaler_Click"/>
+                             </StackPanel>
+                         </StackPanel>
+                         <StackPanel Name="PnlSpotlightResult" Grid.Column="2" VerticalAlignment="Center" IsVisible="False">
+                             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                                 <TextBlock Name="TxtSpotlightFps"
+                                            FontFamily="{StaticResource FontDisplay}"
+                                            FontWeight="ExtraBold"
+                                            FontSize="88"
+                                            LineHeight="78"
+                                            Foreground="{StaticResource BrAccent}"/>
+                                 <TextBlock Text="{DynamicResource TxtHistReal}" VerticalAlignment="Bottom" Margin="0,0,0,12" Foreground="{StaticResource BrTextPrimary}" FontSize="{StaticResource FontSizeBodyLarge}"/>
+                             </StackPanel>
+                             <TextBlock Name="TxtSpotlightConfig" HorizontalAlignment="Right" FontWeight="SemiBold" FontSize="{StaticResource FontSizeBody}" Foreground="{StaticResource BrTextPrimary}"/>
+                             <TextBlock Name="TxtSpotlightConditions" HorizontalAlignment="Right" FontSize="{StaticResource FontSizeBody}" Foreground="{StaticResource BrTextSecondary}"/>
+                         </StackPanel>
+                     </Grid>
+                 </Border>
+
                  <!-- Game List -->
                  <ScrollViewer Name="GameListScrollViewer"
-                               Grid.Row="3"
+                               Grid.Row="4"
                                VerticalScrollBarVisibility="Auto"
                                HorizontalScrollBarVisibility="Disabled"
                                PointerWheelChanged="GameListScrollViewer_PointerWheelChanged">
@@ -422,11 +467,11 @@
                                   <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
                                   <Setter Property="Background"  Value="{StaticResource BrBgElevated}"/>
                                   <Setter Property="RenderTransform" Value="translateY(-3px)"/>
-                                  <Setter Property="BoxShadow" Value="0 16 36 -6 #80000000, 0 0 18 1 #258B73F8"/>
+                                  <Setter Property="BoxShadow" Value="0 16 36 -6 #80000000"/>
                               </Style>
                               <Style Selector="Border.GameCard:pointerover Border.GameThumb, ListBoxItem:pointerover Border.GameCard Border.GameThumb">
                                   <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
-                                  <Setter Property="BoxShadow" Value="0 6 16 -2 #60000000, 0 0 12 0 #358B73F8"/>
+                                  <Setter Property="BoxShadow" Value="0 6 16 -2 #60000000"/>
                               </Style>
 
                               <!-- Game Card: Gamepad / Keyboard Focus (Levitation + Subtle Purple Glow) -->
@@ -436,13 +481,13 @@
                                   <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
                                   <Setter Property="Background"  Value="{StaticResource BrBgElevated}"/>
                                   <Setter Property="RenderTransform" Value="translateY(-3px)"/>
-                                  <Setter Property="BoxShadow" Value="0 16 36 -6 #80000000, 0 0 18 2 #558B73F8"/>
+                                  <Setter Property="BoxShadow" Value="0 16 36 -6 #80000000"/>
                               </Style>
                               <Style Selector="ListBoxItem:focus Border.GameCard Border.GameThumb,
                                                ListBoxItem:focus-visible Border.GameCard Border.GameThumb,
                                                ListBoxItem:focus-within Border.GameCard Border.GameThumb">
                                   <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
-                                  <Setter Property="BoxShadow" Value="0 6 16 -2 #60000000, 0 0 12 0 #358B73F8"/>
+                                  <Setter Property="BoxShadow" Value="0 6 16 -2 #60000000"/>
                               </Style>
                           </ListBox.Styles>
 
@@ -466,7 +511,7 @@
                                                      Margin="-16,-8,0,-8"
                                                      CornerRadius="2"
                                                      Background="{StaticResource BrAccent}"
-                                                     BoxShadow="0 0 12 1 #708B73F8"
+                                                     BoxShadow="0 0 12 1 #70FFB938"
                                                      IsVisible="{Binding IsOptiscalerInstalled, Converter={StaticResource BoolToVisibilityConverter}}"/>
 
                                              <Grid.ColumnDefinitions>
@@ -651,12 +696,12 @@
                                                     <PathIcon Grid.Column="0"
                                                               Data="{StaticResource Icon.Settings}"
                                                               Width="14" Height="14"
-                                                              Foreground="White"
+                                                              Foreground="{StaticResource BrOnAccent}"
                                                               VerticalAlignment="Center"
                                                               Margin="0,0,8,0"/>
                                                     <TextBlock Grid.Column="1"
                                                                Text="{DynamicResource TxtManageGame}"
-                                                               Foreground="White"
+                                                               Foreground="{StaticResource BrOnAccent}"
                                                                FontWeight="SemiBold"
                                                                VerticalAlignment="Center"/>
                                                 </Grid>
@@ -742,7 +787,7 @@
 
                  <!-- Game Grid -->
                  <ScrollViewer Name="GameGridScrollViewer"
-                               Grid.Row="3"
+                               Grid.Row="4"
                                VerticalScrollBarVisibility="Auto"
                                HorizontalScrollBarVisibility="Disabled"
                                PointerWheelChanged="GameListScrollViewer_PointerWheelChanged"
@@ -811,7 +856,7 @@
                                  <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
                                  <Setter Property="Background" Value="{StaticResource BrBgElevated}"/>
                                  <Setter Property="RenderTransform" Value="translateY(-5px)"/>
-                                 <Setter Property="BoxShadow" Value="0 20 44 -8 #90000000, 0 0 20 2 #288B73F8"/>
+                                 <Setter Property="BoxShadow" Value="0 20 44 -8 #90000000"/>
                              </Style>
 
                              <!-- Game Grid Card: Gamepad / Keyboard Focus (Levitation + Subtle Purple Glow) -->
@@ -821,7 +866,7 @@
                                  <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
                                  <Setter Property="Background" Value="{StaticResource BrBgElevated}"/>
                                  <Setter Property="RenderTransform" Value="translateY(-5px)"/>
-                                 <Setter Property="BoxShadow" Value="0 20 44 -8 #90000000, 0 0 20 2 #608B73F8"/>
+                                 <Setter Property="BoxShadow" Value="0 20 44 -8 #90000000"/>
                              </Style>
                          </ListBox.Styles>
 
@@ -865,7 +910,7 @@
 
                                                          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6"
                                                                      HorizontalAlignment="Left">
-                                                             <Border Background="#BF10131A"
+                                                             <Border Background="#BF0A2024"
                                                                      BorderBrush="{StaticResource BrBorderSubtle}"
                                                                      BorderThickness="1"
                                                                      CornerRadius="6"
@@ -876,7 +921,7 @@
                                                                             Foreground="{StaticResource BrTextPrimary}"/>
                                                              </Border>
                                                              <!-- Anti-cheat warning (Game.HasAntiCheat) -->
-                                                             <Border Background="#E62E2410"
+                                                             <Border Background="#E63A2B14"
                                                                      BorderBrush="{StaticResource BrWarning}"
                                                                      BorderThickness="1"
                                                                      CornerRadius="6"
@@ -891,19 +936,19 @@
                                                          </StackPanel>
                                                      </Grid>
 
-                                                     <Border Background="#EB161226"
+                                                     <Border Background="#EB0A2024"
                                                              BorderBrush="{StaticResource BrAccent}"
                                                              BorderThickness="1"
                                                              CornerRadius="6"
                                                              Padding="8,3"
                                                              Margin="8,0,8,8"
                                                              MaxWidth="189"
-                                                             BoxShadow="0 4 12 0 #50000000, 0 0 10 0 #358B73F8"
+                                                             BoxShadow="0 4 12 0 #50000000"
                                                              HorizontalAlignment="Left"
                                                              VerticalAlignment="Bottom"
                                                              IsVisible="{Binding IsOptiscalerInstalled, Converter={StaticResource BoolToVisibilityConverter}}">
                                                          <TextBlock Text="{Binding OptiscalerBadgeText}"
-                                                                    Foreground="#C2B5FF"
+                                                                    Foreground="#FFDC94"
                                                                     FontSize="{StaticResource FontSizeCaption}"
                                                                     FontWeight="Bold"
                                                                     VerticalAlignment="Center"
@@ -962,7 +1007,7 @@
                                                  IsVisible="False"
                                                  Opacity="0"
                                                  IsHitTestVisible="False"
-                                                 Background="#800B0E16"
+                                                 Background="#80071A1D"
                                                  CornerRadius="{StaticResource RadiusLarge}"/>
 
                                          <Button Name="BtnToggleFavoriteGrid"
@@ -971,7 +1016,7 @@
                                                  HorizontalAlignment="Right"
                                                  VerticalAlignment="Top"
                                                  Margin="0,16,16,0"
-                                                 Background="#BF10131A"
+                                                 Background="#BF0A2024"
                                                  BorderBrush="{StaticResource BrBorderSubtle}"
                                                  BorderThickness="1"
                                                  Width="26"
@@ -995,7 +1040,7 @@
                                                  HorizontalAlignment="Right"
                                                  VerticalAlignment="Top"
                                                  Margin="0,16,50,0"
-                                                 Background="#BF10131A"
+                                                 Background="#BF0A2024"
                                                  BorderBrush="{StaticResource BrBorderSubtle}"
                                                  BorderThickness="1"
                                                  Width="26"
@@ -1039,12 +1084,12 @@
                                                         <PathIcon Grid.Column="0"
                                                                    Data="{StaticResource Icon.Settings}"
                                                                    Width="14" Height="14"
-                                                                   Foreground="White"
+                                                                   Foreground="{StaticResource BrOnAccent}"
                                                                    VerticalAlignment="Center"
                                                                    Margin="0,0,6,0"/>
                                                         <TextBlock Grid.Column="1"
                                                                    Text="{DynamicResource TxtManageGame}"
-                                                                   Foreground="White"
+                                                                   Foreground="{StaticResource BrOnAccent}"
                                                                    FontWeight="SemiBold"
                                                                    VerticalAlignment="Center"/>
                                                     </Grid>
@@ -1055,7 +1100,7 @@
                                         <!-- Edit mode overlay for grid card -->
                                         <Border Name="GridEditOverlayBorder"
                                                 Classes="GridEditOverlay"
-                                                Background="#660B0E16"
+                                                Background="#66071A1D"
                                                 CornerRadius="{StaticResource RadiusLarge}"
                                                 Cursor="SizeAll"
                                                 PointerPressed="DragHandle_PointerPressed">
@@ -1109,7 +1154,7 @@
 
                  <!-- Empty state: shown when scan returns no upscaler-compatible games -->
                  <Border Name="PnlNoUpscalersFound"
-                         Grid.Row="3"
+                         Grid.Row="4"
                          IsVisible="False"
                          VerticalAlignment="Center"
                          HorizontalAlignment="Center"
@@ -1138,7 +1183,7 @@
 
                  <!-- Empty library: shown before the first scan (e.g. the initial scan prompt was closed) -->
                  <Border Name="PnlEmptyLibrary"
-                         Grid.Row="3"
+                         Grid.Row="4"
                          IsVisible="False"
                          VerticalAlignment="Center"
                          HorizontalAlignment="Center"
@@ -1176,7 +1221,7 @@
                                      Margin="0,0,16,16">
                                  <PathIcon Data="{StaticResource Icon.Plus}"
                                            Width="16" Height="16"
-                                           Foreground="White"
+                                           Foreground="{StaticResource BrOnAccent}"
                                            HorizontalAlignment="Center"
                                            VerticalAlignment="Center"/>
                              </Border>
@@ -1202,7 +1247,7 @@
 
                  <!-- Ghost canvas: floating drag visuals sit here, above all content -->
                  <Canvas Name="DragGhostCanvas"
-                         Grid.Row="0" Grid.RowSpan="4"
+                         Grid.Row="0" Grid.RowSpan="5"
                          IsHitTestVisible="False"
                          ZIndex="100"/>
 

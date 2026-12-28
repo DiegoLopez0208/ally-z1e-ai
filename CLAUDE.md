@@ -1,0 +1,57 @@
+# Ally Z1E AI
+
+Game launcher and per-game tuning for the ASUS ROG Ally with the Ryzen Z1 Extreme (Radeon 780M), on Windows. Fork of OptiScaler Client 1.1.0, GPL-3.0-or-later. Answer in the language the user writes in; text visible in the app is English by default.
+
+## Layout
+
+- `/` — the app: C#, Avalonia 11, .NET 10. Assembly `OptiscalerClient`, installed as `AllyZ1EAI`, data in `%AppData%\AllyZ1EAI`.
+  - `Views/MainWindow.*.cs` — desktop mode. `MainWindow.Spotlight.cs` holds the highlight panel, Play and the switch to handheld mode.
+  - `Views/HandheldWindow.axaml` — full screen mode. The main window stays hidden and owns the library.
+  - `Helpers/GameLaunchHelper.cs` — what to start for each store. `UpscaleRouteHelper.cs` — recommended route. `MeasurementHistory.cs` — reads the measurements.
+  - `Languages/Strings.*.axaml` — 15 languages. A new key must exist in all of them; a test checks it.
+- `escalador/` — universal scaler, Rust: Windows Graphics Capture, a small CNN in D3D11 compute and a click-through overlay. Code in Spanish, visible text in English.
+- `installer/` — installer window, Rust. `pack.sh` appends Velopack's setup to it.
+- `tools/bench/measure.ps1` — measures FPS and watts with PresentMon. `tools/languages` — Blood against Rust. `tools/icon` — draws the icon.
+
+`_games` is what the current filter shows, `_allGames` is the library. Always save `_allGames`.
+
+## Build and test
+
+```
+dotnet build OptiscalerClient.csproj
+dotnet test tests/Optiscaler-Client.Tests/Optiscaler-Client.Tests.csproj
+dotnet test tests/Optiscaler-Client.AppTests/Optiscaler-Client.AppTests.csproj
+dotnet test tests/Optiscaler-Client.UiTests/Optiscaler-Client.UiTests.csproj
+cargo test --release --manifest-path escalador/Cargo.toml
+cargo test --release --manifest-path installer/Cargo.toml
+powershell -ExecutionPolicy Bypass -File tools/bench/test-measure.ps1
+```
+
+Pushing to `main` with a new `<Version>` in the csproj publishes a release. It needs a matching block in `CHANGELOG.md` (`scripts/check-changelog.sh`). Installed apps update by themselves.
+
+## Rules
+
+- Never add DLLs to a game with anti-cheat. For Elden Ring that means playing offline without EAC, or using only its own options or the universal scaler.
+- Report only measured numbers, with resolution, quality, TDP and number of runs. Say what was not measured.
+- Do not capture the whole screen: it can contain private things. Capture the app's own window.
+- The user plays and sets the TDP in Armoury Crate; ask before closing a game or changing system settings.
+
+## What has never been tested on the console
+
+Everything below was only checked on a laptop, with synthetic data or offscreen. Go in order and write down what fails.
+
+1. Installer: opens, installs with the gamepad's A button, and **Open** works.
+2. Update: a console with 0.3.0 gets 0.4.0 after a restart and keeps its games.
+3. Handheld mode: starts by itself, fits 1920x1080 at the console's display scale, and A, X, Y, B, L1, R1 and touch respond. The gamepad must do nothing in the launcher while a game is in front.
+4. Play: Steam, Epic, Xbox and a manually added game. Closing the game returns to the launcher.
+5. Scaler: `escalador\Measure-scaler.cmd` with games closed (cost on the 780M), then over a real game in a 1280x720 window, with View + R3 and the tray menu.
+6. First measurement: Elden Ring, offline without EAC, `native`, 15 W, unplugged. Then 3 runs per technology on the same path, and the same at 25 W.
+
+Results go to `Documents\AllyZ1E-mediciones\resumen.csv`. The app shows the median per configuration.
+
+## Known limits
+
+- The scaler is for gamepad only, without HDR or frame generation, and the game must be windowed.
+- FSR 4 needs data from the game: its own upscaler, a mod or Luma.
+- ally-fg (NPU frame generation) needs an XDNA 2 NPU; the Z1 Extreme does not have one.
+- Next ideas: TDP and FPS limit per game, an optimizer driven by measurements, a gamepad overlay.

@@ -2,26 +2,27 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 <#
 .SYNOPSIS
-  Mide FPS, frametime y consumo de un juego en la ROG Ally.
+  Measures FPS, frame time and power draw of a game on the ROG Ally.
 .EXAMPLE
-  .\medir.ps1 -Proceso eldenring.exe -Config fsr4-int8 -Tdp 15 -Resolucion 1080p -Calidad media -Modo calidad
+  .\measure.ps1 -Process eldenring.exe -Config fsr4-int8 -Tdp 15 -Resolution 1080p -Quality medium -Mode quality
 .NOTES
-  Ejecutar en PowerShell como administrador. El TDP no se cambia desde aca:
-  se fija antes en Armoury Crate y -Tdp solo lo anota.
-  Para medir watts, desenchufar el cargador.
+  Run it in PowerShell as administrator. It does not change the TDP:
+  set it first in Armoury Crate, -Tdp only records it.
+  Unplug the charger to measure watts.
+  The names in resumen.csv stay in Spanish so that older measurements remain valid.
 #>
 [CmdletBinding()]
 param(
-    [string]$Proceso,
+    [Alias('Process')][string]$Proceso,
     [ValidatePattern('^[\w-]*$')][string]$Config,
     [ValidateRange(0, 35)][int]$Tdp,
-    [string]$Resolucion,
-    [string]$Calidad,
-    [string]$Modo,
-    [ValidateRange(5, 300)][int]$Segundos = 30,
-    [ValidateRange(0, 60)][int]$Espera = 10,
-    [string]$Salida,
-    [switch]$Guiado
+    [Alias('Resolution')][string]$Resolucion,
+    [Alias('Quality')][string]$Calidad,
+    [Alias('Mode')][string]$Modo,
+    [ValidateRange(5, 300)][Alias('Seconds')][int]$Segundos = 30,
+    [ValidateRange(0, 60)][Alias('Delay')][int]$Espera = 10,
+    [Alias('Output')][string]$Salida,
+    [Alias('Guided')][switch]$Guiado
 )
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
@@ -49,7 +50,7 @@ function Get-Columna($Filas, [string]$Nombre) {
 function Get-Resumen($Filas) {
     # MsBetweenDisplayChange incluye los frames generados que llegan a pantalla.
     $ms = [double[]]@(Get-Columna $Filas 'MsBetweenDisplayChange')
-    if ($ms.Count -lt 30) { throw "Solo $($ms.Count) frames mostrados. El juego estaba visible y en primer plano?" }
+    if ($ms.Count -lt 30) { throw "Only $($ms.Count) frames shown. Was the game visible and in the foreground?" }
     [Array]::Sort($ms)
     $prom = ($ms | Measure-Object -Average).Average
     $lat = @(Get-Columna $Filas 'MsUntilDisplayed')
@@ -70,13 +71,15 @@ function Get-FactorFg([string]$Config) {
 
 function Get-FpsPresentados($Filas) {
     $ms = @(Get-Columna $Filas 'MsBetweenPresents')
-    if ($ms.Count -lt 30) { throw "Solo $($ms.Count) frames del juego." }
+    if ($ms.Count -lt 30) { throw "Only $($ms.Count) frames from the game." }
     [Math]::Round(1000 / ($ms | Measure-Object -Average).Average, 1)
 }
 
+function Test-Escalador([string]$Config) { $Config -match '^(scaler|escalador)-' }
+
 function Get-Metricas($Filas, [string]$Proceso, [string]$Config) {
     # Con el escalador se ve su ventana, no la del juego: pantalla y juego se miden por separado.
-    if ($Config -like 'escalador-*') {
+    if (Test-Escalador $Config) {
         $r = Get-Resumen @($Filas | Where-Object { $_.Application -eq $Escalador })
         $real = Get-FpsPresentados @($Filas | Where-Object { $_.Application -eq $Proceso })
     } else {
@@ -118,42 +121,42 @@ function Get-Watts {
     $null
 }
 
-# Cargado con ". .\medir.ps1" solo define las funciones (lo usa probar.ps1).
+# Cargado con ". .\measure.ps1" solo define las funciones (lo usa test-measure.ps1).
 if ($MyInvocation.InvocationName -eq '.') { return }
 
 if (-not $Salida) { $Salida = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'AllyZ1E-mediciones' }
 if ($Guiado) {
     $lista = @(Get-Process | Where-Object { $_.MainWindowTitle -and $_.Id -ne $PID } | Sort-Object WorkingSet64 -Descending | Select-Object -First 9)
-    if (-not $lista.Count) { throw 'No hay ventanas abiertas. Abrir el juego primero.' }
+    if (-not $lista.Count) { throw 'No open windows. Start the game first.' }
     for ($i = 0; $i -lt $lista.Count; $i++) { Write-Host "$($i + 1)) $($lista[$i].ProcessName) - $($lista[$i].MainWindowTitle)" }
-    $n = [int](Read-Host 'Numero del juego')
-    if ($n -lt 1 -or $n -gt $lista.Count) { throw 'Numero fuera de la lista.' }
+    $n = [int](Read-Host 'Game number')
+    if ($n -lt 1 -or $n -gt $lista.Count) { throw 'Number not in the list.' }
     $Proceso = $lista[$n - 1].ProcessName + '.exe'
-    $opciones = 'nativo', 'fsr3', 'fsr4-int8', 'xess', 'xefg-2x', 'fsrfg-2x', 'escalador-rapida', 'escalador-calidad'
+    $opciones = 'native', 'fsr3', 'fsr4-int8', 'xess', 'xefg-2x', 'fsrfg-2x', 'scaler-fast', 'scaler-quality'
     for ($i = 0; $i -lt $opciones.Count; $i++) { Write-Host "$($i + 1)) $($opciones[$i])" }
-    $n = [int](Read-Host 'Que estas probando')
-    if ($n -lt 1 -or $n -gt $opciones.Count) { throw 'Numero fuera de la lista.' }
+    $n = [int](Read-Host 'What are you testing')
+    if ($n -lt 1 -or $n -gt $opciones.Count) { throw 'Number not in the list.' }
     $Config = $opciones[$n - 1]
-    if ($Config -ne 'nativo' -and $Config -notlike 'escalador-*') {
-        $Modo = Read-Host 'Modo del upscaler (calidad, equilibrado, rendimiento, nativo)'
+    if ($Config -ne 'native' -and -not (Test-Escalador $Config)) {
+        $Modo = Read-Host 'Upscaler mode (quality, balanced, performance, native)'
     }
-    $Resolucion = Read-Host 'Resolucion que ves en pantalla (ej. 1080p)'
-    $Calidad = Read-Host 'Calidad grafica del juego (ej. media)'
-    $Tdp = [int](Read-Host 'TDP puesto en Armoury Crate (W)')
+    $Resolucion = Read-Host 'Resolution on screen (e.g. 1080p)'
+    $Calidad = Read-Host 'Graphics quality in the game (e.g. medium)'
+    $Tdp = [int](Read-Host 'TDP set in Armoury Crate (W)')
 }
 if (-not $Proceso -or -not $Config -or $Tdp -lt 5) {
-    throw 'Uso: .\medir.ps1 -Proceso juego.exe -Config nativo -Tdp 15'
+    throw 'Usage: .\measure.ps1 -Process game.exe -Config native -Tdp 15'
 }
 $id = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
 if (-not $id.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    throw 'Abrir PowerShell como administrador: PresentMon lo necesita.'
+    throw 'Open PowerShell as administrator: PresentMon needs it.'
 }
 if (-not (Get-Process -Name ($Proceso -replace '\.exe$', '') -ErrorAction SilentlyContinue)) {
-    throw "No esta corriendo $Proceso"
+    throw "$Proceso is not running"
 }
-$conEscalador = $Config -like 'escalador-*'
+$conEscalador = Test-Escalador $Config
 if ($conEscalador -and -not (Get-Process -Name ($Escalador -replace '\.exe$', '') -ErrorAction SilentlyContinue)) {
-    throw 'El escalador no esta abierto. Activarlo sobre el juego antes de medir.'
+    throw 'The scaler is not open. Turn it on over the game before measuring.'
 }
 if (-not (Test-Path $PmExe)) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -161,7 +164,7 @@ if (-not (Test-Path $PmExe)) {
     Invoke-WebRequest $PmUrl -OutFile $PmExe -UseBasicParsing
 }
 if ((Get-FileHash $PmExe -Algorithm SHA256).Hash -ne $PmHash) {
-    throw "Hash inesperado en $PmExe. Borrarlo y reintentar."
+    throw "Unexpected hash in $PmExe. Delete it and try again."
 }
 
 New-Item -ItemType Directory -Force $Salida | Out-Null
@@ -169,7 +172,7 @@ $marca = Get-Date -Format 'yyyyMMdd-HHmmss'
 $csv = Join-Path $Salida "$marca-$Config-${Tdp}W.csv"
 $gpu = Get-CimInstance Win32_VideoController | Select-Object -First 1
 
-Write-Host "Volve al juego. Empieza en $Espera s y dura $Segundos s."
+Write-Host "Go back to the game. It starts in $Espera s and lasts $Segundos s."
 $argumentos = $(if ($conEscalador) { "--process_name $Escalador " }) + "--process_name `"$Proceso`" --output_file `"$csv`" --delay $Espera --timed $Segundos " +
     '--terminate_after_timed --no_console_stats --v1_metrics --session_name AllyZ1EBench --stop_existing_session'
 $pm = Start-Process $PmExe -ArgumentList $argumentos -PassThru -WindowStyle Hidden
@@ -182,9 +185,9 @@ while (-not $pm.HasExited -and (Get-Date) -lt $limite) {
     Start-Sleep -Seconds 1
     if ((Get-Date) -ge $inicio) { $w = Get-Watts; if ($null -ne $w) { $watts += $w } }
 }
-if (-not $pm.HasExited) { $pm.Kill(); throw 'PresentMon no termino a tiempo.' }
-if ($pm.ExitCode -ne 0) { throw "PresentMon fallo con codigo $($pm.ExitCode)" }
-if (-not (Test-Path $csv)) { throw 'PresentMon no capturo frames.' }
+if (-not $pm.HasExited) { $pm.Kill(); throw 'PresentMon did not finish in time.' }
+if ($pm.ExitCode -ne 0) { throw "PresentMon failed with code $($pm.ExitCode)" }
+if (-not (Test-Path $csv)) { throw 'PresentMon captured no frames.' }
 
 $r = Get-Metricas @(Import-Csv $csv) $Proceso $Config
 $wProm = $(if ($watts.Count) { [Math]::Round(($watts | Measure-Object -Average).Average, 1) } else { $null })
@@ -199,6 +202,6 @@ $fila = [pscustomobject]@{
 }
 Add-Fila (Join-Path $Salida 'resumen.csv') $fila
 $fila | Format-List
-Write-Host "Guardado en $Salida"
-if (Test-Tope60 $r) { Write-Warning 'Clavado en 60 FPS: hay un limite activo. Comparar watts, o bajar el TDP hasta que no llegue a 60.' }
-if ($null -eq $wProm) { Write-Warning 'Sin watts: la consola estaba enchufada o la bateria no informa consumo.' }
+Write-Host "Saved in $Salida"
+if (Test-Tope60 $r) { Write-Warning 'Stuck at 60 FPS: a cap is active. Compare watts, or lower the TDP until it no longer reaches 60.' }
+if ($null -eq $wProm) { Write-Warning 'No watts: the console was plugged in or the battery does not report its draw.' }

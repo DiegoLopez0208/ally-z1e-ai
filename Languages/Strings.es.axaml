@@ -1106,6 +1106,12 @@ Esta versión no está disponible para descarga. Verificá tu conexión a intern
     <x:String x:Key="TxtRouteUniversal">No hay upscaler para reemplazar. Usá el escalador universal: no toca el juego.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Anti-cheat detectado. Usá las opciones del propio juego o el escalador universal. No agregues DLL.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Abrir escalador universal</x:String>
+    <x:String x:Key="TxtHandheldMode">Modo portátil</x:String>
+    <x:String x:Key="TxtDesktopMode">Modo escritorio</x:String>
+    <x:String x:Key="TxtOptimize">Optimizar</x:String>
+    <x:String x:Key="TxtPlay">Jugar</x:String>
+    <x:String x:Key="TxtPlayStarting">Iniciando {0}…</x:String>
+    <x:String x:Key="TxtPlayFailed">No se pudo iniciar {0}.</x:String>
     <x:String x:Key="TxtHistTitle">Historial de rendimiento</x:String>
     <x:String x:Key="TxtHistDesc">Mediana de las corridas por juego y tecnología</x:String>
     <x:String x:Key="TxtHistEmpty">Todavía no hay mediciones. Abrí un juego y usá Nueva medición.</x:String>

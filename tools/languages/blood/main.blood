@@ -1,0 +1,73 @@
+namespace kern
+
+/// BGRA8 to planar RGB f32.
+fn planar(src: [u8], mut dst: [f32], n: u64) {
+    for i in 0..n {
+        dst[i] = src[i * 4 + 2].to_f32() / 255.0
+        dst[n + i] = src[i * 4 + 1].to_f32() / 255.0
+        dst[2 * n + i] = src[i * 4].to_f32() / 255.0
+    }
+}
+
+/// Sum of absolute differences between two frames.
+fn sad(a: [u8], b: [u8]) -> u64 {
+    let t: u64 = 0
+    for i in 0..a.len() {
+        let x = a[i].to_u64()
+        let y = b[i].to_u64()
+        t += if x > y { x - y } else { y - x }
+    }
+    t
+}
+
+/// One 3x3 convolution with ReLU, one channel in and one out: the inner step of the upscaler network.
+fn conv(src: [f32], mut dst: [f32], k: [f32], w: u64, h: u64) {
+    for y in 1..h - 1 {
+        let a = (y - 1) * w
+        let b = y * w
+        let c = (y + 1) * w
+        for x in 1..w - 1 {
+            let s = src[a + x - 1] * k[0] + src[a + x] * k[1] + src[a + x + 1] * k[2]
+                + src[b + x - 1] * k[3] + src[b + x] * k[4] + src[b + x + 1] * k[5]
+                + src[c + x - 1] * k[6] + src[c + x] * k[7] + src[c + x + 1] * k[8]
+            dst[b + x] = if s > 0.0 { s } else { 0.0 }
+        }
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let w: u64 = 384
+    let h: u64 = 224
+    let n: u64 = w * h
+    let a: Vec<u8> = Vec.new()
+    let b: Vec<u8> = Vec.new()
+    let d: Vec<f32> = Vec.new()
+    let e: Vec<f32> = Vec.new()
+    let k: Vec<f32> = Vec.new()
+    for i in 0..n * 4 {
+        a.push((i * 31 % 251).to_u8())
+        b.push((i * 17 % 241).to_u8())
+    }
+    for _ in 0..n * 3 { d.push(0.0) }
+    for _ in 0..n { e.push(0.0) }
+    for i in 0..9 { k.push((i + 1).to_f32() / 45.0) }
+    let bp: u64 = 1000000000
+    let bs: u64 = 1000000000
+    let bc: u64 = 1000000000
+    let s: u64 = 0
+    for _ in 0..1000 {
+        let t0 = std.perf.now_ns()
+        planar(a, mut d, n)
+        let t1 = std.perf.now_ns()
+        s = sad(a, b).black_box()
+        let t2 = std.perf.now_ns()
+        conv(d, mut e, k, w, h)
+        let t3 = std.perf.now_ns()
+        if t1 - t0 < bp { bp = t1 - t0 }
+        if t2 - t1 < bs { bs = t2 - t1 }
+        if t3 - t2 < bc { bc = t3 - t2 }
+    }
+    let q = (d[1000] * 1000000.0).to_u64()
+    let r = (e[5000] * 1000000.0).to_u64()
+    std.sys.Stdio.write_out("$bp $bs $bc $s $q $r\n")?
+}

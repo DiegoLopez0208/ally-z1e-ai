@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 
 use gpu::{dispositivo, Escalador, Modo};
 use ventana::Sesion;
-use windows::core::{w, Result, PCWSTR};
+use windows::core::{w, Result, HSTRING, PCWSTR};
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, IDXGIFactory1};
 use windows::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
@@ -37,7 +37,7 @@ fn main() -> Result<()> {
     }
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
-        Some("--medir") => medir(),
+        Some("--measure") => medir(),
         Some("--imagen") => imagen(&args[1..]),
         Some("--ventana") => residente(args.get(1).and_then(|n| n.parse::<isize>().ok()).map(|n| HWND(n as *mut _))),
         _ => residente(None),
@@ -47,7 +47,7 @@ fn main() -> Result<()> {
 /// Costo en GPU por cuadro, para decidir si conviene en este equipo.
 fn medir() -> Result<()> {
     let fabrica: IDXGIFactory1 = unsafe { CreateDXGIFactory1()? };
-    println!("1280x720 a 1920x1080, milisegundos de GPU por cuadro (a 60 FPS hay 16,7)");
+    println!("1280x720 to 1920x1080, GPU milliseconds per frame (60 FPS allows 16.7)");
     for a in (0..).map_while(|i| unsafe { fabrica.EnumAdapters(i).ok() }) {
         let d = unsafe { a.GetDesc()? };
         if d.VendorId == 0x1414 { continue; } // Adaptador por software de Microsoft
@@ -56,7 +56,7 @@ fn medir() -> Result<()> {
         for modo in Modo::TODOS {
             let e = Escalador::nuevo(&dev, &ctx, 1280, 720, modo)?;
             e.medir(1920, 1080, 60)?; // La GPU arranca con el reloj bajo
-            println!("  {:<10} {:.2} ms", format!("{modo:?}"), e.medir(1920, 1080, 300)?);
+            println!("  {:<17} {:.2} ms", modo.nombre(), e.medir(1920, 1080, 300)?);
         }
     }
     Ok(())
@@ -81,20 +81,20 @@ fn residente(inicial: Option<HWND>) -> Result<()> {
         let modulo = GetModuleHandleW(None)?;
         let clase = w!("AllyZ1E_Escalador");
         RegisterClassW(&WNDCLASSW { lpfnWndProc: Some(proc_principal), hInstance: modulo.into(), lpszClassName: clase, ..Default::default() });
-        let principal = CreateWindowExW(WINDOW_EX_STYLE(0), clase, w!("Ally Z1E Escalador"), WS_POPUP, 0, 0, 0, 0, None, None, modulo, None)?;
+        let principal = CreateWindowExW(WINDOW_EX_STYLE(0), clase, w!("Ally Z1E Scaler"), WS_POPUP, 0, 0, 0, 0, None, None, modulo, None)?;
         let mut icono = NOTIFYICONDATAW {
             cbSize: size_of::<NOTIFYICONDATAW>() as u32, hWnd: principal, uID: 1,
             uFlags: NIF_ICON | NIF_MESSAGE | NIF_TIP, uCallbackMessage: AVISO_BANDEJA,
-            hIcon: LoadIconW(None, IDI_APPLICATION)?, ..Default::default()
+            hIcon: LoadIconW(modulo, PCWSTR(1 as _))?, ..Default::default()
         };
-        copiar(&mut icono.szTip, "Ally Z1E Escalador");
+        copiar(&mut icono.szTip, "Ally Z1E Scaler");
         let _ = Shell_NotifyIconW(NIM_ADD, &icono);
         let atajo = RegisterHotKey(principal, ALTERNAR as i32, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, 'U' as u32).is_ok();
         let _ = RegisterHotKey(principal, COMPARAR as i32, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, 'C' as u32);
         avisar(&mut icono, if atajo {
-            "Con el juego en ventana a 1280x720: Vista + R3 en el mando, o Ctrl+Alt+U."
+            "With the game in a 1280x720 window: hold View + R3 on the gamepad, or press Ctrl+Alt+U."
         } else {
-            "Con el juego en ventana a 1280x720: Vista + R3 en el mando. Ctrl+Alt+U está ocupado por otro programa."
+            "With the game in a 1280x720 window: hold View + R3 on the gamepad. Another program is using Ctrl+Alt+U."
         });
 
         let mut modo = Modo::Rapida;
@@ -131,7 +131,7 @@ fn residente(inicial: Option<HWND>) -> Result<()> {
                     sesion = None;
                 } else if let Err(e) = s.cuadro() {
                     sesion = None;
-                    avisar(&mut icono, &format!("Se detuvo: {}", e.message()));
+                    avisar(&mut icono, &format!("Stopped: {}", e.message()));
                 }
             }
         }
@@ -171,14 +171,13 @@ impl Mando {
 
 unsafe fn menu(principal: HWND, actual: Modo) -> usize {
     let Ok(m) = CreatePopupMenu() else { return 0 };
-    let nombres = [w!("Bilineal (sin IA)"), w!("IA rápida"), w!("IA calidad")];
-    for (i, nombre) in nombres.into_iter().enumerate() {
-        let marca = if Modo::TODOS[i] == actual { MF_CHECKED } else { MF_UNCHECKED };
-        let _ = AppendMenuW(m, MF_STRING | marca, MODOS + i, nombre);
+    for (i, modo) in Modo::TODOS.into_iter().enumerate() {
+        let marca = if modo == actual { MF_CHECKED } else { MF_UNCHECKED };
+        let _ = AppendMenuW(m, MF_STRING | marca, MODOS + i, &HSTRING::from(modo.nombre()));
     }
     let _ = AppendMenuW(m, MF_SEPARATOR, 0, PCWSTR::null());
-    let _ = AppendMenuW(m, MF_STRING, COMPARAR, w!("Comparar mitad y mitad\tCtrl+Alt+C"));
-    let _ = AppendMenuW(m, MF_STRING, SALIR, w!("Salir"));
+    let _ = AppendMenuW(m, MF_STRING, COMPARAR, w!("Compare side by side\tCtrl+Alt+C"));
+    let _ = AppendMenuW(m, MF_STRING, SALIR, w!("Exit"));
     let mut p = POINT::default();
     let _ = GetCursorPos(&mut p);
     let _ = SetForegroundWindow(principal); // Sin esto el menú no se cierra al tocar afuera
@@ -189,7 +188,7 @@ unsafe fn menu(principal: HWND, actual: Modo) -> usize {
 
 fn avisar(icono: &mut NOTIFYICONDATAW, texto: &str) {
     icono.uFlags |= NIF_INFO;
-    copiar(&mut icono.szInfoTitle, "Ally Z1E Escalador");
+    copiar(&mut icono.szInfoTitle, "Ally Z1E Scaler");
     copiar(&mut icono.szInfo, texto);
     unsafe { let _ = Shell_NotifyIconW(NIM_MODIFY, icono); }
     icono.uFlags &= !NIF_INFO;

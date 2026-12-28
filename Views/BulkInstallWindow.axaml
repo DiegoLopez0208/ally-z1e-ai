@@ -101,7 +101,7 @@
                                            HorizontalAlignment="Center"
                                            VerticalAlignment="Center"/>
                                 <Border Name="BadgeCloseGamepadB"
-                                        Background="#E05252"
+                                        Background="#E0524A"
                                         CornerRadius="10"
                                         Width="20" Height="20"
                                         HorizontalAlignment="Center"
@@ -625,7 +625,7 @@
                                                      put in (mod + OptiScaler, or only the mod when OptiScaler is "None"). Text set in code. -->
                                                 <Border Name="PanelBulkLinuxNrWithOptiInfo"
                                                         Background="{StaticResource BrBgElevated}"
-                                                        BorderBrush="#4A90E2"
+                                                        BorderBrush="#5CB6E8"
                                                         BorderThickness="1"
                                                         CornerRadius="6"
                                                         Padding="10,6"
@@ -634,13 +634,13 @@
                                                     <Grid ColumnDefinitions="Auto,*">
                                                         <PathIcon Grid.Column="0"
                                                                   Data="{StaticResource Icon.Info}"
-                                                                  Foreground="#4A90E2"
+                                                                  Foreground="#5CB6E8"
                                                                   Width="16" Height="16"
                                                                   VerticalAlignment="Top"
                                                                   Margin="0,2,8,0"/>
                                                         <TextBlock Name="TxtBulkLinuxNrWithOptiInfo"
                                                                    Grid.Column="1"
-                                                                   Foreground="#4A90E2"
+                                                                   Foreground="#5CB6E8"
                                                                    FontSize="12"
                                                                    FontWeight="Medium"
                                                                    VerticalAlignment="Center"
@@ -839,7 +839,7 @@
 
                                             <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
                                                 <!-- OptiScaler badge (violet) -->
-                                                <Border Background="#1E1530"
+                                                <Border Background="#15343B"
                                                         BorderBrush="{StaticResource BrAccent}"
                                                         BorderThickness="1"
                                                         CornerRadius="3"

@@ -1,0 +1,185 @@
+// OptiScaler Client - A frontend for managing OptiScaler installations
+// Copyright (C) 2026 Agustín Montaña (Agustinm28)
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.Markup.Xaml;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using OptiscalerClient.Helpers;
+using OptiscalerClient.Models;
+
+namespace OptiscalerClient.Views
+{
+    /// <summary>
+    /// Full-screen launcher for the console: a shelf of covers driven by gamepad or touch. It shows and
+    /// starts games through the main window, which stays hidden and keeps owning the library.
+    /// </summary>
+    public partial class HandheldWindow : Window, IGamepadInputHost
+    {
+        private readonly MainWindow? _main;
+        private readonly ListBox _shelf;
+        private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromSeconds(20) };
+        private GamepadDialogNavigationHelper? _gamepadHelper;
+
+        GamepadHelperBase? IGamepadInputHost.GamepadHelper => _gamepadHelper;
+
+        public HandheldWindow() : this(null) { }
+
+        public HandheldWindow(MainWindow? main)
+        {
+            AvaloniaXamlLoader.Load(this);
+            _main = main;
+            _shelf = this.FindControl<ListBox>("LstShelf")!;
+            _shelf.SelectionChanged += (_, _) => ShowSelected();
+            _shelf.Tapped += Shelf_Tapped;
+            KeyDown += (_, e) => e.Handled = HandleKey(e.Key);
+            _clock.Tick += (_, _) => UpdateStatus();
+            Opened += (_, _) =>
+            {
+                _gamepadHelper ??= new GamepadDialogNavigationHelper(this, null) { CustomNavigationHandler = HandleGamepad };
+                _clock.Start();
+            };
+            Closed += (_, _) =>
+            {
+                _clock.Stop();
+                _gamepadHelper?.Dispose();
+                _gamepadHelper = null;
+            };
+            // Coming back from a game: it may have new measurements and is now the most recent one.
+            Activated += (_, _) => Reload();
+            UpdateStatus();
+            Reload();
+        }
+
+        private Game? Selected => _shelf.SelectedItem as Game;
+
+        private void Reload()
+        {
+            if (_main == null) return;
+            var selected = Selected;
+            var games = _main.HandheldLibrary();
+            _shelf.ItemsSource = games;
+            _shelf.SelectedItem = selected != null && games.Contains(selected) ? selected : games.FirstOrDefault();
+            ShowSelected();
+        }
+
+        private void ShowSelected()
+        {
+            this.FindControl<Grid>("PnlGame")!.IsVisible = Selected != null;
+            if (Selected is not { } game || _main == null) return;
+            this.FindControl<Grid>("PnlGame")!.DataContext = game;
+            var info = _main.DescribeGame(game);
+            this.FindControl<TextBlock>("TxtRoute")!.Text = info.Route;
+            this.FindControl<Button>("BtnPlay")!.IsVisible = info.CanPlay;
+            this.FindControl<StackPanel>("PnlResult")!.IsVisible = info.Best != null;
+            if (info.Best is not { } best) return;
+            this.FindControl<TextBlock>("TxtFps")!.Text = $"{best.Config.RealFps:0}";
+            this.FindControl<TextBlock>("TxtConfig")!.Text = best.Config.Describe();
+            this.FindControl<TextBlock>("TxtConditions")!.Text = best.Conditions;
+        }
+
+        private void UpdateStatus()
+        {
+            var battery = BatteryHelper.Percent();
+            this.FindControl<TextBlock>("TxtStatus")!.Text = battery is { } percent ? $"{percent}%   {DateTime.Now:t}" : $"{DateTime.Now:t}";
+        }
+
+        private void Move(int step)
+        {
+            if (_shelf.ItemCount == 0) return;
+            _shelf.SelectedIndex = Math.Clamp(_shelf.SelectedIndex + step, 0, _shelf.ItemCount - 1);
+            _shelf.ScrollIntoView(_shelf.SelectedIndex);
+        }
+
+        /// <summary>Always reports the button as handled: nothing here uses the dialog's Tab navigation.</summary>
+        internal bool HandleGamepad(GamepadButton button)
+        {
+            // The pad keeps reporting while a game is in front: never react to buttons meant for it.
+            if (!IsActive) return true;
+            switch (button)
+            {
+                case GamepadButton.DPadLeft or GamepadButton.ThumbLeftLeft: Move(-1); break;
+                case GamepadButton.DPadRight or GamepadButton.ThumbLeftRight: Move(+1); break;
+                case GamepadButton.L1: Move(-5); break;
+                case GamepadButton.R1: Move(+5); break;
+                case GamepadButton.A: Play(); break;
+                case GamepadButton.X: Optimize(); break;
+                case GamepadButton.Y: OpenHistory(); break;
+                case GamepadButton.B or GamepadButton.Back: Close(); break;
+            }
+            return true;
+        }
+
+        private bool HandleKey(Key key)
+        {
+            switch (key)
+            {
+                case Key.Left: Move(-1); return true;
+                case Key.Right: Move(+1); return true;
+                case Key.Enter: Play(); return true;
+                case Key.Escape: Close(); return true;
+                default: return false;
+            }
+        }
+
+        // First tap selects, a second tap on the same cover plays it.
+        private Game? _lastTapped;
+
+        private void Shelf_Tapped(object? sender, TappedEventArgs e)
+        {
+            if ((e.Source as Avalonia.Visual)?.FindAncestorOfType<ListBoxItem>(includeSelf: true)?.DataContext is not Game game) return;
+            if (_lastTapped == game) Play();
+            _lastTapped = game;
+        }
+
+        private DateTime _playAgainAt;
+
+        private void Play()
+        {
+            // The window stays put: the game opens over it and closing the game brings it back.
+            // Loading takes a while, so extra presses must not start the game again.
+            if (Selected is not { } game || _main == null || DateTime.UtcNow < _playAgainAt) return;
+            var started = _main.TryPlay(game);
+            if (started) _playAgainAt = DateTime.UtcNow.AddSeconds(10);
+            this.FindControl<TextBlock>("TxtRoute")!.Text = started
+                ? string.Format(_main.GetResourceString("TxtPlayStarting", "Starting {0}…"), game.Name)
+                : string.Format(_main.GetResourceString("TxtPlayFailed", "Could not start {0}."), game.Name);
+        }
+
+        private async void Optimize()
+        {
+            if (Selected is not { } game || _main == null) return;
+            await _main.ManageGameAsync(this, game);
+            Reload();
+        }
+
+        private async void OpenHistory()
+        {
+            try { await new MeasurementHistoryWindow(this).ShowDialog(this); }
+            catch (Exception ex) { DebugWindow.Log($"[Handheld] {ex.Message}"); }
+        }
+
+        private void BtnPlay_Click(object? sender, RoutedEventArgs e) => Play();
+        private void BtnOptimize_Click(object? sender, RoutedEventArgs e) => Optimize();
+        private void BtnHistory_Click(object? sender, RoutedEventArgs e) => OpenHistory();
+        private void BtnDesktop_Click(object? sender, RoutedEventArgs e) => Close();
+    }
+}

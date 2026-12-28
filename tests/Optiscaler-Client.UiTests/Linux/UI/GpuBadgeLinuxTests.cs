@@ -15,8 +15,6 @@ namespace OptiscalerClient.Tests.Linux.UI;
 /// because <c>AvaloniaFactAttribute</c> is sealed and cannot be subclassed.
 ///
 /// Linux-specific scenarios tested here:
-///   - The badge shows the 🔴 icon for AMD (common on Linux gaming rigs).
-///   - The badge shows the 🔵 icon for Intel iGPUs (common on Linux laptops).
 /// </summary>
 public class GpuBadgeLinuxTests
 {
@@ -25,10 +23,10 @@ public class GpuBadgeLinuxTests
     ///
     /// Given: Linux context + fake AMD GPU (common on Linux gaming rigs).
     /// When:  MainWindow loads.
-    /// Then:  Badge shows the 🔴 icon and the GPU name.
+    /// Then:  Badge shows the GPU name.
     /// </summary>
     [AvaloniaFact]
-    public async Task GpuBadge_OnLinux_WithAmdGpu_ShowsRedIconAndName()
+    public async Task GpuBadge_OnLinux_WithAmdGpu_ShowsName()
     {
         if (!OperatingSystem.IsLinux()) return; // skip on Windows/macOS
 
@@ -48,8 +46,8 @@ public class GpuBadgeLinuxTests
 
         // Assert
         badge.Should().NotBeNull();
-        badge!.Text.Should().StartWith("🔴",
-            because: "AMD GPUs use the red circle icon on the badge on Linux too");
+        badge!.Text.Should().StartWith(gpuName,
+            because: "the title bar shows the plain GPU name");
         badge.Text.Should().Contain(gpuName);
     }
 
@@ -72,10 +70,10 @@ public class GpuBadgeLinuxTests
     ///
     /// Given: Linux context + fake Intel iGPU (typical on laptops).
     /// When:  MainWindow loads.
-    /// Then:  Badge shows the 🔵 icon and the GPU name.
+    /// Then:  Badge shows the GPU name.
     /// </summary>
     [AvaloniaFact]
-    public async Task GpuBadge_OnLinux_WithIntelGpu_ShowsBlueIconAndName()
+    public async Task GpuBadge_OnLinux_WithIntelGpu_ShowsName()
     {
         if (!OperatingSystem.IsLinux()) return; // skip on Windows/macOS
 
@@ -95,8 +93,8 @@ public class GpuBadgeLinuxTests
 
         // Assert
         badge.Should().NotBeNull();
-        badge!.Text.Should().StartWith("🔵",
-            because: "Intel GPUs use the blue circle icon on the badge");
+        badge!.Text.Should().StartWith(gpuName,
+            because: "the title bar shows the plain GPU name");
         badge.Text.Should().Contain(gpuName);
     }
 }

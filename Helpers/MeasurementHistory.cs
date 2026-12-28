@@ -24,7 +24,10 @@ using System.Text;
 namespace OptiscalerClient.Helpers
 {
     /// <summary>One configuration measured in one game: the median of its runs.</summary>
-    public sealed record MeasuredConfig(string Name, double Fps, double RealFps, double Low, double? Watts, int Runs);
+    public sealed record MeasuredConfig(string Name, double Fps, double RealFps, double Low, double? Watts, int Runs)
+    {
+        public string Describe() => Watts is { } watts ? $"{Name}, {watts:0.0} W" : Name;
+    }
 
     /// <summary>Runs that can be compared with each other: same game, resolution, quality and TDP.</summary>
     public sealed record MeasuredGame(string Game, string Conditions, IReadOnlyList<MeasuredConfig> Configs)
@@ -48,7 +51,7 @@ namespace OptiscalerClient.Helpers
         }
     }
 
-    /// <summary>Reads the resumen.csv written by tools/bench/medir.ps1.</summary>
+    /// <summary>Reads the resumen.csv written by tools/bench/measure.ps1.</summary>
     public static class MeasurementHistory
     {
         public static string DefaultFolder =>

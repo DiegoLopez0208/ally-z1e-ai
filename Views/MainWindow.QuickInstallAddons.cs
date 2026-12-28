@@ -264,7 +264,7 @@ namespace OptiscalerClient.Views
             // Refresh UI
             RefreshGameLists();
 
-            _persistenceService.SaveGames(_games);
+            _persistenceService.SaveGames(_allGames);
 
             // Final toast: report what was installed
             var parts = new System.Collections.Generic.List<string> { $"OptiScaler {versionToInstall}" };
@@ -307,7 +307,8 @@ namespace OptiscalerClient.Views
                     if (result)
                     {
                         _games.Remove(game);
-                        _persistenceService.SaveGames(_games);
+                        _allGames.Remove(game);
+                        _persistenceService.SaveGames(_allGames);
                     }
                 }
             }
@@ -347,26 +348,12 @@ namespace OptiscalerClient.Views
                 {
                     if (gpu != null)
                     {
-                        string icon = "⚪";
-                        IBrush color = Brushes.Gray;
-
-                        switch (gpu.Vendor)
-                        {
-                            case GpuVendor.NVIDIA:
-                                icon = "🟢"; color = new SolidColorBrush(Color.FromRgb(118, 185, 0)); break;
-                            case GpuVendor.AMD:
-                                icon = "🔴"; color = new SolidColorBrush(Color.FromRgb(237, 28, 36)); break;
-                            case GpuVendor.Intel:
-                                icon = "🔵"; color = new SolidColorBrush(Color.FromRgb(0, 113, 197)); break;
-                        }
-
                         const int maxGpuNameLength = 40;
                         var displayName = gpu.Name.Length > maxGpuNameLength
                             ? gpu.Name.Substring(0, maxGpuNameLength).TrimEnd() + "…"
                             : gpu.Name;
 
-                        _txtGpuInfo!.Text = $"{icon} {displayName}";
-                        _txtGpuInfo.Foreground = color;
+                        _txtGpuInfo!.Text = displayName;
                         ToolTip.SetTip(_txtGpuInfo, $"{gpu.Name}\nVendor: {gpu.Vendor}\nVRAM: {gpu.VideoMemoryGB}\nDriver: {gpu.DriverVersion}");
                     }
                     else

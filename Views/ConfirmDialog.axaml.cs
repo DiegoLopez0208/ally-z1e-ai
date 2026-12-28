@@ -24,8 +24,8 @@ namespace OptiscalerClient.Views
         private string? _linkUrl;
         private string? _copyableText;
 
-        // Matches App.axaml's BrAccent (AccentPrimaryColor #8B73F8) when the resource is unavailable.
-        private static readonly IBrush AccentFallbackBrush = new SolidColorBrush(Color.Parse("#8B73F8"));
+        // Matches App.axaml's BrAccent (AccentPrimaryColor #FFB938) when the resource is unavailable.
+        private static readonly IBrush AccentFallbackBrush = new SolidColorBrush(Color.Parse("#FFB938"));
 
         public ConfirmDialog()
         {

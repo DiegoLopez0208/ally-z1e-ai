@@ -75,11 +75,11 @@
             <Setter Property="Padding" Value="0"/>
         </Style>
         <Style Selector="Button.SidebarToggleBtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#2A8B73F8"/>
+            <Setter Property="Background" Value="#2AFFB938"/>
             <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
         </Style>
         <Style Selector="Button.SidebarToggleBtn:pressed /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#3D8B73F8"/>
+            <Setter Property="Background" Value="#3DFFB938"/>
         </Style>
 
         <!-- These two open an external browser via Process.Start, which hands OS focus to that
@@ -107,13 +107,13 @@
         <Border Name="BdManageFrame"
                 CornerRadius="12"
                 Background="{StaticResource BrBgBase}"
-                BoxShadow="0 24 64 -8 #CC000000, 0 0 24 0 #158B73F8"
+                BoxShadow="0 24 64 -8 #CC000000"
                 BorderBrush="{StaticResource BrBorderSubtle}"
                 BorderThickness="1">
             <Panel>
                 <!-- Ambient Glow Layer -->
                 <Border CornerRadius="12"
-                        Background="{StaticResource BrAmbientGlow}"
+                        Background="Transparent"
                         IsHitTestVisible="False"/>
 
                 <!-- Cover ambience: a few-pixel copy of the cover stretched back up (free blur),
@@ -317,7 +317,7 @@
                                                   HorizontalAlignment="Center"
                                                   VerticalAlignment="Center"/>
                                         <Border Name="BadgeCloseGamepadB"
-                                                Background="#E05252"
+                                                Background="#E0524A"
                                                 CornerRadius="10"
                                                 Width="20" Height="20"
                                                 HorizontalAlignment="Center"
@@ -483,20 +483,20 @@
                                                     <Setter Property="BorderBrush" Value="{StaticResource BrBorderSubtle}"/>
                                                 </Style>
                                                 <Style Selector="Border.ViaOptiscaler">
-                                                    <Setter Property="Background" Value="#1E1530"/>
+                                                    <Setter Property="Background" Value="#15343B"/>
                                                     <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
                                                 </Style>
                                                 <!-- Distinct from both native (default) and ViaOptiscaler (purple) —
                                                      a DLL swapped directly into the game folder, without OptiScaler. -->
                                                 <Style Selector="Border.Swapped">
-                                                    <Setter Property="Background" Value="#2E2410"/>
+                                                    <Setter Property="Background" Value="#3A2B14"/>
                                                     <Setter Property="BorderBrush" Value="{StaticResource BrWarning}"/>
                                                 </Style>
                                                 <!-- Distinct from native, ViaOptiscaler and Swapped — a standalone mod
                                                      the client added (DLSS FG for RTX 20/30). -->
                                                 <Style Selector="Border.AddedMod">
-                                                    <Setter Property="Background" Value="#10213A"/>
-                                                    <Setter Property="BorderBrush" Value="#4A90E2"/>
+                                                    <Setter Property="Background" Value="#12363F"/>
+                                                    <Setter Property="BorderBrush" Value="#5CB6E8"/>
                                                 </Style>
                                             </Border.Styles>
                                             <TextBlock Text="{Binding Text}" Foreground="{StaticResource BrTextPrimary}" FontSize="{StaticResource FontSizeCaption}" FontWeight="SemiBold"/>
@@ -530,7 +530,7 @@
                             </Border>
                             <!-- Anti-cheat detection (AntiCheatHelper) - same warning look as PanelModdedWarning -->
                             <Border Name="EasyAntiCheat"
-                                    Background="#2E2410"
+                                    Background="#3A2B14"
                                     BorderBrush="{StaticResource BrWarning}"
                                     BorderThickness="1"
                                     CornerRadius="6"
@@ -633,7 +633,7 @@
                                  does a swap-only install, so point it out while a real version is picked. -->
                             <Border Name="PanelFsr4SwapOnlyHint"
                                     Background="{StaticResource BrBgElevated}"
-                                    BorderBrush="#4A90E2"
+                                    BorderBrush="#5CB6E8"
                                     BorderThickness="1"
                                     CornerRadius="6"
                                     Padding="10,6"
@@ -642,13 +642,13 @@
                                 <Grid ColumnDefinitions="Auto,*">
                                     <PathIcon Grid.Column="0"
                                               Data="{StaticResource Icon.Info}"
-                                              Foreground="#4A90E2"
+                                              Foreground="#5CB6E8"
                                               Width="16" Height="16"
                                               VerticalAlignment="Top"
                                               Margin="0,2,8,0"/>
                                     <TextBlock Grid.Column="1"
                                                Text="{DynamicResource TxtFsr4SwapOnlyHint}"
-                                               Foreground="#4A90E2"
+                                               Foreground="#5CB6E8"
                                                FontSize="12"
                                                FontWeight="Medium"
                                                VerticalAlignment="Center"
@@ -660,7 +660,7 @@
                                  AMD-NR-bridge is third-party and forces the FSR upscaler / limits FG, which
                                  the user should know before installing. -->
                             <Border Name="PanelModdedWarning"
-                                    Background="#2E2410"
+                                    Background="#3A2B14"
                                     BorderBrush="{StaticResource BrWarning}"
                                     BorderThickness="1"
                                     CornerRadius="6"
@@ -695,7 +695,7 @@
                                  nothing (no End menu) — same style as PanelFsr4SwapOnlyHint. -->
                             <Border Name="PanelDanielOnlyDx12Info"
                                     Background="{StaticResource BrBgElevated}"
-                                    BorderBrush="#4A90E2"
+                                    BorderBrush="#5CB6E8"
                                     BorderThickness="1"
                                     CornerRadius="6"
                                     Padding="10,6"
@@ -704,13 +704,13 @@
                                 <Grid ColumnDefinitions="Auto,*">
                                     <PathIcon Grid.Column="0"
                                               Data="{StaticResource Icon.Info}"
-                                              Foreground="#4A90E2"
+                                              Foreground="#5CB6E8"
                                               Width="16" Height="16"
                                               VerticalAlignment="Top"
                                               Margin="0,2,8,0"/>
                                     <TextBlock Grid.Column="1"
                                                Text="{DynamicResource TxtSetupNrDanielOnlyDx12Info}"
-                                               Foreground="#4A90E2"
+                                               Foreground="#5CB6E8"
                                                FontSize="12"
                                                FontWeight="Medium"
                                                VerticalAlignment="Center"
@@ -722,7 +722,7 @@
                                  there — points at 3zwr1's project instead (see AmdNrBridgeService.IsModeOffered). -->
                             <Border Name="PanelDanielWithOptiInfo"
                                     Background="{StaticResource BrBgElevated}"
-                                    BorderBrush="#9B7BEA"
+                                    BorderBrush="#8FD0F5"
                                     BorderThickness="1"
                                     CornerRadius="6"
                                     Padding="10,6"
@@ -731,13 +731,13 @@
                                 <Grid ColumnDefinitions="Auto,*">
                                     <PathIcon Grid.Column="0"
                                               Data="{StaticResource Icon.Info}"
-                                              Foreground="#9B7BEA"
+                                              Foreground="#8FD0F5"
                                               Width="16" Height="16"
                                               VerticalAlignment="Top"
                                               Margin="0,2,8,0"/>
                                     <!-- Link icon inline, right after the text (wraps with it). -->
                                     <TextBlock Grid.Column="1"
-                                               Foreground="#9B7BEA"
+                                               Foreground="#8FD0F5"
                                                FontSize="12"
                                                FontWeight="Medium"
                                                VerticalAlignment="Center"
@@ -745,7 +745,7 @@
                                         <Run Text="{DynamicResource TxtSetupNrWithOptiProjectInfo}"/>
                                         <InlineUIContainer BaselineAlignment="Center">
                                             <PathIcon Data="{StaticResource Icon.ExternalLink}"
-                                                      Foreground="#9B7BEA"
+                                                      Foreground="#8FD0F5"
                                                       Background="Transparent"
                                                       Width="13" Height="13"
                                                       Margin="4,0,0,0"
@@ -762,7 +762,7 @@
                                  (see ManageGameWindow.UpdateDanielGuiInstallerInfo). -->
                             <Border Name="PanelDanielGuiInstallerInfo"
                                     Background="{StaticResource BrBgElevated}"
-                                    BorderBrush="#4A90E2"
+                                    BorderBrush="#5CB6E8"
                                     BorderThickness="1"
                                     CornerRadius="6"
                                     Padding="10,6"
@@ -771,12 +771,12 @@
                                 <Grid ColumnDefinitions="Auto,*">
                                     <PathIcon Grid.Column="0"
                                               Data="{StaticResource Icon.Info}"
-                                              Foreground="#4A90E2"
+                                              Foreground="#5CB6E8"
                                               Width="16" Height="16"
                                               VerticalAlignment="Top"
                                               Margin="0,2,8,0"/>
                                     <TextBlock Name="TxtDanielGuiInstallerInfo" Grid.Column="1"
-                                               Foreground="#4A90E2"
+                                               Foreground="#5CB6E8"
                                                FontSize="12"
                                                FontWeight="Medium"
                                                VerticalAlignment="Center"
@@ -788,7 +788,7 @@
                                  put in (mod + OptiScaler, or only the mod when OptiScaler is "None"). Text set in code. -->
                             <Border Name="PanelLinuxNrWithOptiInfo"
                                     Background="{StaticResource BrBgElevated}"
-                                    BorderBrush="#4A90E2"
+                                    BorderBrush="#5CB6E8"
                                     BorderThickness="1"
                                     CornerRadius="6"
                                     Padding="10,6"
@@ -797,13 +797,13 @@
                                 <Grid ColumnDefinitions="Auto,*">
                                     <PathIcon Grid.Column="0"
                                               Data="{StaticResource Icon.Info}"
-                                              Foreground="#4A90E2"
+                                              Foreground="#5CB6E8"
                                               Width="16" Height="16"
                                               VerticalAlignment="Top"
                                               Margin="0,2,8,0"/>
                                     <TextBlock Name="TxtLinuxNrWithOptiInfo"
                                                Grid.Column="1"
-                                               Foreground="#4A90E2"
+                                               Foreground="#5CB6E8"
                                                FontSize="12"
                                                FontWeight="Medium"
                                                VerticalAlignment="Center"
@@ -819,7 +819,7 @@
                                  runtime so its GPU check can pass under Wine/Proton. See code-behind's
                                  CmbSetupNr_SelectionChanged and ExecuteLinuxWrapperInstallAsync. -->
                             <Border Name="PanelDlssNrLinuxWrapperWarning"
-                                    Background="#2E2410"
+                                    Background="#3A2B14"
                                     BorderBrush="{StaticResource BrWarning}"
                                     BorderThickness="1"
                                     CornerRadius="6"
@@ -849,7 +849,7 @@
                                  install/swap buttons for this same combination). -->
                             <Border Name="PnlNothingToInstallInfo"
                                     Background="{StaticResource BrBgElevated}"
-                                    BorderBrush="#4A90E2"
+                                    BorderBrush="#5CB6E8"
                                     BorderThickness="1"
                                     CornerRadius="6"
                                     Padding="10,6"
@@ -858,13 +858,13 @@
                                 <Grid ColumnDefinitions="Auto,*">
                                     <PathIcon Grid.Column="0"
                                               Data="{StaticResource Icon.Info}"
-                                              Foreground="#4A90E2"
+                                              Foreground="#5CB6E8"
                                               Width="16" Height="16"
                                               VerticalAlignment="Center"
                                               Margin="0,0,8,0"/>
                                     <TextBlock Grid.Column="1"
                                                Text="{DynamicResource TxtNothingToInstallInfo}"
-                                               Foreground="#4A90E2"
+                                               Foreground="#5CB6E8"
                                                FontSize="12"
                                                FontWeight="Medium"
                                                VerticalAlignment="Center"
@@ -1510,7 +1510,7 @@
 
                                             <!-- Why DLSS FG can't go into this game (the selector is locked then) -->
                                             <Border Name="PanelDlssgSm86Blocked"
-                                                    Background="#2E2410"
+                                                    Background="#3A2B14"
                                                     BorderBrush="{StaticResource BrWarning}"
                                                     BorderThickness="1"
                                                     CornerRadius="6"
@@ -1536,7 +1536,7 @@
                                             <!-- A newer pinned version is available; the install buttons apply it -->
                                             <Border Name="PanelDlssgSm86Update"
                                                     Background="{StaticResource BrBgElevated}"
-                                                    BorderBrush="#4A90E2"
+                                                    BorderBrush="#5CB6E8"
                                                     BorderThickness="1"
                                                     CornerRadius="6"
                                                     Padding="10,6"
@@ -1544,13 +1544,13 @@
                                                 <Grid ColumnDefinitions="Auto,*">
                                                     <PathIcon Grid.Column="0"
                                                               Data="{StaticResource Icon.Info}"
-                                                              Foreground="#4A90E2"
+                                                              Foreground="#5CB6E8"
                                                               Width="16" Height="16"
                                                               VerticalAlignment="Top"
                                                               Margin="0,2,8,0"/>
                                                     <TextBlock Name="TxtDlssgSm86UpdateText"
                                                                Grid.Column="1"
-                                                               Foreground="#4A90E2"
+                                                               Foreground="#5CB6E8"
                                                                FontSize="12"
                                                                FontWeight="Medium"
                                                                TextWrapping="Wrap"
@@ -1559,7 +1559,7 @@
                                             </Border>
 
                                             <Border Name="PanelDlssgSm86Hags"
-                                                    Background="#2E2410"
+                                                    Background="#3A2B14"
                                                     BorderBrush="{StaticResource BrWarning}"
                                                     BorderThickness="1"
                                                     CornerRadius="6"

@@ -134,6 +134,7 @@ namespace OptiscalerClient.Views
             {
                 if (_windowLifetimeCts.IsCancellationRequested) return;
                 _ = HideToastAfterAsync(1200);
+                UpdateSpotlight();
             });
         }
 

@@ -107,7 +107,7 @@ namespace OptiscalerClient.Views
             }
         }
 
-        private string GetResourceString(string key, string fallback)
+        internal string GetResourceString(string key, string fallback)
         {
             return Application.Current?.TryFindResource(key, out var res) == true && res is string str ? str : fallback;
         }

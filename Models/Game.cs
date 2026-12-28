@@ -194,4 +194,5 @@ public class Game
     public bool IsHidden { get; set; } = false;
     public bool IsFavorite { get; set; } = false;
     public int DisplayOrder { get; set; } = 0;
+    public DateTime? LastPlayed { get; set; }
 }

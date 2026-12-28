@@ -20,6 +20,15 @@ pub enum Modo {
 impl Modo {
     pub const TODOS: [Modo; 3] = [Modo::Bilineal, Modo::Rapida, Modo::Calidad];
 
+    /// Name shown to the user.
+    pub fn nombre(self) -> &'static str {
+        match self {
+            Modo::Bilineal => "Bilinear (no AI)",
+            Modo::Rapida => "Fast AI",
+            Modo::Calidad => "Quality AI",
+        }
+    }
+
     pub fn pesos(self) -> Option<&'static [u8]> {
         match self {
             Modo::Bilineal => None,
@@ -212,7 +221,7 @@ impl Escalador {
             }
         }
         if tiempos.is_empty() {
-            return Err(windows::core::Error::new(E_FAIL, "la GPU no devolvió tiempos válidos"));
+            return Err(windows::core::Error::new(E_FAIL, "the GPU returned no valid timings"));
         }
         tiempos.sort_by(f64::total_cmp);
         Ok(tiempos[tiempos.len() / 2])

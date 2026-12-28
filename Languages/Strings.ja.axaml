@@ -1098,6 +1098,12 @@
     <x:String x:Key="TxtRouteUniversal">置き換えるアップスケーラーがありません。ゲームを変更しないユニバーサルスケーラーを使用してください。</x:String>
     <x:String x:Key="TxtRouteAntiCheat">アンチチートを検出しました。ゲーム内の設定またはユニバーサルスケーラーを使用し、DLL は追加しないでください。</x:String>
     <x:String x:Key="TxtRouteOpenScaler">ユニバーサルスケーラーを開く</x:String>
+    <x:String x:Key="TxtHandheldMode">ハンドヘルドモード</x:String>
+    <x:String x:Key="TxtDesktopMode">デスクトップモード</x:String>
+    <x:String x:Key="TxtOptimize">最適化</x:String>
+    <x:String x:Key="TxtPlay">プレイ</x:String>
+    <x:String x:Key="TxtPlayStarting">{0} を起動しています…</x:String>
+    <x:String x:Key="TxtPlayFailed">{0} を起動できませんでした。</x:String>
     <x:String x:Key="TxtHistTitle">パフォーマンス履歴</x:String>
     <x:String x:Key="TxtHistDesc">ゲームと技術ごとの測定の中央値</x:String>
     <x:String x:Key="TxtHistEmpty">まだ測定がありません。ゲームを起動して「新しい測定」を使用してください。</x:String>

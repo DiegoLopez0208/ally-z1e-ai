@@ -163,6 +163,12 @@ public partial class GamepadNavigationHelper : GamepadHelperBase, IDisposable
                 return;
             }
 
+            if (e.Button == GamepadButton.Back)
+            {
+                (_window as MainWindow)?.OpenHandheld();
+                return;
+            }
+
             // Keep navigation mode synchronized with the actual focused zone.
             // This prevents "sidebar behaves like content" desyncs.
             var focused = TopLevel.GetTopLevel(_window)?.FocusManager?.GetFocusedElement();

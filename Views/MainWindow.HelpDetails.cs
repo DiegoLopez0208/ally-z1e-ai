@@ -334,7 +334,7 @@ namespace OptiscalerClient.Views
             {
                 var badge = new Border
                 {
-                    Background = new SolidColorBrush(Color.Parse("#2A1F4A")),
+                    Background = new SolidColorBrush(Color.Parse("#1D4650")),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(6),
                     Padding = new Thickness(8, 4),

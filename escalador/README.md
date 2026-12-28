@@ -1,39 +1,54 @@
-# Escalador universal
+# Universal scaler
 
-Agranda la ventana de un juego a pantalla completa con una red neuronal chica. Sirve para juegos sin FSR, DLSS ni XeSS. Captura la ventana desde afuera: no inyecta DLL ni modifica archivos.
+Enlarges a game window to full screen with a small neural network. It is meant for games without FSR, DLSS or XeSS. It captures the window from the outside: it injects no DLL and changes no files.
 
-## Usar
+## Use
 
-1. Poner el juego en **modo ventana a 1280x720**. En pantalla completa no funciona.
-2. Abrir `z1e-escalador.exe`. Queda en la bandeja del sistema.
-3. Con el juego adelante, mantener **Vista + R3** medio segundo, o `Ctrl+Alt+U`. Lo mismo para apagarlo.
+1. Set the game to **windowed mode at 1280x720**. It does not work in full screen.
+2. Open `z1e-escalador.exe`. It stays in the system tray.
+3. With the game in front, hold **View + R3** for half a second, or press `Ctrl+Alt+U`. Do the same to turn it off.
 
-Desde el icono de la bandeja se elige el modo. `Ctrl+Alt+C` compara: izquierda sin IA, derecha con IA.
+The tray icon lets you choose the mode. `Ctrl+Alt+C` compares: left without AI, right with AI.
 
-## Límites
+## Limits
 
-- **Pensado para jugar con mando.** El mouse y la pantalla táctil siguen apuntando a la ventana chica.
-- Escala la imagen terminada, también la interfaz. FSR 4 dentro del juego se ve mejor cuando está disponible.
-- Suma algo de latencia. No genera cuadros.
-- Sin HDR.
-- No toca el juego, pero ningún anti-cheat garantiza que acepte programas superpuestos.
+- **Meant for playing with a gamepad.** The mouse and the touch screen still point at the small window.
+- It scales the finished image, interface included. FSR 4 inside the game has motion data that this scaler does not, so prefer it when available.
+- It adds some latency. It does not generate frames.
+- No HDR.
+- It does not touch the game, but no anti-cheat promises to accept overlay programs.
 
-## Costo y calidad
+## Cost
 
-Milisegundos de GPU por cuadro, de 1280x720 a 1920x1080 (`Medir-escalador.cmd` mide el equipo propio):
+GPU milliseconds per frame, from 1280x720 to 1920x1080 (`Measure-scaler.cmd` measures your own machine):
 
-| Modo | Radeon Vega 7 (Ryzen 5 5600H) | RTX 3060 Laptop | PSNR x1,5 |
-|---|---|---|---|
-| Bilineal | 0,35 | 0,05 | 37,2 dB |
-| IA rápida | 4,63 | 0,62 | 41,2 dB |
-| IA calidad | 11,54 | 2,35 | 41,7 dB |
+| Mode | Radeon Vega 7 (Ryzen 5 5600H) | RTX 3060 Laptop |
+|---|---|---|
+| Bilinear | 0.34 | 0.05 |
+| Fast AI | 4.21 | 0.62 |
+| Quality AI | 10.41 | 2.29 |
 
-Bicúbico da 39,0 dB. Falta medir en la Radeon 780M. El PSNR sale de 20 cuadros de película que la red no vio, no de juegos.
+The Radeon 780M has not been measured yet.
 
-## Entrenar
+## Quality
 
-Los pesos de `modelos/` salen de `entrenamiento/entrenar.py`, con 139 cuadros de [Sintel](https://durian.blender.org), [Big Buck Bunny](https://peach.blender.org) y [Elephants Dream](https://orange.blender.org) (© Blender Foundation, CC BY), bajados de [media.xiph.org](https://media.xiph.org).
+PSNR in dB and SSIM of the luma, over 20 film frames that the network never saw (`entrenamiento/comparar.py`). Higher is better:
 
-## Compilar
+| Method | x1.5 (720p to 1080p) | x2 |
+|---|---|---|
+| Bilinear | 37.22 / 0.9713 | 34.66 |
+| Bicubic | 38.97 / 0.9796 | 36.06 |
+| FSR 1, EASU only | 38.57 / 0.9780 | 35.93 |
+| FSR 1 with sharpening (RCAS) | 36.84 / 0.9729 | 35.30 |
+| Fast AI | 41.17 / 0.9855 | 38.13 |
+| Quality AI | 41.70 / 0.9866 | 38.99 |
 
-`cargo build --release`. Las pruebas corren con `cargo test`; `cargo test -- --include-ignored` agrega una captura real, que necesita escritorio.
+Read it with care: the frames come from animated films, not games, and were shrunk the same way as the training ones, which favors the network. PSNR also penalizes sharpening, even when it looks good. FSR 1 is our own port of AMD's published shader.
+
+## Train
+
+The weights in `modelos/` come from `entrenamiento/entrenar.py`, with 139 frames from [Sintel](https://durian.blender.org), [Big Buck Bunny](https://peach.blender.org) and [Elephants Dream](https://orange.blender.org) (© Blender Foundation, CC BY), downloaded from [media.xiph.org](https://media.xiph.org).
+
+## Build
+
+`cargo build --release`. Tests run with `cargo test`; `cargo test -- --include-ignored` adds a real capture, which needs a desktop.

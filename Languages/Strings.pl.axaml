@@ -1102,6 +1102,12 @@ Ta wersja nie jest dostępna do pobrania. Sprawdź połączenie internetowe i sp
     <x:String x:Key="TxtRouteUniversal">Brak upscalera do zastąpienia. Użyj uniwersalnego skalera: nie modyfikuje gry.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Wykryto anti-cheat. Użyj opcji gry lub uniwersalnego skalera. Nie dodawaj plików DLL.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Otwórz uniwersalny skaler</x:String>
+    <x:String x:Key="TxtHandheldMode">Tryb przenośny</x:String>
+    <x:String x:Key="TxtDesktopMode">Tryb pulpitu</x:String>
+    <x:String x:Key="TxtOptimize">Optymalizuj</x:String>
+    <x:String x:Key="TxtPlay">Graj</x:String>
+    <x:String x:Key="TxtPlayStarting">Uruchamianie {0}…</x:String>
+    <x:String x:Key="TxtPlayFailed">Nie udało się uruchomić {0}.</x:String>
     <x:String x:Key="TxtHistTitle">Historia wydajności</x:String>
     <x:String x:Key="TxtHistDesc">Mediana pomiarów dla gry i technologii</x:String>
     <x:String x:Key="TxtHistEmpty">Brak pomiarów. Uruchom grę i użyj opcji Nowy pomiar.</x:String>

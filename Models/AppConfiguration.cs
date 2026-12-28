@@ -118,6 +118,8 @@ namespace OptiscalerClient.Models
         public string DefaultProfileName { get; set; } = OptiScalerProfile.BuiltInDefaultName;
         public bool AnimationsEnabled { get; set; } = true;
         public bool PreferGridView { get; set; } = true;
+        /// <summary>Last launcher mode chosen; null until the user picks one.</summary>
+        public bool? HandheldMode { get; set; }
         public bool ShowExperimentalFeatures { get; set; } = false;
         public string RenderingModePreference { get; set; } = "hardware";
         public bool ForcedSoftwareRenderingActive { get; set; } = false;
@@ -227,6 +229,7 @@ namespace OptiscalerClient.Models
         public string DefaultProfileName { get => Preferences.DefaultProfileName; set => Preferences.DefaultProfileName = value; }
         public bool AnimationsEnabled { get => Preferences.AnimationsEnabled; set => Preferences.AnimationsEnabled = value; }
         public bool PreferGridView { get => Preferences.PreferGridView; set => Preferences.PreferGridView = value; }
+        public bool? HandheldMode { get => Preferences.HandheldMode; set => Preferences.HandheldMode = value; }
         public bool ShowExperimentalFeatures { get => Preferences.ShowExperimentalFeatures; set => Preferences.ShowExperimentalFeatures = value; }
         public string RenderingModePreference { get => Preferences.RenderingModePreference; set => Preferences.RenderingModePreference = value; }
         public bool ForcedSoftwareRenderingActive { get => Preferences.ForcedSoftwareRenderingActive; set => Preferences.ForcedSoftwareRenderingActive = value; }

@@ -220,7 +220,7 @@ namespace OptiscalerClient.Views
 
                 if (i == index)
                 {
-                    border.Background = new SolidColorBrush(Color.Parse("#8B73F8")); // Accent color
+                    border.Background = new SolidColorBrush(Color.Parse("#FFB938")); // Accent color
                     border.BorderBrush = new SolidColorBrush(Color.Parse("#FFFFFF"));
                     border.BorderThickness = new Thickness(2);
                 }
@@ -418,6 +418,7 @@ namespace OptiscalerClient.Views
                 if (_lstGames != null) _lstGames.ItemsSource = _games;
                 if (_lstGamesGrid != null) _lstGamesGrid.ItemsSource = _games;
 
+                InitializeSpotlight();
                 _isGridView = _componentService.Config.PreferGridView;
                 ApplyGameViewMode();
 
@@ -494,11 +495,14 @@ namespace OptiscalerClient.Views
                         // first scan completes, so the freshly-listed games get their compatibility
                         // badges right away instead of waiting on the unrelated background refresh.
                         if (_compatibilityRefreshTask != null) await _compatibilityRefreshTask;
+                        OpenHandheldOnStartup();
                     }
 
                     // Never auto-scan on startup when there are no cached games.
                     return;
                 }
+
+                OpenHandheldOnStartup();
 
                 // If there are cached games, do not auto-scan on startup.
                 // Scans should only run when the user explicitly clicks Scan Games.
@@ -538,6 +542,8 @@ namespace OptiscalerClient.Views
                         (this.FindResource("TxtGamepadConnected") as string ?? "Gamepad connected") :
                         (this.FindResource("TxtGamepadDisconnected") as string ?? "Gamepad disconnected"));
                 }
+
+                if (this.FindControl<Border>("BadgeSpotlightPlayX") is { } hint) hint.IsVisible = isConnected;
 
                 if (!isConnected)
                 {

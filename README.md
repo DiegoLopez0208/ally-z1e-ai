@@ -1,55 +1,66 @@
 # Ally Z1E AI
 
-Fork de [OptiScaler Client](https://github.com/Optiscaler-Client/Optiscaler-Client) 1.1.0 orientado a la **ROG Ally con Ryzen Z1 Extreme** (Radeon 780M). Instala y configura [OptiScaler](https://github.com/optiscaler/OptiScaler) por juego.
+[Español](README.es.md)
 
-> Proyecto personal en etapa inicial. No está afiliado a OptiScaler, OptiScaler Client, ASUS ni AMD.
+A game launcher for the **ROG Ally with the Ryzen Z1 Extreme** (Radeon 780M) that also tunes each game. It lists the games you have in Steam, Epic, GOG, Xbox and others, starts them, recommends an upscaler for each one and shows the performance you measured. It started as a fork of [OptiScaler Client](https://github.com/Optiscaler-Client/Optiscaler-Client) 1.1.0 and uses [OptiScaler](https://github.com/optiscaler/OptiScaler).
 
-## Instalar
+> Personal project at an early stage. Not affiliated with OptiScaler, OptiScaler Client, ASUS or AMD.
 
-1. Bajar `AllyZ1EAI-win-Setup.exe` de [Releases](https://github.com/DiegoLopez0208/ally-z1e-ai/releases/latest).
-2. Ejecutarlo. No pide administrador. Como no está firmado, SmartScreen puede avisar: **Más información → Ejecutar de todas formas**.
+## Install
 
-Las versiones nuevas se bajan solas y se instalan en el próximo arranque.
+1. Download `AllyZ1EAI-Installer.exe` from [Releases](https://github.com/DiegoLopez0208/ally-z1e-ai/releases/latest).
+2. Run it. It does not ask for administrator rights. It is not signed, so SmartScreen may warn you: **More info → Run anyway**.
 
-**No usar OptiScaler en juegos con anti-cheat:** inyecta una DLL y puede causar un baneo.
+New versions download by themselves and install the next time you open the app.
 
-## Juegos sin FSR, DLSS ni XeSS
+**Do not use OptiScaler in games with anti-cheat:** it injects a DLL and can get you banned.
 
-La ventana de cada juego muestra la **ruta recomendada**. Si no hay nada que OptiScaler pueda reemplazar, ofrece el [escalador universal](escalador/README.md): agranda el juego con IA desde afuera, sin tocar sus archivos.
+## Two modes
 
-## Medir rendimiento
+- **Handheld:** full screen, for the gamepad or touch. A plays, X optimizes, Y opens the performance history, B goes to the desktop mode. Consoles start in this mode.
+- **Desktop:** the full library and every setting. The **Handheld mode** button or the gamepad's View button switches.
 
-1. Desenchufar la consola y fijar el TDP en Armoury Crate.
-2. Con el juego abierto, entrar a **Historial de rendimiento → Nueva medición** y completar los datos.
-3. Volver al juego y repetir siempre el mismo recorrido.
+The app remembers the last mode you chose.
 
-Mide 30 segundos y agrega una fila a `Documentos\AllyZ1E-mediciones\resumen.csv`. Conviene hacer 3 corridas por tecnología: el historial muestra la mediana.
+## Games without FSR, DLSS or XeSS
 
-- **FPS reales** son los que calcula el juego. Con generación de cuadros se obtienen dividiendo por el factor (2x); con el escalador universal se miden.
-- **Mejor rendimiento** compara FPS reales y, si empatan, watts. No juzga calidad de imagen.
-- Los watts son de toda la consola, pantalla incluida.
+Each game shows its **recommended route**. When there is nothing OptiScaler can replace, it offers the [universal scaler](escalador/README.md): it enlarges the game with AI from the outside, without touching its files.
 
-Sin la app: `medir-fps.zip`, en el mismo release.
+## Measure performance
 
-## Qué cambia respecto del original
+1. Unplug the console and set the TDP in Armoury Crate.
+2. With the game open, go to **Performance history → New measurement** and fill in the details.
+3. Go back to the game and always repeat the same path.
 
-- Reconoce las Radeon 740M/760M/780M para los builds FSR 4 SDK INT8.
-- Recomienda por juego entre OptiScaler, Luma, un mod o el escalador universal.
-- Instalador y actualización automática (Velopack). Solo se publica para Windows.
-- Datos en `%AppData%\AllyZ1EAI`, separados del original.
+It measures 30 seconds and adds a row to `Documents\AllyZ1E-mediciones\resumen.csv`. Do 3 runs per technology: the history shows the median.
+
+- **Real FPS** are the frames the game renders. With frame generation they are the displayed frames divided by the factor (2x); with the universal scaler they are measured.
+- **Best performance** compares real FPS and, on a tie, watts. It does not judge image quality.
+- Watts are for the whole console, screen included.
+
+Without the app: `measure-fps.zip`, in the same release.
+
+## What this fork changes
+
+- Launcher with handheld and desktop modes.
+- Recognizes the Radeon 740M/760M/780M for the FSR 4 SDK INT8 builds.
+- Recommends OptiScaler, Luma, a mod or the universal scaler for each game.
+- Performance history measured on your own console.
+- Own installer and automatic updates (Velopack). Published for Windows only.
+- Data in `%AppData%\AllyZ1EAI`, separate from the original app.
 
 ## Plan
 
-- [ ] Medir nativo, FSR 3, FSR 4 INT8 y XeFG a 15 W y 25 W
-- [ ] TDP y límite de FPS por juego
-- [ ] Optimizador que busque la configuración de menor consumo para un objetivo de FPS
-- [ ] Medir el escalador universal en la 780M
-- [ ] Overlay con gamepad
+- [ ] Measure native, FSR 3, FSR 4 INT8 and XeFG at 15 W and 25 W
+- [ ] TDP and FPS limit per game
+- [ ] Optimizer that finds the lowest power draw for a target FPS
+- [ ] Measure the universal scaler on the 780M
+- [ ] Gamepad overlay
 
-## Compilar
+## Build
 
-Con el SDK de .NET 10: `dotnet build OptiscalerClient.csproj`
+With the .NET 10 SDK: `dotnet build OptiscalerClient.csproj`. [CLAUDE.md](CLAUDE.md) describes the rest of the repository and its tests.
 
-## Licencia
+## License
 
-[GPL-3.0-or-later](LICENSE). Código original © 2026 Agustín Montaña (Agustinm28) y colaboradores; se puede apoyar su trabajo en [Ko-fi](https://ko-fi.com/agustinm28). El [README original](https://github.com/Optiscaler-Client/Optiscaler-Client#readme) documenta el resto de las funciones y los créditos de terceros.
+[GPL-3.0-or-later](LICENSE). Original code © 2026 Agustín Montaña (Agustinm28) and contributors; you can support their work on [Ko-fi](https://ko-fi.com/agustinm28). The [original README](https://github.com/Optiscaler-Client/Optiscaler-Client#readme) documents the other features and the third-party credits. Font: [Sofia Sans](assets/fonts/OFL.txt), SIL Open Font License.

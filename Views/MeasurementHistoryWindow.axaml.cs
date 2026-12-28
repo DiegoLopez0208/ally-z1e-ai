@@ -12,7 +12,7 @@ using OptiscalerClient.Views.Controls;
 
 namespace OptiscalerClient.Views
 {
-    /// <summary>Shows what tools/bench/medir.ps1 measured, and the best configuration per game.</summary>
+    /// <summary>Shows what tools/bench/measure.ps1 measured, and the best configuration per game.</summary>
     public partial class MeasurementHistoryWindow : DialogWindowBase, IGamepadInputHost
     {
         public sealed record Row(string Name, string Fps, string Real, string Low, string Watts, int Runs);
@@ -22,7 +22,7 @@ namespace OptiscalerClient.Views
         }
 
         // Only the Windows release bundles the script (see release.yml).
-        private static string MeasureScript => Path.Combine(AppContext.BaseDirectory, "medir", "Medir.cmd");
+        private static string MeasureScript => Path.Combine(AppContext.BaseDirectory, "measure", "Measure.cmd");
 
         private readonly string _folder;
         private GamepadDialogNavigationHelper? _gamepadHelper;

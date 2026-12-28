@@ -1097,6 +1097,12 @@
     <x:String x:Key="TxtRouteUniversal">Заменять нечего. Используйте универсальный масштабатор: он не изменяет игру.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Обнаружен античит. Используйте настройки игры или универсальный масштабатор. Не добавляйте DLL.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Открыть универсальный масштабатор</x:String>
+    <x:String x:Key="TxtHandheldMode">Портативный режим</x:String>
+    <x:String x:Key="TxtDesktopMode">Режим рабочего стола</x:String>
+    <x:String x:Key="TxtOptimize">Оптимизировать</x:String>
+    <x:String x:Key="TxtPlay">Играть</x:String>
+    <x:String x:Key="TxtPlayStarting">Запуск {0}…</x:String>
+    <x:String x:Key="TxtPlayFailed">Не удалось запустить {0}.</x:String>
     <x:String x:Key="TxtHistTitle">История производительности</x:String>
     <x:String x:Key="TxtHistDesc">Медиана замеров по игре и технологии</x:String>
     <x:String x:Key="TxtHistEmpty">Замеров пока нет. Запустите игру и нажмите «Новый замер».</x:String>

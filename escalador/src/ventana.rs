@@ -51,10 +51,10 @@ impl Sesion {
             let mut cliente = RECT::default();
             GetClientRect(juego, &mut cliente)?;
             if cliente.right <= 0 || cliente.bottom <= 0 {
-                return Err(Error::new(E_FAIL, "La ventana está minimizada."));
+                return Err(Error::new(E_FAIL, "The window is minimized."));
             }
             if cliente.right as u32 * 10 >= pantalla.0 * 9 {
-                return Err(Error::new(E_FAIL, "El juego ya ocupa la pantalla. Ponelo en modo ventana a 1280x720."));
+                return Err(Error::new(E_FAIL, "The game already fills the screen. Set it to windowed mode at 1280x720."));
             }
 
             let (dev, ctx) = dispositivo(adaptador_de(monitor).as_ref(), false)?;
@@ -82,7 +82,7 @@ impl Sesion {
             // Transparente al mouse y sin foco: el juego sigue siendo la ventana activa.
             let capa = CreateWindowExW(
                 WS_EX_TOPMOST | WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
-                clase, w!("Ally Z1E Escalador"), WS_POPUP,
+                clase, w!("Ally Z1E Scaler"), WS_POPUP,
                 m.left, m.top, pantalla.0 as i32, pantalla.1 as i32, None, None, modulo, None,
             )?;
             SetLayeredWindowAttributes(capa, COLORREF(0), 255, LWA_ALPHA)?;

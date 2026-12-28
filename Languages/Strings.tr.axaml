@@ -1096,6 +1096,12 @@ Bu sürüm indirilemez. İnternet bağlantınızı kontrol edip daha sonra tekra
     <x:String x:Key="TxtRouteUniversal">Değiştirilecek ölçekleyici yok. Evrensel ölçekleyiciyi kullanın: oyuna dokunmaz.</x:String>
     <x:String x:Key="TxtRouteAntiCheat">Hile önleyici tespit edildi. Oyunun kendi seçeneklerini veya evrensel ölçekleyiciyi kullanın. DLL eklemeyin.</x:String>
     <x:String x:Key="TxtRouteOpenScaler">Evrensel ölçekleyiciyi aç</x:String>
+    <x:String x:Key="TxtHandheldMode">El konsolu modu</x:String>
+    <x:String x:Key="TxtDesktopMode">Masaüstü modu</x:String>
+    <x:String x:Key="TxtOptimize">Optimize et</x:String>
+    <x:String x:Key="TxtPlay">Oyna</x:String>
+    <x:String x:Key="TxtPlayStarting">{0} başlatılıyor…</x:String>
+    <x:String x:Key="TxtPlayFailed">{0} başlatılamadı.</x:String>
     <x:String x:Key="TxtHistTitle">Performans geçmişi</x:String>
     <x:String x:Key="TxtHistDesc">Oyun ve teknoloji başına ölçümlerin medyanı</x:String>
     <x:String x:Key="TxtHistEmpty">Henüz ölçüm yok. Bir oyun açın ve Yeni ölçüm'ü kullanın.</x:String>

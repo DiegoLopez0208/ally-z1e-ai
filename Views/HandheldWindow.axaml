@@ -1,0 +1,164 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:OptiscalerClient.Converters"
+        xmlns:models="clr-namespace:OptiscalerClient.Models"
+        x:Class="OptiscalerClient.Views.HandheldWindow"
+        Title="Ally Z1E AI"
+        Width="1280" Height="720"
+        WindowState="FullScreen"
+        SystemDecorations="None"
+        Background="{StaticResource BrBgDeep}"
+        Foreground="{StaticResource BrTextPrimary}"
+        Icon="avares://OptiscalerClient/assets/icon.png">
+
+    <Window.Resources>
+        <converters:BitmapValueConverter x:Key="BitmapValueConverter"/>
+    </Window.Resources>
+
+    <Window.Styles>
+        <!-- Footer actions: big touch targets that double as the gamepad legend. -->
+        <Style Selector="Button.Pad">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="FontSize" Value="18"/>
+        </Style>
+        <Style Selector="Button.Pad Border">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="Background" Value="{StaticResource BrBgElevated}"/>
+        </Style>
+        <Style Selector="Button.Pad Border TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.Pad.Main Border">
+            <Setter Property="Background" Value="{StaticResource BrAccent}"/>
+        </Style>
+        <Style Selector="Button.Pad.Main Border TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BrOnAccent}"/>
+        </Style>
+
+        <Style Selector="ListBox#LstShelf ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,0,14,0"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+            <Setter Property="FocusAdorner" Value="{x:Null}"/>
+        </Style>
+        <Style Selector="ListBox#LstShelf ListBoxItem /template/ ContentPresenter#PART_ContentPresenter,
+                         ListBox#LstShelf ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter,
+                         ListBox#LstShelf ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter,
+                         ListBox#LstShelf ListBoxItem:focus /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Border.CoverFrame">
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="Border.Cover">
+            <Setter Property="Width" Value="138"/>
+            <Setter Property="Height" Value="196"/>
+            <Setter Property="Opacity" Value="0.6"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected Border.Cover">
+            <Setter Property="Width" Value="170"/>
+            <Setter Property="Height" Value="240"/>
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected Border.CoverFrame">
+            <Setter Property="BorderBrush" Value="{StaticResource BrAccent}"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+        <Grid ColumnDefinitions="Auto,*,Auto" Margin="40,22,40,0">
+            <Image Source="avares://OptiscalerClient/assets/icon.png" Width="44" Height="44" RenderOptions.BitmapInterpolationMode="HighQuality"/>
+            <TextBlock Name="TxtStatus" Grid.Column="2" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </Grid>
+
+        <Grid Name="PnlGame" Grid.Row="1" ColumnDefinitions="*,Auto" Margin="40,0,40,8" VerticalAlignment="Center">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Name}"
+                           FontFamily="{StaticResource FontDisplay}"
+                           FontWeight="ExtraBold"
+                           FontSize="104"
+                           LineHeight="104"
+                           MaxLines="1"
+                           TextTrimming="CharacterEllipsis"/>
+                <TextBlock Name="TxtRoute"
+                           FontSize="20"
+                           TextWrapping="Wrap"
+                           MaxLines="2"
+                           MaxWidth="720"
+                           HorizontalAlignment="Left"
+                           Foreground="{StaticResource BrTextSecondary}"/>
+            </StackPanel>
+            <StackPanel Name="PnlResult" Grid.Column="1" VerticalAlignment="Center" Margin="32,0,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                    <TextBlock Name="TxtFps" FontFamily="{StaticResource FontDisplay}" FontWeight="ExtraBold" FontSize="120" LineHeight="108" Foreground="{StaticResource BrAccent}"/>
+                    <TextBlock Text="{DynamicResource TxtHistReal}" FontSize="20" VerticalAlignment="Bottom" Margin="0,0,0,18"/>
+                </StackPanel>
+                <TextBlock Name="TxtConfig" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                <TextBlock Name="TxtConditions" FontSize="18" HorizontalAlignment="Right" Foreground="{StaticResource BrTextSecondary}"/>
+            </StackPanel>
+        </Grid>
+
+        <ListBox Name="LstShelf"
+                 Grid.Row="2"
+                 Height="252"
+                 Padding="40,0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                 ScrollViewer.VerticalScrollBarVisibility="Disabled">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:Game">
+                    <Border Classes="CoverFrame" BorderThickness="4" CornerRadius="8" Padding="2">
+                        <Border Classes="Cover" CornerRadius="3" ClipToBounds="True" Background="{StaticResource BrBgElevated}">
+                            <Panel>
+                                <TextBlock Text="{Binding Name}" IsVisible="{Binding CoverImageUrl, Converter={x:Static StringConverters.IsNullOrEmpty}}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="8"/>
+                                <Image Source="{Binding CoverImageUrl, Converter={StaticResource BitmapValueConverter}}" Stretch="UniformToFill"/>
+                            </Panel>
+                        </Border>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Border Grid.Row="3" Background="{StaticResource BrBgSurface}" Padding="26,8" Margin="0,20,0,0">
+            <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto">
+                <Button Name="BtnPlay" Classes="Pad Main" Click="BtnPlay_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border><TextBlock Text="A"/></Border>
+                        <TextBlock Text="{DynamicResource TxtPlay}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Name="BtnOptimize" Grid.Column="1" Classes="Pad" Click="BtnOptimize_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border><TextBlock Text="X"/></Border>
+                        <TextBlock Text="{DynamicResource TxtOptimize}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Name="BtnHistory" Grid.Column="2" Classes="Pad" Click="BtnHistory_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border><TextBlock Text="Y"/></Border>
+                        <TextBlock Text="{DynamicResource TxtHistTitle}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Name="BtnDesktop" Grid.Column="4" Classes="Pad" Click="BtnDesktop_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border><TextBlock Text="B"/></Border>
+                        <TextBlock Text="{DynamicResource TxtDesktopMode}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

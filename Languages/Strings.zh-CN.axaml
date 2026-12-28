@@ -1097,6 +1097,12 @@
     <x:String x:Key="TxtRouteUniversal">没有可替换的超分辨率组件。请使用通用缩放器：它不会修改游戏。</x:String>
     <x:String x:Key="TxtRouteAntiCheat">检测到反作弊。请使用游戏自带选项或通用缩放器，不要添加 DLL。</x:String>
     <x:String x:Key="TxtRouteOpenScaler">打开通用缩放器</x:String>
+    <x:String x:Key="TxtHandheldMode">掌机模式</x:String>
+    <x:String x:Key="TxtDesktopMode">桌面模式</x:String>
+    <x:String x:Key="TxtOptimize">优化</x:String>
+    <x:String x:Key="TxtPlay">开始游戏</x:String>
+    <x:String x:Key="TxtPlayStarting">正在启动 {0}…</x:String>
+    <x:String x:Key="TxtPlayFailed">无法启动 {0}。</x:String>
     <x:String x:Key="TxtHistTitle">性能历史</x:String>
     <x:String x:Key="TxtHistDesc">按游戏和技术统计的测量中位数</x:String>
     <x:String x:Key="TxtHistEmpty">尚无测量数据。请打开游戏并使用“新测量”。</x:String>

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Prueba los calculos de medir.ps1 con datos sinteticos. No necesita admin ni juego.
+# Prueba los calculos de measure.ps1 con datos sinteticos. No necesita admin ni juego.
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'medir.ps1')
+. (Join-Path $PSScriptRoot 'measure.ps1')
 $fallas = 0
 function Assert-Igual($Esperado, $Real, $Nombre) {
     if ($Esperado -eq $Real) { "ok    $Nombre" }
@@ -35,6 +35,8 @@ try {
     $mixto += 1..50 | ForEach-Object { 'juego.exe,20,0,0' }
     $m = Get-Metricas ($mixto | ConvertFrom-Csv) 'juego.exe' 'escalador-rapida'
     Assert-Igual '100/50' "$($m.FpsPantalla)/$($m.FpsReales)" 'escalador: separa pantalla y juego'
+    $m = Get-Metricas ($mixto | ConvertFrom-Csv) 'juego.exe' 'scaler-fast'
+    Assert-Igual '100/50' "$($m.FpsPantalla)/$($m.FpsReales)" 'escalador: nombre nuevo'
     # Archivo de la 0.2.0, sin columnas nuevas.
     '"Fecha","FpsPantalla","WattsConsola"', '"a","60","15"' | Set-Content "$csv.r" -Encoding UTF8
     Add-Fila "$csv.r" ([pscustomobject]@{ Fecha = 'b'; Resolucion = '1080p'; FpsPantalla = 92.6; WattsConsola = $null })
@@ -45,6 +47,6 @@ try {
     Assert-Igual ',1080p,720p' ($h.Resolucion -join ',') 'agrega columnas nuevas'
     $error1 = $null
     try { Get-Resumen (Import-Csv $csv | Select-Object -First 5) } catch { $error1 = "$_" }
-    Assert-Igual $true ($error1 -like 'Solo 5 frames*') 'rechaza capturas cortas'
+    Assert-Igual $true ($error1 -like 'Only 5 frames*') 'rechaza capturas cortas'
 } finally { Remove-Item $csv, "$csv.r" -ErrorAction SilentlyContinue }
 if ($fallas) { exit 1 }

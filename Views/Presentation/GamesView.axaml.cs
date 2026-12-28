@@ -24,6 +24,8 @@ public partial class GamesView : UserControl
         private void BtnFastInstall_Click(object? sender, RoutedEventArgs e) => Shell?.BtnFastInstall_Click(sender, e);
         private void BtnFastInstall_Loaded(object? sender, RoutedEventArgs e) => Shell?.BtnFastInstall_Loaded(sender, e);
         private void BtnManage_Click(object sender, RoutedEventArgs e) => Shell?.BtnManage_Click(sender, e);
+        private void BtnSpotlightPlay_Click(object? sender, RoutedEventArgs e) => Shell?.BtnSpotlightPlay_Click(sender, e);
+        private void BtnSpotlightScaler_Click(object? sender, RoutedEventArgs e) => Shell?.BtnSpotlightScaler_Click(sender, e);
         private void BtnMoveDown_Click(object? sender, RoutedEventArgs e) => Shell?.BtnMoveDown_Click(sender, e);
         private void BtnMoveUp_Click(object? sender, RoutedEventArgs e) => Shell?.BtnMoveUp_Click(sender, e);
         private void BtnRemoveGame_Click(object sender, RoutedEventArgs e) => Shell?.BtnRemoveGame_Click(sender, e);
