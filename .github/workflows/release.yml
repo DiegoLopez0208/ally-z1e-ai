@@ -26,6 +26,9 @@ jobs:
       run:
         shell: bash
     steps:
+      # The changelog checks compare whole lines and break on CRLF.
+      - run: git config --global core.autocrlf false
+
       - uses: actions/checkout@v4
 
       - name: Check for version bump
