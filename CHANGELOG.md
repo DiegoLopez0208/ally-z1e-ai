@@ -1,3 +1,15 @@
+#### [0.1.1] ####
+
+# What's Changed
+
+Mejora la medición en juegos con límite de 60 FPS, como Elden Ring.
+
+# Changelog
+
+### Improvements
+
+- `Medir.cmd` avisa cuando el juego está clavado en 60 FPS y la comparación de FPS no sirve.
+
 #### [0.1.0] ####
 
 # What's Changed

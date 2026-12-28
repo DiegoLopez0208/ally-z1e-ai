@@ -59,6 +59,11 @@ function Get-Resumen($Filas) {
     }
 }
 
+function Test-Tope60($Resumen) {
+    # Elden Ring y otros limitan a 60 FPS: ahi los FPS empatan y solo se comparan los watts.
+    [Math]::Abs($Resumen.FpsPantalla - 60) -le 1 -and [Math]::Abs($Resumen.FrametimeP50 - 16.67) -le 0.3
+}
+
 function Get-Watts {
     # Consumo total de la consola (pantalla incluida), no solo del APU.
     try {
@@ -140,4 +145,5 @@ $fila = [pscustomobject]@{
 $fila | Export-Csv (Join-Path $Salida 'resumen.csv') -Append -NoTypeInformation -Encoding UTF8
 $fila | Format-List
 Write-Host "Guardado en $Salida"
+if (Test-Tope60 $r) { Write-Warning 'Clavado en 60 FPS: hay un limite activo. Comparar watts, o bajar el TDP hasta que no llegue a 60.' }
 if ($null -eq $wProm) { Write-Warning 'Sin watts: la consola estaba enchufada o la bateria no informa consumo.' }

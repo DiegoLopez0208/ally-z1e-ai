@@ -25,6 +25,8 @@ try {
     Assert-Igual 10 $r.FrametimeP50 'mediana'
     Assert-Igual 50 $r.FrametimeP99 'p99'
     Assert-Igual 12.5 $r.MsHastaPantalla 'ms hasta pantalla'
+    Assert-Igual $false (Test-Tope60 $r) 'sin tope'
+    Assert-Igual $true (Test-Tope60 ([pscustomobject]@{ FpsPantalla = 59.9; FrametimeP50 = 16.68 })) 'detecta tope de 60'
     $error1 = $null
     try { Get-Resumen (Import-Csv $csv | Select-Object -First 5) } catch { $error1 = "$_" }
     Assert-Igual $true ($error1 -like 'Solo 5 frames*') 'rechaza capturas cortas'
