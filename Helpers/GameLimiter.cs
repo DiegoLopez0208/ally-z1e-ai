@@ -88,19 +88,26 @@ namespace OptiscalerClient.Helpers
         internal Action<Game, AutoPowerResult> Tuned { get; init; } = (_, _) => { };
         internal Task Watching { get; private set; } = Task.CompletedTask;
 
-        /// <summary>Call right before starting the game. False if a limit was refused; the game can start anyway.</summary>
+        /// <summary>The power limit in force, or null if the console keeps its own.</summary>
+        public int? CurrentWatts { get; private set; }
+
+        /// <summary>
+        /// Call right before starting the game, or while it runs after changing its limits. False if a limit was
+        /// refused; the game can start anyway.
+        /// </summary>
         public bool Start(Game game)
         {
             lock (_lock)
             {
                 _watch?.Cancel();
-                Restore();
 
                 var watts = hardware.CanLimitPower ? game.PowerLimitWatts : null;
                 var auto = watts == Auto && hardware.CanReadFps;
                 if (watts == Auto) watts = auto ? FirstWatts(game) : null;
                 // Without a cap the game would spend the power on frames over the target.
                 var fps = hardware.CanLimitFps ? game.FpsLimit ?? (auto ? AutoTarget(game) : null) : null;
+                // Only what this game leaves alone: resetting the rest would show while playing.
+                Release(watts == null, fps == null);
                 if (watts == null && fps == null) return true;
 
                 _previous = new LimitSnapshot(
@@ -111,7 +118,7 @@ namespace OptiscalerClient.Helpers
                 var accepted = (watts == null || SetPower(watts.Value)) & (fps == null || hardware.SetFpsLimit(fps.Value));
                 Log($"{game.Name}: {watts?.ToString() ?? "-"} W, {fps?.ToString() ?? "-"} FPS, accepted: {accepted}");
                 _watch = new CancellationTokenSource();
-                Watching = WatchAsync(game, watts, auto ? new PowerTuner(AutoTarget(game), watts!.Value, MinWatts, MaxWatts) : null, _watch.Token);
+                Watching = WatchAsync(Watching, game, AutoTarget(game), watts, auto ? new PowerTuner(AutoTarget(game), watts!.Value, MinWatts, MaxWatts) : null, _watch.Token);
                 return accepted;
             }
         }
@@ -119,15 +126,20 @@ namespace OptiscalerClient.Helpers
         /// <summary>Puts the previous limits back. Whatever the driver refuses stays saved for another try.</summary>
         public void Restore()
         {
-            lock (_lock)
-            {
-                if (_previous is not { } previous) return;
-                var power = previous.PowerMode is { } mode && !hardware.ResetPower(mode) ? previous.PowerMode : null;
-                var fps = previous.FpsLimit is { } cap && !hardware.SetFpsLimit(cap) ? previous.FpsLimit : null;
-                _previous = power == null && fps == null ? null : new LimitSnapshot(power, fps);
-                Log(_previous == null ? "Previous limits restored" : "The driver refused to restore the previous limits");
-                save(_previous);
-            }
+            lock (_lock) Release(true, true);
+        }
+
+        private void Release(bool releasePower, bool releaseFps)
+        {
+            if (releasePower) CurrentWatts = null;
+            if (_previous is not { } previous) return;
+            var power = releasePower && previous.PowerMode is { } mode && hardware.ResetPower(mode) ? null : previous.PowerMode;
+            var fps = releaseFps && previous.FpsLimit is { } cap && hardware.SetFpsLimit(cap) ? null : previous.FpsLimit;
+            if (releasePower && power != null || releaseFps && fps != null) Log("The driver refused to restore the previous limits");
+            var left = power == null && fps == null ? null : new LimitSnapshot(power, fps);
+            if (left == previous) return;
+            _previous = left;
+            save(_previous);
         }
 
         public void Stop()
@@ -139,7 +151,12 @@ namespace OptiscalerClient.Helpers
             }
         }
 
-        private bool SetPower(int watts) => watts is >= MinWatts and <= MaxWatts && hardware.SetPower(watts);
+        private bool SetPower(int watts)
+        {
+            if (watts is < MinWatts or > MaxWatts || !hardware.SetPower(watts)) return false;
+            CurrentWatts = watts;
+            return true;
+        }
 
         /// <summary>Where the last session with the same target ended up, to skip the search.</summary>
         private static int FirstWatts(Game game) =>
@@ -167,9 +184,10 @@ namespace OptiscalerClient.Helpers
             }
         }
 
-        private async Task WatchAsync(Game game, int? watts, PowerTuner? tuner, CancellationToken token)
+        private async Task WatchAsync(Task before, Game game, int target, int? watts, PowerTuner? tuner, CancellationToken token)
         {
             await Task.Yield();
+            await before.ConfigureAwait(false); // Already cancelled; one at a time.
             if (tuner != null) hardware.StartReadingFps();
             try
             {
@@ -206,7 +224,7 @@ namespace OptiscalerClient.Helpers
                     hardware.StopReadingFps();
                     Log($"{game.Name}: {tuner.AverageFps:0.0} FPS with {tuner.AverageWatts:0.0} W, {tuner.Readings} readings");
                     if (tuner.Readings >= ReadingsWorthSaving)
-                        Tuned(game, new AutoPowerResult(AutoTarget(game), Math.Round(tuner.AverageFps, 1), Math.Round(tuner.AverageWatts, 1)));
+                        Tuned(game, new AutoPowerResult(target, Math.Round(tuner.AverageFps, 1), Math.Round(tuner.AverageWatts, 1)));
                 }
             }
 

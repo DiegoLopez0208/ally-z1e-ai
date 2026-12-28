@@ -38,4 +38,67 @@ public class HandheldTests
         ((Game)shelf.SelectedItem!).Name.Should().Be("Never", because: "the shelf stops at its end");
         handheld.Close();
     }
+
+    private sealed class Limits : OptiscalerClient.Helpers.ILimitHardware
+    {
+        public bool CanLimitPower => true;
+        public bool CanLimitFps => true;
+        public bool CanReadFps => true;
+        public int Readers { get; private set; }
+        public int? ReadPowerMode() => 0;
+        public bool SetPower(int watts) => true;
+        public bool ResetPower(int mode) => true;
+        public int ReadFpsLimit() => 0;
+        public bool SetFpsLimit(int fps) => true;
+        public void StartReadingFps() => Readers++;
+        public double ReadFps() => 58.7;
+        public void StopReadingFps() => Readers--;
+    }
+
+    [AvaloniaFact]
+    public async Task Overlay_ShowsWhileViewIsHeldInAGame_AndChangesItsLimits()
+    {
+        var limits = new Limits();
+        var game = new Game { Name = "Game", PowerLimitWatts = 15 };
+        Game? inFront = null;
+        var main = new MainWindow(new FakeGpuDetectionService(new GpuInfo { Name = "GPU", Vendor = GpuVendor.AMD }))
+        {
+            LimitHardware = limits,
+            GameInFront = () => inFront
+        };
+        main.InitializeOverlay();
+        var field = typeof(MainWindow).GetField("_overlay", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        OverlayWindow? Overlay() => (OverlayWindow?)field.GetValue(main);
+        async Task Hold(int milliseconds)
+        {
+            main.HandleOverlayGamepad(GamepadButton.Back, true);
+            await Task.Delay(milliseconds);
+        }
+
+        await Hold(800);
+        Overlay().Should().BeNull(because: "no game is in front");
+        main.HandleOverlayGamepad(GamepadButton.Back, false);
+
+        inFront = game;
+        await Hold(100);
+        main.HandleOverlayGamepad(GamepadButton.Back, false);
+        main.HandleOverlayGamepad(GamepadButton.DPadRight, true);
+        Overlay().Should().BeNull(because: "a short press belongs to the game");
+        game.PowerLimitWatts.Should().Be(15);
+
+        await Hold(800);
+        Overlay()!.FindControl<TextBlock>("TxtFps")!.Text.Should().Be("59");
+        limits.Readers.Should().Be(1);
+        main.HandleOverlayGamepad(GamepadButton.DPadRight, true);
+        main.HandleOverlayGamepad(GamepadButton.DPadRight, false);
+        game.PowerLimitWatts.Should().Be(18);
+        main.HandleOverlayGamepad(GamepadButton.ThumbRightDown, true);
+        main.HandleOverlayGamepad(GamepadButton.ThumbRightRight, true);
+        game.FpsLimit.Should().Be(30);
+
+        main.HandleOverlayGamepad(GamepadButton.Back, false);
+        Overlay().Should().BeNull();
+        limits.Readers.Should().Be(0);
+        main.DisposeOverlay();
+    }
 }

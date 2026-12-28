@@ -1,0 +1,66 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="OptiscalerClient.Views.OverlayWindow"
+        Title="Ally Z1E AI"
+        Width="440" SizeToContent="Height"
+        SystemDecorations="None"
+        CanResize="False"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        Focusable="False"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        Foreground="{StaticResource BrTextPrimary}">
+
+    <Window.Styles>
+        <Style Selector="Border.Limit">
+            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="Border.Limit PathIcon">
+            <Setter Property="Width" Value="9"/>
+            <Setter Property="Height" Value="14"/>
+        </Style>
+        <Style Selector="Border.Limit.Active">
+            <Setter Property="Background" Value="{StaticResource BrBgElevated}"/>
+        </Style>
+        <Style Selector="Border.Limit.Active PathIcon">
+            <Setter Property="Foreground" Value="{StaticResource BrAccent}"/>
+        </Style>
+    </Window.Styles>
+
+    <!-- Opaque: it has to be readable over any game. -->
+    <Border Background="{StaticResource BrBgDeep}" CornerRadius="{StaticResource RadiusSmall}" Padding="12,10,12,14">
+        <StackPanel>
+            <Grid ColumnDefinitions="Auto,Auto,*" Margin="12,0,12,8">
+                <TextBlock Name="TxtFps" Text="–" FontFamily="{StaticResource FontDisplay}" FontSize="64" FontWeight="Bold"
+                           Foreground="{StaticResource BrAccent}"/>
+                <TextBlock Grid.Column="1" Text="FPS" FontSize="18" VerticalAlignment="Bottom" Margin="8,0,0,14"/>
+                <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,12">
+                    <TextBlock Name="TxtWatts" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    <TextBlock Name="TxtStatus" FontSize="16" Foreground="{StaticResource BrTextSecondary}" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </Grid>
+            <Border Name="RowPower" Classes="Limit">
+                <Grid ColumnDefinitions="*,Auto,150,Auto">
+                    <TextBlock Text="{DynamicResource TxtPowerLimit}" FontSize="18" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <PathIcon Grid.Column="1" Data="M8 0 L0 8 L8 16 Z"/>
+                    <TextBlock Name="TxtPower" Grid.Column="2" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <PathIcon Grid.Column="3" Data="M0 0 L8 8 L0 16 Z"/>
+                </Grid>
+            </Border>
+            <Border Name="RowFpsLimit" Classes="Limit">
+                <Grid ColumnDefinitions="*,Auto,150,Auto">
+                    <TextBlock Text="{DynamicResource TxtFpsLimit}" FontSize="18" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <PathIcon Grid.Column="1" Data="M8 0 L0 8 L8 16 Z"/>
+                    <TextBlock Name="TxtFpsLimit" Grid.Column="2" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <PathIcon Grid.Column="3" Data="M0 0 L8 8 L0 16 Z"/>
+                </Grid>
+            </Border>
+            <TextBlock Text="{DynamicResource TxtOverlayKeys}" FontSize="15" Foreground="{StaticResource BrTextSecondary}"
+                       TextWrapping="Wrap" Margin="12,10,12,0"/>
+        </StackPanel>
+    </Border>
+</Window>

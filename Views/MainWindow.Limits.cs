@@ -51,6 +51,7 @@ namespace OptiscalerClient.Views
             };
             // Still there: the app or the console stopped while a game was running.
             if (pending != null) Task.Run(_limiter.Restore);
+            InitializeOverlay();
 
             Connect("CmbPowerLimit", PowerOptions, (game, value) => game.PowerLimitWatts = value);
             Connect("CmbFpsLimit", GameLimiter.FpsOptions, (game, value) => game.FpsLimit = value);
@@ -111,6 +112,18 @@ namespace OptiscalerClient.Views
 
         private string DescribeLimit(int? value, string unit) =>
             value is { } number ? $"{number} {unit}" : GetResourceString("TxtLimitDefault", "Default");
+
+        /// <summary>Moves a game's power or FPS limit to the next option and saves it.</summary>
+        internal void StepLimit(Game game, bool power, int step)
+        {
+            if (power) game.PowerLimitWatts = Next(PowerOptions, game.PowerLimitWatts, step);
+            else game.FpsLimit = Next(GameLimiter.FpsOptions, game.FpsLimit, step);
+            SaveLibrary();
+            UpdateSpotlight();
+        }
+
+        private static int? Next(IReadOnlyList<int?> options, int? current, int step) =>
+            options[Math.Clamp(options.ToList().IndexOf(current) + step, 0, options.Count - 1)];
 
         internal void SaveLibrary() => _persistenceService.SaveGames(_allGames);
     }

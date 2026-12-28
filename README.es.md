@@ -39,6 +39,15 @@ Elegí **Auto** como límite de energía y la app busca el más bajo que sostien
 
 Solo cambia la energía, no los gráficos del juego ni el upscaler. Para saber cuánto puede bajar deja caer unos cuadros por un momento, como mucho cada uno o dos minutos. Con generación de cuadros, el driver puede contar también los generados.
 
+### Overlay
+
+En la consola, mantené **View** medio segundo en cualquier juego de tu biblioteca para ver los FPS, el límite de energía en uso, la batería y la hora. Mientras lo mantenés, la cruceta o el stick derecho cambian los límites; se aplican al instante y quedan guardados para ese juego. La app tiene que estar abierta, pero el juego se puede iniciar desde cualquier lado.
+
+Es una ventana común encima del juego: no se carga nada dentro de él, así que no afecta al anti-cheat. Eso tiene dos consecuencias:
+
+- Usá el juego en modo ventana o sin bordes. Sobre pantalla completa exclusiva puede no verse.
+- El juego también recibe esos botones. View puede abrir el mapa, por ejemplo; el stick derecho suele mover solo la cámara.
+
 ## Juegos sin FSR, DLSS ni XeSS
 
 La ventana de cada juego muestra la **ruta recomendada**. Si no hay nada que OptiScaler pueda reemplazar, ofrece el [escalador universal](escalador/README.md): agranda el juego con IA desde afuera, sin tocar sus archivos.
@@ -71,9 +80,9 @@ Sin la app: `measure-fps.zip`, en el mismo release.
 - [ ] Medir nativo, FSR 3, FSR 4 INT8 y XeFG a 15 W y 25 W
 - [x] TDP y límite de FPS por juego
 - [x] Energía automática para un objetivo de FPS
+- [x] Overlay para el mando
 - [ ] Optimizador que además elija el upscaler y su calidad según las mediciones
 - [ ] Medir el escalador universal en la 780M
-- [ ] Overlay con gamepad
 
 ## Compilar
 

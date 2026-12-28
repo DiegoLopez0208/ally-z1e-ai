@@ -1110,6 +1110,8 @@ Cette version n'est pas disponible en téléchargement. Vérifiez votre connexio
     <x:String x:Key="TxtLimitDefault">Par défaut</x:String>
     <x:String x:Key="TxtLimitAuto">Auto, {0} FPS</x:String>
     <x:String x:Key="TxtAutoResult">Dernière fois : {0} FPS avec une limite de {1} W, en moyenne.</x:String>
+    <x:String x:Key="TxtOverlayHint">En jeu, maintenez View pour voir les FPS et changer les limites.</x:String>
+    <x:String x:Key="TxtOverlayKeys">Changez avec la croix ou le stick droit. Relâchez View pour fermer.</x:String>
     <x:String x:Key="TxtLimitsFailed">La console a refusé la limite de puissance ou de FPS.</x:String>
     <x:String x:Key="TxtPlay">Jouer</x:String>
     <x:String x:Key="TxtPlayStarting">Lancement de {0}…</x:String>

@@ -1106,6 +1106,8 @@
     <x:String x:Key="TxtLimitDefault">기본값</x:String>
     <x:String x:Key="TxtLimitAuto">자동, {0} FPS</x:String>
     <x:String x:Key="TxtAutoResult">지난번 평균: {0} FPS, 전력 제한 {1} W.</x:String>
+    <x:String x:Key="TxtOverlayHint">플레이 중 View를 길게 누르면 FPS를 보고 제한을 바꿀 수 있습니다.</x:String>
+    <x:String x:Key="TxtOverlayKeys">방향 패드나 오른쪽 스틱으로 변경합니다. View를 놓으면 닫힙니다.</x:String>
     <x:String x:Key="TxtLimitsFailed">기기가 전력 또는 FPS 제한을 거부했습니다.</x:String>
     <x:String x:Key="TxtPlay">플레이</x:String>
     <x:String x:Key="TxtPlayStarting">{0} 시작 중…</x:String>

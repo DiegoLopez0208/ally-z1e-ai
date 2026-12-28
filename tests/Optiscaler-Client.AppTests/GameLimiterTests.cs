@@ -14,6 +14,8 @@ public class GameLimiterTests(ITestOutputHelper output)
     private sealed class Console_ : ILimitHardware
     {
         public List<string> Calls { get; } = [];
+        // The limiter calls from its own task too.
+        private void Note(string call) { lock (Calls) Calls.Add(call); }
         public bool RefuseFps { get; set; }
         public bool CanLimitPower { get; init; } = true;
         public bool CanLimitFps { get; init; } = true;
@@ -21,14 +23,14 @@ public class GameLimiterTests(ITestOutputHelper output)
         public int Fps { get; set; }
         public bool CanReadFps { get; init; } = true;
         public double Screen { get; set; } = 60;
-        public void StartReadingFps() => Calls.Add("read");
+        public void StartReadingFps() => Note("read");
         public double ReadFps() => Screen;
-        public void StopReadingFps() => Calls.Add("stop");
+        public void StopReadingFps() => Note("stop");
         public int? ReadPowerMode() => Mode;
-        public bool SetPower(int watts) { Calls.Add($"{watts} W"); return true; }
-        public bool ResetPower(int mode) { Calls.Add($"mode {mode}"); return true; }
+        public bool SetPower(int watts) { Note($"{watts} W"); return true; }
+        public bool ResetPower(int mode) { Note($"mode {mode}"); return true; }
         public int ReadFpsLimit() => Fps;
-        public bool SetFpsLimit(int fps) { Calls.Add($"{fps} FPS"); if (!RefuseFps) Fps = fps; return !RefuseFps; }
+        public bool SetFpsLimit(int fps) { Note($"{fps} FPS"); if (!RefuseFps) Fps = fps; return !RefuseFps; }
     }
 
     private readonly Console_ _console = new();
@@ -37,7 +39,7 @@ public class GameLimiterTests(ITestOutputHelper output)
     private bool? _charger = false;
 
     /// <summary>One character per check: '1' the game is running, '0' it is not, 's' the console slept, 'c' the charger changed.</summary>
-    private GameLimiter Limiter(string timeline, Console_? console = null, LimitSnapshot? pending = null, Action<AutoPowerResult>? tuned = null, bool inFront = true)
+    private GameLimiter Limiter(string timeline, Console_? console = null, LimitSnapshot? pending = null, Action<AutoPowerResult>? tuned = null, bool inFront = true, Task? gate = null)
     {
         var step = 0;
         return new GameLimiter(console ?? _console, _saved.Add, _ => step < timeline.Length && timeline[step] != '0', pending)
@@ -53,7 +55,7 @@ public class GameLimiterTests(ITestOutputHelper output)
                 step++;
                 if (step < timeline.Length && timeline[step] == 's') _time += TimeSpan.FromHours(1);
                 if (step < timeline.Length && timeline[step] == 'c') _charger = !_charger;
-                return Task.CompletedTask;
+                return gate?.WaitAsync(token) ?? Task.CompletedTask;
             }
         };
     }
@@ -144,6 +146,48 @@ public class GameLimiterTests(ITestOutputHelper output)
         var console = new Console_ { CanReadFps = false };
         Assert.True(Limiter("1", console).Start(new Game { PowerLimitWatts = GameLimiter.Auto }));
         Assert.Empty(console.Calls);
+    }
+
+    [Fact]
+    public async Task ChangingTheLimitsWhilePlaying_KeepsTheFirstOriginals_AndOnlyResetsWhatWasRemoved()
+    {
+        _console.Fps = 90;
+        var playing = new TaskCompletionSource();
+        var limiter = Limiter(new string('1', 40), gate: playing.Task);
+        var game = Limited();
+        limiter.Start(game);
+        (game.PowerLimitWatts, game.FpsLimit) = (20, 45);
+        limiter.Start(game);
+        Assert.Equal(20, limiter.CurrentWatts);
+        game.FpsLimit = null;
+        limiter.Start(game);
+        Assert.Equal(90, _console.Fps);
+        playing.SetResult();
+        await limiter.Watching;
+        Assert.Equal(_console.Calls.Count - 1, _console.Calls.IndexOf("mode 1"));
+        Assert.Null(limiter.CurrentWatts);
+        Assert.Equal([new LimitSnapshot(1, 90), new LimitSnapshot(1, 90), new LimitSnapshot(1, null), new LimitSnapshot(1, null), null], _saved);
+    }
+
+    [Fact]
+    public async Task SwitchingFromAutoToAuto_NeverStopsTheNewReadings()
+    {
+        var playing = new TaskCompletionSource();
+        var limiter = Limiter(new string('1', 60), gate: playing.Task);
+        var game = new Game { PowerLimitWatts = GameLimiter.Auto };
+        limiter.Start(game);
+        await Task.Delay(50); // Lets the first one begin to read.
+        game.FpsLimit = 45;
+        limiter.Start(game);
+        playing.SetResult();
+        await limiter.Watching;
+        var readers = 0;
+        foreach (var call in _console.Calls)
+        {
+            readers += call == "read" ? 1 : call == "stop" ? -1 : 0;
+            Assert.InRange(readers, 0, 1);
+        }
+        Assert.Equal(0, readers);
     }
 
     [Fact]

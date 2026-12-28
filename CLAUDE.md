@@ -9,6 +9,7 @@ Game launcher and per-game tuning for the ASUS ROG Ally with the Ryzen Z1 Extrem
   - `Views/HandheldWindow.axaml` — full screen mode. The main window stays hidden and owns the library.
   - `Helpers/GameLaunchHelper.cs` — what to start for each store. `UpscaleRouteHelper.cs` — recommended route. `MeasurementHistory.cs` — reads the measurements.
   - `Helpers/GameLimiter.cs` — power and FPS limits per game: applies, watches the game, restores. `Services/AllyLimitHardware.cs` talks to the ASUS and AMD drivers. `Views/MainWindow.Limits.cs` — its controls.
+  - `Views/OverlayWindow.axaml(.cs)`, `Views/MainWindow.Overlay.cs` — the in-game overlay, shown while View is held. It must never take the focus nor load anything into the game.
   - `Helpers/PowerTuner.cs` — the Auto power limit: one FPS reading per second in, watts out. No hardware or clock inside; `PowerTunerTests` runs it against a made-up game, so its thresholds still need tuning with real games.
   - `Languages/Strings.*.axaml` — 15 languages. A new key must exist in all of them; a test checks it.
 - `escalador/` — universal scaler, Rust: Windows Graphics Capture, a small CNN in D3D11 compute and a click-through overlay. Code in Spanish, visible text in English.
@@ -50,7 +51,8 @@ Everything below was only checked on a laptop, with synthetic data or offscreen.
 5. Limits: with a game at 10 W and 30 FPS, check with Armoury Crate's overlay that both hold, that they hold after sleeping and after plugging the charger, and that both are undone when the game closes. Try it starting from Silent, Performance, Turbo and Manual. Then kill the app while playing and check that opening it again restores them. Whether the FPS limit works in each game depends on AMD's driver.
 6. Auto power: first check that the driver's frame rate matches the game's own counter or PresentMon (also with frame generation, and in full screen and borderless). Then, with a 45 FPS limit, note the watts it settles at, and compare with fixed limits one step below and above. Watch for visible stutter when it lowers the limit, a cutscene locked at 30, a loading screen, and unplugging the charger above 25 W. The debug window logs each session's average.
 7. Scaler: `escalador\Measure-scaler.cmd` with games closed (cost on the 780M), then over a real game in a 1280x720 window, with View + R3 and the tray menu.
-8. First measurement: Elden Ring, offline without EAC, `native`, 15 W, unplugged. Then 3 runs per technology on the same path, and the same at 25 W.
+8. Overlay: in a borderless game, hold View. Check that it shows, that the game keeps the focus and does not pause or minimize, that touching the panel does not either, that the limits change at once, and that it closes on release. Then try exclusive full screen, a game started from Steam, and handheld and desktop modes. Note what View does in each game and whether Armoury Crate reacts to it.
+9. First measurement: Elden Ring, offline without EAC, `native`, 15 W, unplugged. Then 3 runs per technology on the same path, and the same at 25 W.
 
 Results go to `Documents\AllyZ1E-mediciones\resumen.csv`. The app shows the median per configuration.
 
@@ -59,4 +61,4 @@ Results go to `Documents\AllyZ1E-mediciones\resumen.csv`. The app shows the medi
 - The scaler is for gamepad only, without HDR or frame generation, and the game must be windowed.
 - FSR 4 needs data from the game: its own upscaler, a mod or Luma.
 - ally-fg (NPU frame generation) needs an XDNA 2 NPU; the Z1 Extreme does not have one.
-- Next ideas: choosing the upscaler and its quality from measurements, a gamepad overlay.
+- Next ideas: choosing the upscaler and its quality from measurements.

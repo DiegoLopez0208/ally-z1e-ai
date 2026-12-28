@@ -15,8 +15,10 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using OptiscalerClient.Models;
@@ -51,12 +53,16 @@ namespace OptiscalerClient.Helpers
         }
 
         /// <summary>True when the window in front belongs to the game.</summary>
-        public static bool IsInFront(Game game)
+        public static bool IsInFront(Game game) => InFront([game]) != null;
+
+        /// <summary>The game that the window in front belongs to, or null.</summary>
+        public static Game? InFront(IEnumerable<Game> games)
         {
-            if (!OperatingSystem.IsWindows() || GetForegroundWindow() is var window && window == 0) return false;
+            if (!OperatingSystem.IsWindows() || GetForegroundWindow() is var window && window == 0) return null;
             _ = GetWindowThreadProcessId(window, out var id);
             var path = ImagePath(id);
-            return Belongs(game, Path.GetFileNameWithoutExtension(path) ?? "", path);
+            var name = Path.GetFileNameWithoutExtension(path) ?? "";
+            return games.FirstOrDefault(game => Belongs(game, name, path));
         }
 
         internal static bool Belongs(Game game, string processName, string? path)

@@ -144,14 +144,9 @@ namespace OptiscalerClient.Views
         private void ChangeLimit(bool power, int step)
         {
             if (_main == null || Selected is not { } game) return;
-            if (power) game.PowerLimitWatts = Next(_main.PowerOptions, game.PowerLimitWatts, step);
-            else game.FpsLimit = Next(GameLimiter.FpsOptions, game.FpsLimit, step);
-            _main.SaveLibrary();
+            _main.StepLimit(game, power, step);
             ShowSelected();
         }
-
-        private static int? Next(IReadOnlyList<int?> options, int? current, int step) =>
-            options[Math.Clamp(options.ToList().IndexOf(current) + step, 0, options.Count - 1)];
 
         private void BtnLimit_Click(object? sender, RoutedEventArgs e)
         {
@@ -215,7 +210,7 @@ namespace OptiscalerClient.Views
             var started = await _main.TryPlayAsync(game);
             if (!started) _playAgainAt = default;
             this.FindControl<TextBlock>("TxtRoute")!.Text = started
-                ? string.Format(_main.GetResourceString("TxtPlayStarting", "Starting {0}…"), game.Name)
+                ? string.Format(_main.GetResourceString("TxtPlayStarting", "Starting {0}…"), game.Name) + (_main.HasOverlay ? "\n" + _main.GetResourceString("TxtOverlayHint", "While you play, hold View to see the FPS and change the limits.") : "")
                 : string.Format(_main.GetResourceString("TxtPlayFailed", "Could not start {0}."), game.Name);
         }
 

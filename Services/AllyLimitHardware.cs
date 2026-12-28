@@ -91,9 +91,20 @@ namespace OptiscalerClient.Services
         public bool CanReadFps { get; }
 
         // The driver counts the frames of the main screen, whichever program draws them.
-        public void StartReadingFps() => ADL2_Adapter_FrameMetrics_Start(_adl, _adapter, 0);
-        public double ReadFps() => ADL2_Adapter_FrameMetrics_Get(_adl, _adapter, 0, out var fps) == 0 ? fps : 0;
-        public void StopReadingFps() => ADL2_Adapter_FrameMetrics_Stop(_adl, _adapter, 0);
+        // The automatic limit and the overlay can read at the same time.
+        private int _readers;
+
+        public void StartReadingFps()
+        {
+            if (_adapter >= 0 && Interlocked.Increment(ref _readers) == 1) ADL2_Adapter_FrameMetrics_Start(_adl, _adapter, 0);
+        }
+
+        public double ReadFps() => _adapter >= 0 && ADL2_Adapter_FrameMetrics_Get(_adl, _adapter, 0, out var fps) == 0 ? fps : 0;
+
+        public void StopReadingFps()
+        {
+            if (_adapter >= 0 && Interlocked.Decrement(ref _readers) == 0) ADL2_Adapter_FrameMetrics_Stop(_adl, _adapter, 0);
+        }
 
         private bool ReadsFrameRate()
         {
@@ -102,7 +113,7 @@ namespace OptiscalerClient.Services
             {
                 if (ADL2_Adapter_FrameMetrics_Start(_adl, _adapter, 0) != 0) return false;
                 var reads = ADL2_Adapter_FrameMetrics_Get(_adl, _adapter, 0, out _) == 0;
-                StopReadingFps();
+                ADL2_Adapter_FrameMetrics_Stop(_adl, _adapter, 0);
                 return reads;
             }
             catch (EntryPointNotFoundException) { return false; }

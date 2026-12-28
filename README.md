@@ -37,6 +37,15 @@ Choose **Auto** as the power limit and the app looks for the lowest one that hol
 
 It only changes the power, not the game's graphics settings or upscaler. To check how low it can go, it lets the game drop a few frames for a moment, at most every minute or two. With frame generation, the driver may count generated frames too.
 
+### Overlay
+
+On the console, hold **View** for half a second in any game of your library to see the FPS, the power limit in force, the battery and the time. While you hold it, move with the D-pad or the right stick to change the limits; they apply at once and are saved for that game. The app must be open, but the game can be started from anywhere.
+
+It is an ordinary window on top: nothing is loaded into the game, so it does not affect anti-cheat. That has two consequences:
+
+- Use the game in borderless or windowed mode. Over exclusive full screen it may not show.
+- The game also receives those buttons. View may open its map, for example; the right stick usually only moves the camera.
+
 ## Games without FSR, DLSS or XeSS
 
 Each game shows its **recommended route**. When there is nothing OptiScaler can replace, it offers the [universal scaler](escalador/README.md): it enlarges the game with AI from the outside, without touching its files.
@@ -69,9 +78,9 @@ Without the app: `measure-fps.zip`, in the same release.
 - [ ] Measure native, FSR 3, FSR 4 INT8 and XeFG at 15 W and 25 W
 - [x] TDP and FPS limit per game
 - [x] Automatic power limit for a target FPS
+- [x] Overlay for the gamepad
 - [ ] Optimizer that also chooses the upscaler and its quality from measurements
 - [ ] Measure the universal scaler on the 780M
-- [ ] Gamepad overlay
 
 ## Build
 
